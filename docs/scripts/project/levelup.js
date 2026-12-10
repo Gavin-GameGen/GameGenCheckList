@@ -75,6 +75,8 @@ let fx = null;
 export function playLevelUp(runtime) {
   if (!fx) fx = startFx(runtime);
   else fx.restart();
+  try { runtime.callFunction("LevelUpTrigger"); }
+  catch (err) { console.warn("LevelUpTrigger failed:", err); } //calls Level Up Function in Student Feature Logic
 }
 
 // Sends the banner back up now (same slide-up as when the hold time runs out)

@@ -1,11 +1,11 @@
 // importsForEvents.js
 import { api, setMockMode, setMockUserByRole } from "./data.js";
-import { initListScroll, refreshListScroll, scrollListTo } from "./scroll.js";
+import { initListScroll, refreshListScroll, scrollListTo, initScroller, refreshScroller, destroyScroller } from "./scroll.js";
 import { openMentorDropdown, pickMentorFromTap, closeMentorDropdown, isMentorDropdownOpen } from "./mentors.js";
 import { loadMentorBoard, clearMentorBoard, toggleCheckFromTap, submitFromTap, describeStudent, selectNameFromTap, pinFromTap, searchForMentor, initMentorScroll } from "./mentor.js";
 import { initStudentSearch, destroyStudentSearch, refreshStudentSearch, closeStudentSearch, isStudentSearchOpen, isUnderStudentSearch } from "./studentsearch.js";
 import { initDetailBox, stepDetailBox, selectStudentFromTap, tapDetailBox, tapDetailText, openDetailBox, closeDetailBox, refreshDetailBox, isUnderDetailBox, isDetailBoxOpen, getSelectedStudent } from "./detailbox.js";
-import { levelInfo, updateProgressBar } from "./level.js";
+import { levelInfo, updateProgressBar, updateDailyBar } from "./level.js";
 import { playLevelUp, dismissLevelUp, stopLevelUp, isLevelUpPlaying, checkForLevelUp, watchForCommittedExp, LEVEL_UP_FX } from "./levelup.js";
 import { isWeekendLocked, applyWeekendLock, softRefresh, hardRefresh, pacificNow, SCHEDULE, WEEKEND_LOCK, DAY_ONLY_ITEMS, itemsForToday, checklistDay } from "./schedule.js";
 import { orderAdminUsers, reorderAdminUsers, decorateAdminRows, resetAdminSearch } from "./adminsearch.js";
@@ -13,6 +13,7 @@ import { initViewSwitch, switchViewFromTap } from "./viewswitch.js";
 import { bootSignedIn } from "./boot.js";
 import { loadStudentIdentity } from "./identity.js";
 import { initEventBox, destroyEventBox, tapEventBox, openEventBox, closeEventBox, isEventBoxOpen, initStudentEvent, EVENTS } from "./eventsystem.js";
+import { loadJuicyDialogue, JUICY_DIALOGUE } from "./juicy.js";
 
 
 const scriptsInEvents = {
@@ -27,6 +28,8 @@ const scriptsInEvents = {
 		  const json = runtime.objects.JSON.getFirstInstance()
 		            ?? runtime.objects.JSON.createInstance(0, 0, 0);
 		  json.setJsonDataCopy(items ?? []);
+		  // Today's list sets how much EXP fills the daily bar (see level.js).
+		  updateDailyBar(runtime, { items });
 		  runtime.callFunction("OnChecklistLoaded");
 		} catch (err) {
 		  console.error("Loading checklist failed:", err);
@@ -46,6 +49,8 @@ const scriptsInEvents = {
 		  if (heldText)  heldText.text  = "Held EXP: +" + (totals?.held_exp ?? 0);
 		  // Fill the level bar and set its "total / next level" text (see level.js).
 		  updateProgressBar(runtime, totals?.total_exp ?? 0);
+		  // Fill the daily bar with today's EXP (see level.js).
+		  updateDailyBar(runtime, { earned: totals?.pending_exp ?? 0 });
 		  // Play the level-up celebration if they have gone up a level since they last saw it
 		  // (covers EXP committed at 10am while the app was closed). See levelup.js.
 		  // Not while the weekend lock covers the screen: it plays on Monday instead.
@@ -93,7 +98,7 @@ const scriptsInEvents = {
 		watchForCommittedExp(runtime);
 		
 		// Saturday and Sunday (Pacific): cover the screen with the lock sprite and text.
-		applyWeekendLock(runtime);
+		//applyWeekendLock(runtime);
 		
 		// Show the user's Discord picture (SSpriteAvatar) and username (STextStudentName).
 		// Not awaited, so the checklist doesn't wait on the picture download.
@@ -215,6 +220,22 @@ const scriptsInEvents = {
 	async Mentorlogic_Event24(runtime, localVars)
 	{
 		tapDetailText(runtime);
+	},
+
+	async Viewswitch_Event2(runtime, localVars)
+	{
+		// Shows the button for admins and sets its wording for this view.
+		initViewSwitch(runtime);
+	},
+
+	async Viewswitch_Event4(runtime, localVars)
+	{
+		switchViewFromTap(runtime);
+	},
+
+	async Viewswitch_Event6(runtime, localVars)
+	{
+		switchViewFromTap(runtime);
 	},
 
 	async Adminlogic_Event2(runtime, localVars)
@@ -389,20 +410,37 @@ const scriptsInEvents = {
 		closeMentorDropdown(runtime);
 	},
 
-	async Viewswitch_Event2(runtime, localVars)
+	async Studentfeaturelogic_Event27_Act1(runtime, localVars)
 	{
-		// Shows the button for admins and sets its wording for this view.
-		initViewSwitch(runtime);
+		loadJuicyDialogue(runtime);
 	},
 
-	async Viewswitch_Event4(runtime, localVars)
+	async Studentfeaturelogic_Event66_Act1(runtime, localVars)
 	{
-		switchViewFromTap(runtime);
+		playLevelUp(runtime);
 	},
 
-	async Viewswitch_Event6(runtime, localVars)
+	async Studentuicustomization_Event7_Act6(runtime, localVars)
 	{
-		switchViewFromTap(runtime);
+		destroyScroller("shop");
+	},
+
+	async Studentuicustomization_Event20_Act4(runtime, localVars)
+	{
+		// Reuses scripts/scroll.js (the same scroller as the admin and mentor lists).
+		// IID 0 of each object is the template above the screen, so it is left out.
+		const shopRows = () => ["STextUIShopRowText", "SSpriteShopUIButton", "SSpriteShopUILockIcon"]
+			.flatMap(name => runtime.objects[name].getAllInstances().slice(1));
+		initScroller(runtime, "shop", {
+			rows: shopRows,
+			track: "MScrollTrack",
+			thumb: "MScrollThumb",
+			top: runtime.globalVars.ShopTop,
+			bottom: runtime.globalVars.ShopBottom,
+			wheelStep: runtime.globalVars.ShopWheelStep,
+			padding: 10,
+			modal: true
+		});
 	}
 };
 

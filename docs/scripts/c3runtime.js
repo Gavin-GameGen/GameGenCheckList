@@ -1304,11 +1304,6 @@ const C3=self.C3,GESTURE_HOLD_THRESHOLD=15,GESTURE_HOLD_TIMEOUT=500,GESTURE_TAP_
 {const e=self.C3;e.Plugins.Date=class extends e.SDKPluginBase{constructor(e){super(e)}Release(){super.Release()}}}{const e=self.C3;e.Plugins.Date.Type=class extends e.SDKTypeBase{constructor(e){super(e)}Release(){super.Release()}OnCreate(){}}}{const e=self.C3;e.Plugins.Date.Instance=class extends e.SDKInstanceBase{constructor(e,t){super(e)}}}{const e=self.C3,t=[];t[0]=[t=>e.Plugins.Date.Exps.GetYear(t),t=>e.Plugins.Date.Exps.GetMonth(t),t=>e.Plugins.Date.Exps.GetDate(t),t=>e.Plugins.Date.Exps.GetDay(t),t=>e.Plugins.Date.Exps.GetHours(t),t=>e.Plugins.Date.Exps.GetMinutes(t),t=>e.Plugins.Date.Exps.GetSeconds(t),t=>e.Plugins.Date.Exps.GetMilliseconds(t)],t[1]=[t=>e.Plugins.Date.Exps.GetUTCYear(t),t=>e.Plugins.Date.Exps.GetUTCMonth(t),t=>e.Plugins.Date.Exps.GetUTCDate(t),t=>e.Plugins.Date.Exps.GetUTCDay(t),t=>e.Plugins.Date.Exps.GetUTCHours(t),t=>e.Plugins.Date.Exps.GetUTCMinutes(t),t=>e.Plugins.Date.Exps.GetUTCSeconds(t),t=>e.Plugins.Date.Exps.GetUTCMilliseconds(t)];const s=t=>e.Plugins.Date.Exps.Parse(t);e.Plugins.Date.Cnds={CompareTimeStamps:(t,s,n)=>e.compare(t,s,n),CompareDateStrings:(t,n,a)=>e.compare(s(t),n,s(a)),CompareTimestampParts:(s,n,a,l)=>e.compare(t[1][l](s),n,t[1][l](a)),CompareDateStringParts:(n,a,l,i,o)=>e.compare(t[o][i](s(n)),a,t[o][i](s(l)))}}self.C3.Plugins.Date.Acts={};{const e=self.C3,t=self.Intl,s=new Map;s.set("local",new Map([["year",e=>new Date(e).getFullYear()],["month",e=>new Date(e).getMonth()],["date",e=>new Date(e).getDate()],["day",e=>new Date(e).getDay()],["hours",e=>new Date(e).getHours()],["minutes",e=>new Date(e).getMinutes()],["seconds",e=>new Date(e).getSeconds()],["milliseconds",e=>new Date(e).getMilliseconds()]])),s.set("universal",new Map([["year",e=>new Date(e).getUTCFullYear()],["month",e=>new Date(e).getUTCMonth()],["date",e=>new Date(e).getUTCDate()],["day",e=>new Date(e).getUTCDay()],["hours",e=>new Date(e).getUTCHours()],["minutes",e=>new Date(e).getUTCMinutes()],["seconds",e=>new Date(e).getUTCSeconds()],["milliseconds",e=>new Date(e).getUTCMilliseconds()]]));const n=new Map;n.set("local",new Map([["year",(e,t)=>new Date(e).setFullYear(t)],["month",(e,t)=>new Date(e).setMonth(t)],["date",(e,t)=>new Date(e).setDate(t)],["hours",(e,t)=>new Date(e).setHours(t)],["minutes",(e,t)=>new Date(e).setMinutes(t)],["seconds",(e,t)=>new Date(e).setSeconds(t)],["milliseconds",(e,t)=>new Date(e).setMilliseconds(t)]])),n.set("universal",new Map([["year",(e,t)=>new Date(e).setUTCFullYear(t)],["month",(e,t)=>new Date(e).setUTCMonth(t)],["date",(e,t)=>new Date(e).setUTCDate(t)],["hours",(e,t)=>new Date(e).setUTCHours(t)],["minutes",(e,t)=>new Date(e).setUTCMinutes(t)],["seconds",(e,t)=>new Date(e).setUTCSeconds(t)],["milliseconds",(e,t)=>new Date(e).setUTCMilliseconds(t)]]));const a=function(e,t,s,n){s.includes(e)&&(n[t]=e)},l=function(e,t){e&&("12"===e?t["hour12"]=!0:"24"===e&&(t["hour12"]=!1))},i=function(e){try{return t.getCanonicalLocales(e)}catch(e){return self.navigator.language}},o=["full","long","medium","short"],g=["full","long","medium","short"],r=["long","short","narrow"],u=["numeric","2-digit"],c=["numeric","2-digit","long","short","narrow"],D=["numeric","2-digit"],T=["numeric","2-digit"],C=["numeric","2-digit"],m=["numeric","2-digit"];e.Plugins.Date.Exps={ToString:e=>new Date(e).toString(),ToDateString:e=>new Date(e).toDateString(),ToTimeString:e=>new Date(e).toTimeString(),ToLocaleString:e=>new Date(e).toLocaleString(),ToLocaleDateString:e=>new Date(e).toLocaleDateString(),ToLocaleTimeString:e=>new Date(e).toLocaleTimeString(),ToUTCString:e=>new Date(e).toUTCString(),Parse:e=>Date.parse(e),Get:(e,t,s,n,a,l,i)=>Date.UTC(e,t,s,n,a,l,i),Now:()=>Date.now(),ExportTimestamp(){return this.GetRuntime().GetExportTimestamp()},TimezoneOffset:()=>new Date(Date.now()).getTimezoneOffset(),GetYear:e=>s.get("local").get("year")(e),GetUTCYear:e=>s.get("universal").get("year")(e),GetMonth:e=>s.get("local").get("month")(e),GetUTCMonth:e=>s.get("universal").get("month")(e),GetDate:e=>s.get("local").get("date")(e),GetUTCDate:e=>s.get("universal").get("date")(e),GetDay:e=>s.get("local").get("day")(e),GetUTCDay:e=>s.get("universal").get("day")(e),GetHours:e=>s.get("local").get("hours")(e),GetUTCHours:e=>s.get("universal").get("hours")(e),GetMinutes:e=>s.get("local").get("minutes")(e),GetUTCMinutes:e=>s.get("universal").get("minutes")(e),GetSeconds:e=>s.get("local").get("seconds")(e),GetUTCSeconds:e=>s.get("universal").get("seconds")(e),GetMilliseconds:e=>s.get("local").get("milliseconds")(e),GetUTCMilliseconds:e=>s.get("universal").get("milliseconds")(e),ChangeYear:(e,t)=>n.get("local").get("year")(e,t),ChangeUTCYear:(e,t)=>n.get("universal").get("year")(e,t),ChangeMonth:(e,t)=>n.get("local").get("month")(e,t),ChangeUTCMonth:(e,t)=>n.get("universal").get("month")(e,t),ChangeDate:(e,t)=>n.get("local").get("date")(e,t),ChangeUTCDate:(e,t)=>n.get("universal").get("date")(e,t),ChangeDay(t,s){const n=e.Plugins.Date.Exps.GetYear(t),a=e.Plugins.Date.Exps.GetMonth(t),l=e.Plugins.Date.Exps.GetDate(t),i=e.Plugins.Date.Exps.GetHours(t),o=e.Plugins.Date.Exps.GetMinutes(t),g=e.Plugins.Date.Exps.GetSeconds(t),r=e.Plugins.Date.Exps.GetMilliseconds(t),u=e.Plugins.Date.Exps.GetDay(t);return new Date(n,a,l+(s-u),i,o,g,r).getTime()},ChangeUTCDay(t,s){const n=e.Plugins.Date.Exps.GetUTCYear(t),a=e.Plugins.Date.Exps.GetUTCMonth(t),l=e.Plugins.Date.Exps.GetUTCDate(t),i=e.Plugins.Date.Exps.GetUTCHours(t),o=e.Plugins.Date.Exps.GetUTCMinutes(t),g=e.Plugins.Date.Exps.GetUTCSeconds(t),r=e.Plugins.Date.Exps.GetUTCMilliseconds(t),u=s-e.Plugins.Date.Exps.GetUTCDay(t);return e.Plugins.Date.Exps.Get(n,a,l+u,i,o,g,r)},ChangeHours:(e,t)=>n.get("local").get("hours")(e,t),ChangeUTCHours:(e,t)=>n.get("universal").get("hours")(e,t),ChangeMinutes:(e,t)=>n.get("local").get("minutes")(e,t),ChangeUTCMinutes:(e,t)=>n.get("universal").get("minutes")(e,t),ChangeSeconds:(e,t)=>n.get("local").get("seconds")(e,t),ChangeUTCSeconds:(e,t)=>n.get("universal").get("seconds")(e,t),ChangeMilliseconds:(e,t)=>n.get("local").get("milliseconds")(e,t),ChangeUTCMilliseconds:(e,t)=>n.get("universal").get("milliseconds")(e,t),Difference:(e,t)=>t-e,ToTimerHours:t=>Math.trunc(e.Plugins.Date.Exps.ToTotalHours(t)),ToTimerMinutes:t=>Math.trunc(e.Plugins.Date.Exps.ToTotalMinutes(t))%60,ToTimerSeconds:t=>Math.trunc(e.Plugins.Date.Exps.ToTotalSeconds(t))%60,ToTimerMilliseconds:e=>e%1e3,ToTotalHours:e=>e/36e5,ToTotalMinutes:e=>e/6e4,ToTotalSeconds:e=>e/1e3,FormatDateWithStyles(e,s,n,r,u){const c=i(e);if(!c)return;let D={};return a.call(this,n,"dateStyle",o,D),a.call(this,r,"timeStyle",g,D),l.call(this,u,D),new t.DateTimeFormat(c,D).format(s)},FormatDateWithComponents(e,s,n,o,g,d,h,p,w,G){const U=i(e);if(!U)return;const M={};return a.call(this,n,"weekday",r,M),a.call(this,o,"year",u,M),a.call(this,g,"month",c,M),a.call(this,d,"day",D,M),a.call(this,h,"hour",T,M),a.call(this,p,"minute",C,M),a.call(this,w,"second",m,M),l.call(this,G,M),new t.DateTimeFormat(U,M).format(s)}}}
 }
 
-// scripts/plugins/Arr/c3runtime/runtime.js
-{
-{const t=self.C3;t.Plugins.Arr=class extends t.SDKPluginBase{constructor(t){super(t)}Release(){super.Release()}}}{const e=self.C3;e.Plugins.Arr.Type=class extends e.SDKTypeBase{constructor(t){super(t)}Release(){super.Release()}OnCreate(){}}}{const r=self.C3,s=self.C3X,i=self.IInstance;function ResizeArray(t,e,s){if(e<t.length)r.truncateArray(t,e);else if(e>t.length)if("function"==typeof s)for(let r=t.length;r<e;++r)t.push(s());else for(let r=t.length;r<e;++r)t.push(s)}r.Plugins.Arr.Instance=class extends r.SDKInstanceBase{constructor(t,e){super(t),this._cx=10,this._cy=1,this._cz=1,this._arr=null,this._forX=[],this._forY=[],this._forZ=[],this._forDepth=-1,e&&(this._cx=e[0],this._cy=e[1],this._cz=e[2]),this._arr=r.MakeFilledArray(this._cx,()=>r.MakeFilledArray(this._cy,()=>r.MakeFilledArray(this._cz,0)))}Release(){this._arr=null,super.Release()}At(t,e,r){return t=Math.floor(t),e=Math.floor(e),r=Math.floor(r),t>=0&&t<this._cx&&e>=0&&e<this._cy&&r>=0&&r<this._cz?this._arr[t][e][r]:0}Set(t,e,r,s){t=Math.floor(t),e=Math.floor(e),r=Math.floor(r),t>=0&&t<this._cx&&e>=0&&e<this._cy&&r>=0&&r<this._cz&&(this._arr[t][e][r]=s)}SetSize(t,e,s){if(t=Math.floor(t),e=Math.floor(e),s=Math.floor(s),t<0&&(t=0),e<0&&(e=0),s<0&&(s=0),this._cx===t&&this._cy===e&&this._cz===s)return;this._cx=t,this._cy=e,this._cz=s;const i=this._arr;ResizeArray(i,t,()=>r.MakeFilledArray(e,()=>r.MakeFilledArray(s,0)));for(let h=0;h<t;++h){ResizeArray(i[h],e,()=>r.MakeFilledArray(s,0));for(let t=0;t<e;++t)ResizeArray(i[h][t],s,0)}}GetWidth(){return this._cx}GetHeight(){return this._cy}GetDepth(){return this._cz}_ShuffleHelper(t,e,r,s,i){for(;e>0;){const h=Math.floor(this._runtime.Random()*e);if(--e,0===t){const t=this.At(e,s,i),r=this.At(h,s,i);this.Set(e,s,i,r),this.Set(h,s,i,t)}else if(1===t){const t=this.At(r,e,i),s=this.At(r,h,i);this.Set(r,e,i,s),this.Set(r,h,i,t)}else if(2===t){const t=this.At(r,s,e),i=this.At(r,s,h);this.Set(r,s,e,i),this.Set(r,s,h,t)}}}GetDebuggerProperties(){const t="plugins.arr.debugger",e="plugins.arr.properties",r=[{title:t+".array-properties.title",properties:[{name:e+".width.name",value:this._cx,onedit:t=>this.SetSize(t,this._cy,this._cz)},{name:e+".height.name",value:this._cy,onedit:t=>this.SetSize(this._cx,t,this._cz)},{name:e+".depth.name",value:this._cz,onedit:t=>this.SetSize(this._cx,this._cy,t)},{name:e+".elements.name",value:this._cx*this._cy*this._cz}]}],s=[];if(1===this._cy&&1===this._cz)for(let t=0;t<this._cx;++t)s.push({name:"$"+t,value:this._arr[t][0][0],onedit:e=>this._arr[t][0][0]=e});else for(let t=0;t<this._cx;++t)s.push({name:"$"+t,value:this._arr[t].toString()});return s.length&&r.push({title:t+".array-data.title",properties:s}),r}GetAsJsonString(){return JSON.stringify({"c2array":!0,"size":[this._cx,this._cy,this._cz],"data":this._arr})}SaveToJson(){return{"size":[this._cx,this._cy,this._cz],"data":this._arr}}LoadFromJson(t){const e=t["size"];this._cx=e[0],this._cy=e[1],this._cz=e[2],this._arr=t["data"]}_GetForX(){return this._forDepth>=0&&this._forDepth<this._forX.length?this._forX[this._forDepth]:0}_GetForY(){return this._forDepth>=0&&this._forDepth<this._forY.length?this._forY[this._forDepth]:0}_GetForZ(){return this._forDepth>=0&&this._forDepth<this._forZ.length?this._forZ[this._forDepth]:0}GetScriptInterfaceClass(){return self.IArrayInstance}};const h=new WeakMap;self.IArrayInstance=class extends i{constructor(){super(),h.set(this,i._GetInitInst().GetSdkInstance())}get width(){return h.get(this).GetWidth()}get height(){return h.get(this).GetHeight()}get depth(){return h.get(this).GetDepth()}setSize(t,e=1,r=1){s.RequireFiniteNumber(t),s.RequireFiniteNumber(e),s.RequireFiniteNumber(r),h.get(this).SetSize(t,e,r)}getAt(t,e=0,r=0){return s.RequireFiniteNumber(t),s.RequireFiniteNumber(e),s.RequireFiniteNumber(r),h.get(this).At(t,e,r)}setAt(t,e,r=0,i=0){if(s.RequireFiniteNumber(e),s.RequireFiniteNumber(r),s.RequireFiniteNumber(i),"number"!=typeof t&&"string"!=typeof t)throw new TypeError("invalid type");h.get(this).Set(e,r,i,t)}}}{const o=self.C3;function DoForEachTrigger(t,e,r,s,i,h){t.PushCopySol(r);h.GetObjectClass().GetCurrentSol().PickOne(h.GetInstance()),e.Retrigger(s,i),t.PopSol(r)}o.Plugins.Arr.Cnds={CompareX(t,e,r){return o.compare(this.At(t,0,0),e,r)},CompareXY(t,e,r,s){return o.compare(this.At(t,e,0),r,s)},CompareXYZ(t,e,r,s,i){return o.compare(this.At(t,e,r),s,i)},ArrForEach(t){const e=this._runtime,r=e.GetEventSheetManager(),s=e.GetCurrentEvent(),i=s.GetSolModifiers(),h=e.GetEventStack(),o=h.GetCurrentStackFrame(),n=h.Push(s),l=++this._forDepth,c=this._forX,a=this._forY,f=this._forZ,_=this._cx,u=this._cy,p=this._cz;if(l===this._forX.length?(c.push(0),a.push(0),f.push(0)):(c[l]=0,a[l]=0,f[l]=0),e.SetDebuggingEnabled(!1),0===t)for(let t=0;t<_;++t)for(let e=0;e<u;++e)for(let h=0;h<p;++h)c[l]=t,a[l]=e,f[l]=h,DoForEachTrigger(r,s,i,o,n,this);else if(1===t)for(let t=0;t<_;++t)for(let e=0;e<u;++e)c[l]=t,a[l]=e,DoForEachTrigger(r,s,i,o,n,this);else for(let t=0;t<_;++t)c[l]=t,DoForEachTrigger(r,s,i,o,n,this);return e.SetDebuggingEnabled(!0),this._forDepth--,h.Pop(),!1},CompareCurrent(t,e){return o.compare(this.At(this._GetForX(),this._GetForY(),this._GetForZ()),t,e)},Contains(t){const e=this._cx,r=this._cy,s=this._cz,i=this._arr;for(let h=0;h<e;++h)for(let e=0;e<r;++e)for(let r=0;r<s;++r)if(i[h][e][r]===t)return!0;return!1},IsEmpty(){return 0===this._cx||0===this._cy||0===this._cz},CompareSize(t,e,r){let s=0;switch(t){case 0:s=this._cx;break;case 1:s=this._cy;break;case 2:s=this._cz}return o.compare(s,e,r)}}}{const n=self.C3;function CompareValues(t,e){if("number"==typeof t&&"number"==typeof e)return t-e;{const r=t.toString(),s=e.toString();return r<s?-1:r>s?1:0}}n.Plugins.Arr.Acts={Clear(t){const e=this._cx,r=this._cy,s=this._cz,i=this._arr;for(let h=0;h<e;++h)for(let e=0;e<r;++e)for(let r=0;r<s;++r)i[h][e][r]=t},SetSize(t,e,r){this.SetSize(t,e,r)},SetX(t,e){this.Set(t,0,0,e)},SetXY(t,e,r){this.Set(t,e,0,r)},SetXYZ(t,e,r,s){this.Set(t,e,r,s)},Push(t,e,r){const s=this._cx,i=this._cy,h=this._cz,o=this._arr;if(0===r){const r=n.MakeFilledArray(i,()=>n.MakeFilledArray(h,e));0===t?o.push(r):o.unshift(r),this._cx++}else if(1===r){for(let r=0;r<s;++r){const s=n.MakeFilledArray(h,e);0===t?o[r].push(s):o[r].unshift(s)}this._cy++}else{for(let r=0;r<s;++r)for(let s=0;s<i;++s)0===t?o[r][s].push(e):o[r][s].unshift(e);this._cz++}},Pop(t,e){const r=this._cx,s=this._cy,i=this._cz,h=this._arr;if(0===e){if(0===r)return;0===t?h.pop():h.shift(),this._cx--}else if(1===e){if(0===s)return;for(let e=0;e<r;++e)0===t?h[e].pop():h[e].shift();this._cy--}else{if(0===i)return;for(let e=0;e<r;++e)for(let r=0;r<s;++r)0===t?h[e][r].pop():h[e][r].shift();this._cz--}},Reverse(t){const e=this._cx,r=this._cy,s=this._cz,i=this._arr;if(0!==e&&0!==r&&0!==s)if(0===t)i.reverse();else if(1===t)for(let t=0;t<e;++t)i[t].reverse();else for(let t=0;t<e;++t)for(let e=0;e<r;++e)i[t][e].reverse()},Sort(t){const e=this._cx,r=this._cy,s=this._cz,i=this._arr;if(0!==e&&0!==r&&0!==s)if(0===t)i.sort((t,e)=>CompareValues(t[0][0],e[0][0]));else if(1===t)for(let t=0;t<e;++t)i[t].sort((t,e)=>CompareValues(t[0],e[0]));else for(let t=0;t<e;++t)for(let e=0;e<r;++e)i[t][e].sort(CompareValues)},Sort2(t){const e=this._cx,r=this._cy,s=this._cz,i=this._arr;if(0!==e&&0!==r&&0!==s)if(0===t)i.sort((t,e)=>{for(let s=0;s<r;++s){const r=CompareValues(t[s][0],e[s][0]);if(0!==r)return r}return 0});else if(1===t)for(let t=0;t<r;++t){const r=[];for(let s=0;s<e;++s)r.push(i[s][t]);r.sort((t,e)=>CompareValues(t[0],e[0]));for(let s=0;s<e;++s)i[s][t]=r[s]}else if(2===t){const t=[];for(let e=0;e<r;++e)t.push(e);t.sort((t,r)=>{for(let s=0;s<e;++s){const e=CompareValues(i[s][t],i[s][r]);if(0!==e)return e}return 0});for(let r=0;r<e;++r){let e=[];for(const s of t)e.push(i[r][s]);i[r]=e}}else if(3===t)for(let t=0;t<e;++t)i[t].sort((t,e)=>CompareValues(t[0],e[0]));else for(let t=0;t<e;++t)for(let e=0;e<r;++e)i[t][e].sort(CompareValues)},Shuffle(t){const e=this._cx,r=this._cy,s=this._cz;if(0!==e&&0!==r&&0!==s)if(0===t)for(let i=0;i<r;++i)for(let r=0;r<s;++r)this._ShuffleHelper(t,e,0,i,r);else if(1===t)for(let i=0;i<e;++i)for(let e=0;e<s;++e)this._ShuffleHelper(t,r,i,0,e);else for(let i=0;i<e;++i)for(let e=0;e<r;++e)this._ShuffleHelper(t,s,i,e,0)},Delete(t,e){if((t=Math.floor(t))<0)return;const r=this._cx,s=this._cy,i=this._cz,h=this._arr;if(0===e){if(t>=r)return;h.splice(t,1),this._cx--}else if(1===e){if(t>=s)return;for(let e=0;e<r;++e)h[e].splice(t,1);this._cy--}else{if(t>=i)return;for(let e=0;e<r;++e)for(let r=0;r<s;++r)h[e][r].splice(t,1);this._cz--}},Insert(t,e,r){if((e=Math.floor(e))<0)return;const s=this._cx,i=this._cy,h=this._cz,o=this._arr;if(0===r){if(e>s)return;o.splice(e,0,n.MakeFilledArray(i,()=>n.MakeFilledArray(h,t))),this._cx++}else if(1===r){if(e>i)return;for(let r=0;r<s;++r)o[r].splice(e,0,n.MakeFilledArray(h,t));this._cy++}else{if(e>h)return;for(let r=0;r<s;++r)for(let s=0;s<i;++s)o[r][s].splice(e,0,t);this._cz++}},SplitString(t,e,r){const s=t.split(e);this.SetSize(s.length,1,1);for(let t=0,e=s.length;t<e;++t){let e=s[t];0===r?String(Number(e))===e&&(e=Number(e)):2===r&&(e=Number(e)),this.Set(t,0,0,e)}},JSONLoad(t){let e=null;try{e=JSON.parse(t)}catch(t){return void console.error("[Construct] Failed to parse JSON: ",t)}if(!e["c2array"])return void console.warn("[Array] Attempted to load JSON that does not appear to be Construct array data - no data loaded");const r=e["size"];this._cx=r[0],this._cy=r[1],this._cz=r[2],this._arr=e["data"]},JSONDownload(t){const e=URL.createObjectURL(new Blob([this.GetAsJsonString()],{type:"application/json"}));this._runtime.InvokeDownload(e,t)}}}self.C3.Plugins.Arr.Exps={At(t,e,r){return this.At(t,e||0,r||0)},Width(){return this._cx},Height(){return this._cy},Depth(){return this._cz},CurX(){return this._GetForX()},CurY(){return this._GetForY()},CurZ(){return this._GetForZ()},CurValue(){return this.At(this._GetForX(),this._GetForY(),this._GetForZ())},Front(){return this.At(0,0,0)},Back(){return this.At(this._cx-1,0,0)},IndexOf(t){const e=this._arr;for(let r=0,s=this._cx;r<s;++r)if(e[r][0][0]===t)return r;return-1},LastIndexOf(t){const e=this._arr;for(let r=this._cx-1;r>=0;--r)if(e[r][0][0]===t)return r;return-1},JoinString(t){let e=[];for(let t=0;t<this._cx;++t)e.push(this.At(t,0,0));return e.join(t)},AsJSON(){return this.GetAsJsonString()}};
-}
-
 // scripts/plugins/Keyboard/c3runtime/runtime.js
 {
 {const e=self.C3;e.Plugins.Keyboard=class extends e.SDKPluginBase{constructor(e){super(e)}Release(){super.Release()}}}{const r=self.C3;self.C3X;r.Plugins.Keyboard.Type=class extends r.SDKTypeBase{constructor(e){super(e)}Release(){super.Release()}OnCreate(){}GetScriptInterfaceClass(){return self.IKeyboardObjectType}};let t=null;function GetKeyboardSdkInstance(){return t.GetSingleGlobalInstance().GetSdkInstance()}self.IKeyboardObjectType=class extends self.IObjectType{constructor(e){super(e),t=e,e.GetRuntime()._GetCommonScriptInterfaces().keyboard=this}isKeyDown(e){const r=GetKeyboardSdkInstance();if("string"==typeof e)return r.IsKeyDown(e);if("number"==typeof e)return r.IsKeyCodeDown(e);throw new TypeError("expected string or number")}}}{const s=self.C3,n="keyboard";s.Plugins.Keyboard.Instance=class extends s.SDKInstanceBase{constructor(e,r){super(e,n),this._keysDownByString=new Set,this._keysDownByWhich=new Set,this._triggerWhich=0,this._triggerString="",this._triggerTypedKey="",this._isKeyboardLockSupported=!1;const t=this.GetRuntime().Dispatcher();this._disposables=new s.CompositeDisposable(s.Disposable.From(t,"keydown",e=>this._OnKeyDown(e.data)),s.Disposable.From(t,"keyup",e=>this._OnKeyUp(e.data)),s.Disposable.From(t,"window-blur",()=>this._OnWindowOrKeyboardBlur()),s.Disposable.From(t,"keyboard-blur",()=>this._OnWindowOrKeyboardBlur())),this._runtime.AddLoadPromise(this._Init())}Release(){super.Release()}async _Init(){const e=await this.PostToDOMAsync("init");this._isKeyboardLockSupported=e["isKeyboardLockSupported"]}_OnKeyDown(e){const r=e["which"],t=e["code"]||r.toString(),n=e["key"];this._keysDownByString.has(t)||(this._keysDownByString.add(t),this._keysDownByWhich.add(r),this._triggerString=t,this._triggerWhich=r,this._triggerTypedKey=n,this.Trigger(s.Plugins.Keyboard.Cnds.OnAnyKey),this.Trigger(s.Plugins.Keyboard.Cnds.OnKey),this.Trigger(s.Plugins.Keyboard.Cnds.OnLeftRightKeyPressed),this.Trigger(s.Plugins.Keyboard.Cnds.OnKeyCode))}_OnKeyUp(e){const r=e["which"],t=e["code"]||r.toString(),n=e["key"];this._keysDownByString.delete(t),this._keysDownByWhich.delete(r),this._triggerString=t,this._triggerWhich=r,this._triggerTypedKey=n,this.Trigger(s.Plugins.Keyboard.Cnds.OnAnyKeyReleased),this.Trigger(s.Plugins.Keyboard.Cnds.OnKeyReleased),this.Trigger(s.Plugins.Keyboard.Cnds.OnLeftRightKeyReleased),this.Trigger(s.Plugins.Keyboard.Cnds.OnKeyCodeReleased)}_OnWindowOrKeyboardBlur(){for(const e of this._keysDownByWhich)this._keysDownByWhich.delete(e),this._triggerWhich=e,this.Trigger(s.Plugins.Keyboard.Cnds.OnAnyKeyReleased),this.Trigger(s.Plugins.Keyboard.Cnds.OnKeyReleased),this.Trigger(s.Plugins.Keyboard.Cnds.OnKeyCodeReleased);this._keysDownByString.clear()}IsKeyDown(e){return this._keysDownByString.has(e)}IsKeyCodeDown(e){return this._keysDownByWhich.has(e)}SaveToJson(){return{"tk":this._triggerWhich,"tkk":this._triggerTypedKey}}LoadFromJson(e){this._triggerWhich=e["tk"],e.hasOwnProperty("tkk")&&(this._triggerTypedKey=e["tkk"])}GetDebuggerProperties(){const e="plugins.keyboard";return[{title:e+".name",properties:[{name:e+".debugger.last-key-code",value:this._triggerWhich},{name:e+".debugger.last-key-string",value:s.Plugins.Keyboard.Exps.StringFromKeyCode(this._triggerWhich)},{name:e+".debugger.last-typed-key",value:this._triggerTypedKey}]}]}}}{const i=self.C3,a=["ShiftLeft","ShiftRight","ControlLeft","ControlRight","AltLeft","AltRight","MetaLeft","MetaRight"];i.Plugins.Keyboard.Cnds={IsKeyDown(e){return this._keysDownByWhich.has(e)},OnKey(e){return this._triggerWhich===e},OnAnyKey:()=>!0,OnAnyKeyReleased:()=>!0,OnKeyReleased(e){return this._triggerWhich===e},IsKeyCodeDown(e){return e=Math.floor(e),this._keysDownByWhich.has(e)},OnKeyCode(e){return this._triggerWhich===e},OnKeyCodeReleased(e){return this._triggerWhich===e},OnLeftRightKeyPressed(e){const r=a[e];return this._triggerString===r},OnLeftRightKeyReleased(e){const r=a[e];return this._triggerString===r},IsLeftRightKeyDown(e){const r=a[e];return this._keysDownByString.has(r)},IsKeyboardLockSupported(){return this._isKeyboardLockSupported},OnKeyboardLocked:()=>!0,OnKeyboardLockError:()=>!0}}{const o=self.C3;o.Plugins.Keyboard.Acts={async LockKeyboard(e){if(!this._isKeyboardLockSupported)return;let r=[];e&&(r=e.split(","));(await this.PostToDOMAsync("lock-keyboard",{"keysArr":r}))["isOk"]?this.Trigger(o.Plugins.Keyboard.Cnds.OnKeyboardLocked):this.Trigger(o.Plugins.Keyboard.Cnds.OnKeyboardLockError)},UnlockKeyboard(){this._isKeyboardLockSupported&&this.PostToDOMAsync("unlock-keyboard")}}}{function StringFromCharCode(e){switch(e=Math.floor(e)){case 8:return"backspace";case 9:return"tab";case 13:return"enter";case 16:return"shift";case 17:return"control";case 18:return"alt";case 19:return"pause";case 20:return"capslock";case 27:return"esc";case 33:return"pageup";case 34:return"pagedown";case 35:return"end";case 36:return"home";case 37:return"←";case 38:return"↑";case 39:return"→";case 40:return"↓";case 45:return"insert";case 46:return"del";case 91:return"left window key";case 92:return"right window key";case 93:return"select";case 96:return"numpad 0";case 97:return"numpad 1";case 98:return"numpad 2";case 99:return"numpad 3";case 100:return"numpad 4";case 101:return"numpad 5";case 102:return"numpad 6";case 103:return"numpad 7";case 104:return"numpad 8";case 105:return"numpad 9";case 106:return"numpad *";case 107:return"numpad +";case 109:return"numpad -";case 110:return"numpad .";case 111:return"numpad /";case 112:return"F1";case 113:return"F2";case 114:return"F3";case 115:return"F4";case 116:return"F5";case 117:return"F6";case 118:return"F7";case 119:return"F8";case 120:return"F9";case 121:return"F10";case 122:return"F11";case 123:return"F12";case 144:return"numlock";case 145:return"scroll lock";case 186:return";";case 187:return"=";case 188:return",";case 189:return"-";case 190:return".";case 191:return"/";case 192:return"'";case 219:return"[";case 220:return"\\";case 221:return"]";case 222:return"#";case 223:return"`";default:return String.fromCharCode(e)}}self.C3.Plugins.Keyboard.Exps={LastKeyCode(){return this._triggerWhich},StringFromKeyCode:e=>StringFromCharCode(e),TypedKey(){return this._triggerTypedKey}}}
@@ -1317,6 +1312,11 @@ const C3=self.C3,GESTURE_HOLD_THRESHOLD=15,GESTURE_HOLD_TIMEOUT=500,GESTURE_TAP_
 // scripts/plugins/Mouse/c3runtime/runtime.js
 {
 {const e=self.C3;e.Plugins.Mouse=class extends e.SDKPluginBase{constructor(e){super(e)}Release(){super.Release()}}}{const t=self.C3,s=self.C3X;t.Plugins.Mouse.Type=class extends t.SDKTypeBase{constructor(e){super(e)}Release(){super.Release()}OnCreate(){}GetScriptInterfaceClass(){return self.IMouseObjectType}};let n=null;function GetMouseSdkInstance(){return n.GetSingleGlobalInstance().GetSdkInstance()}self.IMouseObjectType=class extends self.IObjectType{constructor(e){super(e),n=e,e.GetRuntime()._GetCommonScriptInterfaces().mouse=this}getMouseX(e){return GetMouseSdkInstance().GetMousePositionForLayer(e)[0]}getMouseY(e){return GetMouseSdkInstance().GetMousePositionForLayer(e)[1]}getMousePosition(e){return GetMouseSdkInstance().GetMousePositionForLayer(e)}isMouseButtonDown(e){return GetMouseSdkInstance().IsMouseButtonDown(e)}setCursorStyle(e){s.RequireString(e),GetMouseSdkInstance().SetCursorStyle(e)}setCursorObjectClass(e){const t=GetMouseSdkInstance(),s=t.GetRuntime()._UnwrapIObjectClass(e);t.SetCursorObjectClass(s)}get hasPointerLock(){return GetMouseSdkInstance()._HasPointerLock()}requestPointerLock(e){GetMouseSdkInstance()._RequestPointerLock(e?.unadjustedMovement)}releasePointerLock(){GetMouseSdkInstance()._ReleasePointerLock()}}}{const o=self.C3,i="mouse";let r=null;o.Plugins.Mouse.Instance=class extends o.SDKInstanceBase{#e=!1;#t=!1;#s=!1;#n=0;#o=0;constructor(e,t){super(e,i),this._buttonMap=[!1,!1,!1,!1,!1],this._mouseXcanvas=0,this._mouseYcanvas=0,this._triggerButton=0,this._triggerType=0,this._triggerDir=0,this._wheelDeltaX=0,this._wheelDeltaY=0,this._wheelDeltaZ=0,this.#s=this._runtime.IsWindowsWebView2()||"macos-wkwebview"===this._runtime.GetExportType()||"linux-cef"===this._runtime.GetExportType(),this.AddDOMMessageHandlers([["pointer-lock-change",e=>this._OnPointerLockChange(e)],["pointer-lock-error",e=>this._OnPointerLockError(e)],["wrapper-pointer-lock-movement",e=>this.#i(e)]]);const s=this.GetRuntime().Dispatcher();this._disposables=new o.CompositeDisposable(o.Disposable.From(s,"pointermove",e=>this._OnPointerMove(e.data)),o.Disposable.From(s,"pointerdown",e=>this._OnPointerDown(e.data)),o.Disposable.From(s,"pointerup",e=>this._OnPointerUp(e.data)),o.Disposable.From(s,"dblclick",e=>this._OnDoubleClick(e.data)),o.Disposable.From(s,"wheel",e=>this._OnMouseWheel(e.data)),o.Disposable.From(s,"window-blur",()=>this._OnWindowBlur())),this._runtime.AddLoadPromise(this.PostToDOMAsync("init",{"isPointerLockWrapperPolyfill":this.#s}))}Release(){super.Release()}_OnPointerDown(e){"mouse"===e["pointerType"]&&(this._mouseXcanvas=e["pageX"]-this._runtime.GetCanvasClientX(),this._mouseYcanvas=e["pageY"]-this._runtime.GetCanvasClientY(),this._CheckButtonChanges(e["lastButtons"],e["buttons"]))}#r(e,t){this.GetSdkType().DispatchScriptEvent("movement",!1,{movementX:e,movementY:t}),this.#n=e,this.#o=t,this.Trigger(o.Plugins.Mouse.Cnds.OnMovement),this.#n=0,this.#o=0}_OnPointerMove(e){this.#s&&(this.#e||this.#t)||this.#r(e["movementX"],e["movementY"]),"mouse"===e["pointerType"]&&(this._mouseXcanvas=e["pageX"]-this._runtime.GetCanvasClientX(),this._mouseYcanvas=e["pageY"]-this._runtime.GetCanvasClientY(),this._CheckButtonChanges(e["lastButtons"],e["buttons"]))}_OnPointerUp(e){"mouse"===e["pointerType"]&&this._CheckButtonChanges(e["lastButtons"],e["buttons"])}_CheckButtonChanges(e,t){this._CheckButtonChange(e,t,1,0),this._CheckButtonChange(e,t,4,1),this._CheckButtonChange(e,t,2,2),this._CheckButtonChange(e,t,8,3),this._CheckButtonChange(e,t,16,4)}_CheckButtonChange(e,t,s,n){!(e&s)&&t&s?this._OnMouseDown(n):e&s&&!(t&s)&&this._OnMouseUp(n)}_OnMouseDown(e){this._buttonMap[e]=!0,this.Trigger(o.Plugins.Mouse.Cnds.OnAnyClick),this._triggerButton=e,this._triggerType=0,this.Trigger(o.Plugins.Mouse.Cnds.OnClick),this.Trigger(o.Plugins.Mouse.Cnds.OnObjectClicked)}_OnMouseUp(e){this._buttonMap[e]&&(this._buttonMap[e]=!1,this._triggerButton=e,this.Trigger(o.Plugins.Mouse.Cnds.OnRelease))}_OnDoubleClick(e){this._triggerButton=e["button"],this._triggerType=1,this.Trigger(o.Plugins.Mouse.Cnds.OnClick),this.Trigger(o.Plugins.Mouse.Cnds.OnObjectClicked)}_OnMouseWheel(e){this._triggerDir=e["deltaY"]<0?1:0,this._wheelDeltaX=e["deltaX"],this._wheelDeltaY=e["deltaY"],this._wheelDeltaZ=e["deltaZ"],this.Trigger(o.Plugins.Mouse.Cnds.OnWheel)}_OnWindowBlur(){for(let e=0,t=this._buttonMap.length;e<t;++e){if(!this._buttonMap[e])return;this._buttonMap[e]=!1,this._triggerButton=e,this.Trigger(o.Plugins.Mouse.Cnds.OnRelease)}}GetMousePositionForLayer(e){const t=this._runtime.GetMainRunningLayout(),s=this._mouseXcanvas,n=this._mouseYcanvas;if(void 0===e){return t.GetLayerByIndex(0).CanvasCssToLayer_DefaultTransform(s,n)}{const o=t.GetLayer(e);return o?o.CanvasCssToLayer(s,n):[0,0]}}IsMouseButtonDown(e){return e=Math.floor(e),!!this._buttonMap[e]}_IsMouseOverCanvas(){return this._mouseXcanvas>=0&&this._mouseYcanvas>=0&&this._mouseXcanvas<this._runtime.GetCanvasCssWidth()&&this._mouseYcanvas<this._runtime.GetCanvasCssHeight()}SetCursorStyle(e){r!==e&&(r=e,this.PostToDOM("cursor",e))}async SetCursorObjectClass(e){if(o.Platform.IsMobile||!e)return;const t=e.GetFirstPicked();if(!t)return;const s=t.GetWorldInfo(),n=t.GetCurrentImageInfo();if(!s||!n)return;if(r===n)return;r=n;const i=`url(${await n.ExtractImageToBlobURL()}) ${Math.round(s.GetOriginX()*n.GetWidth())} ${Math.round(s.GetOriginY()*n.GetHeight())}, auto`;this.PostToDOM("cursor",i)}_RequestPointerLock(e){this.#e||this.#t||(this.#t=!0,this._PostToDOMMaybeSync("request-pointer-lock",{"unadjustedMovement":e}))}_ReleasePointerLock(){this.#e&&(this.#t=!1,this.PostToDOM("release-pointer-lock"))}_GetMovementX(){return this.#n}_GetMovementY(){return this.#o}_OnPointerLockChange(e){this._UpdatePointerLockState(e["hasPointerLock"])}_OnPointerLockError(e){this._UpdatePointerLockState(e["hasPointerLock"]),this.GetSdkType().DispatchScriptEvent("pointerlockerror"),this.Trigger(o.Plugins.Mouse.Cnds.OnPointerLockError)}_UpdatePointerLockState(e){this.#t=!1,this.#e!==e&&(this.#e=e,this.GetSdkType().DispatchScriptEvent("pointerlockchange",!1,{hasPointerLock:e}),this.#e?this.Trigger(o.Plugins.Mouse.Cnds.OnPointerLocked):this.Trigger(o.Plugins.Mouse.Cnds.OnPointerUnlocked))}_HasPointerLock(){return this.#e}#i(e){this.#r(e["movementX"],e["movementY"])}GetDebuggerProperties(){const e="plugins.mouse";return[{title:e+".name",properties:[{name:e+".debugger.absolute-position",value:this._mouseXcanvas+","+this._mouseYcanvas},{name:e+".debugger.left-button",value:this._buttonMap[0]},{name:e+".debugger.middle-button",value:this._buttonMap[1]},{name:e+".debugger.right-button",value:this._buttonMap[2]},{name:e+".debugger.button-4",value:this._buttonMap[3]},{name:e+".debugger.button-5",value:this._buttonMap[4]}]},{title:e+".debugger.position-on-each-layer",properties:this._runtime.GetMainRunningLayout().GetLayers().map(e=>({name:"$"+e.GetName(),value:e.CanvasCssToLayer(this._mouseXcanvas,this._mouseYcanvas).join(", ")}))}]}}}{const a=self.C3;a.Plugins.Mouse.Cnds={OnClick(e,t){return this._triggerButton===e&&this._triggerType===t},OnAnyClick:()=>!0,IsButtonDown(e){return this._buttonMap[e]},OnRelease(e){return this._triggerButton===e},IsOverObject(e){const t=this._runtime.GetCurrentCondition().IsInverted(),s=[];return this._IsMouseOverCanvas()&&s.push([this._mouseXcanvas,this._mouseYcanvas]),a.xor(this._runtime.GetCollisionEngine().TestAndSelectCanvasPointOverlap(e,s,t),t)},OnObjectClicked(e,t,s){if(e!==this._triggerButton||t!==this._triggerType)return!1;if(!this._IsMouseOverCanvas())return!1;const n=this._mouseXcanvas,o=this._mouseYcanvas;return this._runtime.GetCollisionEngine().TestAndSelectCanvasPointOverlap(s,[[n,o]],!1)},OnWheel(e){return 2===e||this._triggerDir===e},OnPointerLocked:()=>!0,OnPointerUnlocked:()=>!0,OnPointerLockError:()=>!0,HasPointerLock(){return this._HasPointerLock()},OnMovement:()=>!0}}{const u=self.C3,h=["auto","pointer","text","crosshair","move","help","wait","none"],l=["auto","all-scroll","none","help","pointer","progress","wait","cell","crosshair","text","vertical-text","alias","copy","move","not-allowed","grab","grabbing","col-resize","row-resize","ew-resize","ns-resize","nesw-resize","nwse-resize","zoom-in","zoom-out"];u.Plugins.Mouse.Acts={SetCursor(e){this.SetCursorStyle(h[e])},SetCursor2(e){this.SetCursorStyle(l[e])},SetCursorSprite(e){this.SetCursorObjectClass(e)},RequestPointerLock(e){this._RequestPointerLock(e)},ReleasePointerLock(){this._ReleasePointerLock()}}}self.C3.Plugins.Mouse.Exps={X(e){return this.GetMousePositionForLayer(e)[0]},Y(e){return this.GetMousePositionForLayer(e)[1]},AbsoluteX(){return this._mouseXcanvas},AbsoluteY(){return this._mouseYcanvas},MovementX(){return this._GetMovementX()},MovementY(){return this._GetMovementY()},WheelDeltaX(){return this._wheelDeltaX},WheelDeltaY(){return this._wheelDeltaY},WheelDeltaZ(){return this._wheelDeltaZ}};
+}
+
+// scripts/plugins/Arr/c3runtime/runtime.js
+{
+{const t=self.C3;t.Plugins.Arr=class extends t.SDKPluginBase{constructor(t){super(t)}Release(){super.Release()}}}{const e=self.C3;e.Plugins.Arr.Type=class extends e.SDKTypeBase{constructor(t){super(t)}Release(){super.Release()}OnCreate(){}}}{const r=self.C3,s=self.C3X,i=self.IInstance;function ResizeArray(t,e,s){if(e<t.length)r.truncateArray(t,e);else if(e>t.length)if("function"==typeof s)for(let r=t.length;r<e;++r)t.push(s());else for(let r=t.length;r<e;++r)t.push(s)}r.Plugins.Arr.Instance=class extends r.SDKInstanceBase{constructor(t,e){super(t),this._cx=10,this._cy=1,this._cz=1,this._arr=null,this._forX=[],this._forY=[],this._forZ=[],this._forDepth=-1,e&&(this._cx=e[0],this._cy=e[1],this._cz=e[2]),this._arr=r.MakeFilledArray(this._cx,()=>r.MakeFilledArray(this._cy,()=>r.MakeFilledArray(this._cz,0)))}Release(){this._arr=null,super.Release()}At(t,e,r){return t=Math.floor(t),e=Math.floor(e),r=Math.floor(r),t>=0&&t<this._cx&&e>=0&&e<this._cy&&r>=0&&r<this._cz?this._arr[t][e][r]:0}Set(t,e,r,s){t=Math.floor(t),e=Math.floor(e),r=Math.floor(r),t>=0&&t<this._cx&&e>=0&&e<this._cy&&r>=0&&r<this._cz&&(this._arr[t][e][r]=s)}SetSize(t,e,s){if(t=Math.floor(t),e=Math.floor(e),s=Math.floor(s),t<0&&(t=0),e<0&&(e=0),s<0&&(s=0),this._cx===t&&this._cy===e&&this._cz===s)return;this._cx=t,this._cy=e,this._cz=s;const i=this._arr;ResizeArray(i,t,()=>r.MakeFilledArray(e,()=>r.MakeFilledArray(s,0)));for(let h=0;h<t;++h){ResizeArray(i[h],e,()=>r.MakeFilledArray(s,0));for(let t=0;t<e;++t)ResizeArray(i[h][t],s,0)}}GetWidth(){return this._cx}GetHeight(){return this._cy}GetDepth(){return this._cz}_ShuffleHelper(t,e,r,s,i){for(;e>0;){const h=Math.floor(this._runtime.Random()*e);if(--e,0===t){const t=this.At(e,s,i),r=this.At(h,s,i);this.Set(e,s,i,r),this.Set(h,s,i,t)}else if(1===t){const t=this.At(r,e,i),s=this.At(r,h,i);this.Set(r,e,i,s),this.Set(r,h,i,t)}else if(2===t){const t=this.At(r,s,e),i=this.At(r,s,h);this.Set(r,s,e,i),this.Set(r,s,h,t)}}}GetDebuggerProperties(){const t="plugins.arr.debugger",e="plugins.arr.properties",r=[{title:t+".array-properties.title",properties:[{name:e+".width.name",value:this._cx,onedit:t=>this.SetSize(t,this._cy,this._cz)},{name:e+".height.name",value:this._cy,onedit:t=>this.SetSize(this._cx,t,this._cz)},{name:e+".depth.name",value:this._cz,onedit:t=>this.SetSize(this._cx,this._cy,t)},{name:e+".elements.name",value:this._cx*this._cy*this._cz}]}],s=[];if(1===this._cy&&1===this._cz)for(let t=0;t<this._cx;++t)s.push({name:"$"+t,value:this._arr[t][0][0],onedit:e=>this._arr[t][0][0]=e});else for(let t=0;t<this._cx;++t)s.push({name:"$"+t,value:this._arr[t].toString()});return s.length&&r.push({title:t+".array-data.title",properties:s}),r}GetAsJsonString(){return JSON.stringify({"c2array":!0,"size":[this._cx,this._cy,this._cz],"data":this._arr})}SaveToJson(){return{"size":[this._cx,this._cy,this._cz],"data":this._arr}}LoadFromJson(t){const e=t["size"];this._cx=e[0],this._cy=e[1],this._cz=e[2],this._arr=t["data"]}_GetForX(){return this._forDepth>=0&&this._forDepth<this._forX.length?this._forX[this._forDepth]:0}_GetForY(){return this._forDepth>=0&&this._forDepth<this._forY.length?this._forY[this._forDepth]:0}_GetForZ(){return this._forDepth>=0&&this._forDepth<this._forZ.length?this._forZ[this._forDepth]:0}GetScriptInterfaceClass(){return self.IArrayInstance}};const h=new WeakMap;self.IArrayInstance=class extends i{constructor(){super(),h.set(this,i._GetInitInst().GetSdkInstance())}get width(){return h.get(this).GetWidth()}get height(){return h.get(this).GetHeight()}get depth(){return h.get(this).GetDepth()}setSize(t,e=1,r=1){s.RequireFiniteNumber(t),s.RequireFiniteNumber(e),s.RequireFiniteNumber(r),h.get(this).SetSize(t,e,r)}getAt(t,e=0,r=0){return s.RequireFiniteNumber(t),s.RequireFiniteNumber(e),s.RequireFiniteNumber(r),h.get(this).At(t,e,r)}setAt(t,e,r=0,i=0){if(s.RequireFiniteNumber(e),s.RequireFiniteNumber(r),s.RequireFiniteNumber(i),"number"!=typeof t&&"string"!=typeof t)throw new TypeError("invalid type");h.get(this).Set(e,r,i,t)}}}{const o=self.C3;function DoForEachTrigger(t,e,r,s,i,h){t.PushCopySol(r);h.GetObjectClass().GetCurrentSol().PickOne(h.GetInstance()),e.Retrigger(s,i),t.PopSol(r)}o.Plugins.Arr.Cnds={CompareX(t,e,r){return o.compare(this.At(t,0,0),e,r)},CompareXY(t,e,r,s){return o.compare(this.At(t,e,0),r,s)},CompareXYZ(t,e,r,s,i){return o.compare(this.At(t,e,r),s,i)},ArrForEach(t){const e=this._runtime,r=e.GetEventSheetManager(),s=e.GetCurrentEvent(),i=s.GetSolModifiers(),h=e.GetEventStack(),o=h.GetCurrentStackFrame(),n=h.Push(s),l=++this._forDepth,c=this._forX,a=this._forY,f=this._forZ,_=this._cx,u=this._cy,p=this._cz;if(l===this._forX.length?(c.push(0),a.push(0),f.push(0)):(c[l]=0,a[l]=0,f[l]=0),e.SetDebuggingEnabled(!1),0===t)for(let t=0;t<_;++t)for(let e=0;e<u;++e)for(let h=0;h<p;++h)c[l]=t,a[l]=e,f[l]=h,DoForEachTrigger(r,s,i,o,n,this);else if(1===t)for(let t=0;t<_;++t)for(let e=0;e<u;++e)c[l]=t,a[l]=e,DoForEachTrigger(r,s,i,o,n,this);else for(let t=0;t<_;++t)c[l]=t,DoForEachTrigger(r,s,i,o,n,this);return e.SetDebuggingEnabled(!0),this._forDepth--,h.Pop(),!1},CompareCurrent(t,e){return o.compare(this.At(this._GetForX(),this._GetForY(),this._GetForZ()),t,e)},Contains(t){const e=this._cx,r=this._cy,s=this._cz,i=this._arr;for(let h=0;h<e;++h)for(let e=0;e<r;++e)for(let r=0;r<s;++r)if(i[h][e][r]===t)return!0;return!1},IsEmpty(){return 0===this._cx||0===this._cy||0===this._cz},CompareSize(t,e,r){let s=0;switch(t){case 0:s=this._cx;break;case 1:s=this._cy;break;case 2:s=this._cz}return o.compare(s,e,r)}}}{const n=self.C3;function CompareValues(t,e){if("number"==typeof t&&"number"==typeof e)return t-e;{const r=t.toString(),s=e.toString();return r<s?-1:r>s?1:0}}n.Plugins.Arr.Acts={Clear(t){const e=this._cx,r=this._cy,s=this._cz,i=this._arr;for(let h=0;h<e;++h)for(let e=0;e<r;++e)for(let r=0;r<s;++r)i[h][e][r]=t},SetSize(t,e,r){this.SetSize(t,e,r)},SetX(t,e){this.Set(t,0,0,e)},SetXY(t,e,r){this.Set(t,e,0,r)},SetXYZ(t,e,r,s){this.Set(t,e,r,s)},Push(t,e,r){const s=this._cx,i=this._cy,h=this._cz,o=this._arr;if(0===r){const r=n.MakeFilledArray(i,()=>n.MakeFilledArray(h,e));0===t?o.push(r):o.unshift(r),this._cx++}else if(1===r){for(let r=0;r<s;++r){const s=n.MakeFilledArray(h,e);0===t?o[r].push(s):o[r].unshift(s)}this._cy++}else{for(let r=0;r<s;++r)for(let s=0;s<i;++s)0===t?o[r][s].push(e):o[r][s].unshift(e);this._cz++}},Pop(t,e){const r=this._cx,s=this._cy,i=this._cz,h=this._arr;if(0===e){if(0===r)return;0===t?h.pop():h.shift(),this._cx--}else if(1===e){if(0===s)return;for(let e=0;e<r;++e)0===t?h[e].pop():h[e].shift();this._cy--}else{if(0===i)return;for(let e=0;e<r;++e)for(let r=0;r<s;++r)0===t?h[e][r].pop():h[e][r].shift();this._cz--}},Reverse(t){const e=this._cx,r=this._cy,s=this._cz,i=this._arr;if(0!==e&&0!==r&&0!==s)if(0===t)i.reverse();else if(1===t)for(let t=0;t<e;++t)i[t].reverse();else for(let t=0;t<e;++t)for(let e=0;e<r;++e)i[t][e].reverse()},Sort(t){const e=this._cx,r=this._cy,s=this._cz,i=this._arr;if(0!==e&&0!==r&&0!==s)if(0===t)i.sort((t,e)=>CompareValues(t[0][0],e[0][0]));else if(1===t)for(let t=0;t<e;++t)i[t].sort((t,e)=>CompareValues(t[0],e[0]));else for(let t=0;t<e;++t)for(let e=0;e<r;++e)i[t][e].sort(CompareValues)},Sort2(t){const e=this._cx,r=this._cy,s=this._cz,i=this._arr;if(0!==e&&0!==r&&0!==s)if(0===t)i.sort((t,e)=>{for(let s=0;s<r;++s){const r=CompareValues(t[s][0],e[s][0]);if(0!==r)return r}return 0});else if(1===t)for(let t=0;t<r;++t){const r=[];for(let s=0;s<e;++s)r.push(i[s][t]);r.sort((t,e)=>CompareValues(t[0],e[0]));for(let s=0;s<e;++s)i[s][t]=r[s]}else if(2===t){const t=[];for(let e=0;e<r;++e)t.push(e);t.sort((t,r)=>{for(let s=0;s<e;++s){const e=CompareValues(i[s][t],i[s][r]);if(0!==e)return e}return 0});for(let r=0;r<e;++r){let e=[];for(const s of t)e.push(i[r][s]);i[r]=e}}else if(3===t)for(let t=0;t<e;++t)i[t].sort((t,e)=>CompareValues(t[0],e[0]));else for(let t=0;t<e;++t)for(let e=0;e<r;++e)i[t][e].sort(CompareValues)},Shuffle(t){const e=this._cx,r=this._cy,s=this._cz;if(0!==e&&0!==r&&0!==s)if(0===t)for(let i=0;i<r;++i)for(let r=0;r<s;++r)this._ShuffleHelper(t,e,0,i,r);else if(1===t)for(let i=0;i<e;++i)for(let e=0;e<s;++e)this._ShuffleHelper(t,r,i,0,e);else for(let i=0;i<e;++i)for(let e=0;e<r;++e)this._ShuffleHelper(t,s,i,e,0)},Delete(t,e){if((t=Math.floor(t))<0)return;const r=this._cx,s=this._cy,i=this._cz,h=this._arr;if(0===e){if(t>=r)return;h.splice(t,1),this._cx--}else if(1===e){if(t>=s)return;for(let e=0;e<r;++e)h[e].splice(t,1);this._cy--}else{if(t>=i)return;for(let e=0;e<r;++e)for(let r=0;r<s;++r)h[e][r].splice(t,1);this._cz--}},Insert(t,e,r){if((e=Math.floor(e))<0)return;const s=this._cx,i=this._cy,h=this._cz,o=this._arr;if(0===r){if(e>s)return;o.splice(e,0,n.MakeFilledArray(i,()=>n.MakeFilledArray(h,t))),this._cx++}else if(1===r){if(e>i)return;for(let r=0;r<s;++r)o[r].splice(e,0,n.MakeFilledArray(h,t));this._cy++}else{if(e>h)return;for(let r=0;r<s;++r)for(let s=0;s<i;++s)o[r][s].splice(e,0,t);this._cz++}},SplitString(t,e,r){const s=t.split(e);this.SetSize(s.length,1,1);for(let t=0,e=s.length;t<e;++t){let e=s[t];0===r?String(Number(e))===e&&(e=Number(e)):2===r&&(e=Number(e)),this.Set(t,0,0,e)}},JSONLoad(t){let e=null;try{e=JSON.parse(t)}catch(t){return void console.error("[Construct] Failed to parse JSON: ",t)}if(!e["c2array"])return void console.warn("[Array] Attempted to load JSON that does not appear to be Construct array data - no data loaded");const r=e["size"];this._cx=r[0],this._cy=r[1],this._cz=r[2],this._arr=e["data"]},JSONDownload(t){const e=URL.createObjectURL(new Blob([this.GetAsJsonString()],{type:"application/json"}));this._runtime.InvokeDownload(e,t)}}}self.C3.Plugins.Arr.Exps={At(t,e,r){return this.At(t,e||0,r||0)},Width(){return this._cx},Height(){return this._cy},Depth(){return this._cz},CurX(){return this._GetForX()},CurY(){return this._GetForY()},CurZ(){return this._GetForZ()},CurValue(){return this.At(this._GetForX(),this._GetForY(),this._GetForZ())},Front(){return this.At(0,0,0)},Back(){return this.At(this._cx-1,0,0)},IndexOf(t){const e=this._arr;for(let r=0,s=this._cx;r<s;++r)if(e[r][0][0]===t)return r;return-1},LastIndexOf(t){const e=this._arr;for(let r=this._cx-1;r>=0;--r)if(e[r][0][0]===t)return r;return-1},JoinString(t){let e=[];for(let t=0;t<this._cx;++t)e.push(this.At(t,0,0));return e.join(t)},AsJSON(){return this.GetAsJsonString()}};
 }
 
 // scripts/behaviors/Sin/c3runtime/runtime.js
@@ -1443,7 +1443,7 @@ function or(l, r)
 
 self.C3_ExpressionFuncs = [
 		() => ".",
-		() => 4,
+		() => "Buttons",
 		() => 50,
 		p => {
 			const v0 = p._GetNode(0).GetVar();
@@ -1466,8 +1466,8 @@ self.C3_ExpressionFuncs = [
 			const n0 = p._GetNode(0);
 			return () => n0.ExpInstVar();
 		},
-		() => 5,
-		() => 140,
+		() => "Text",
+		() => 142,
 		p => {
 			const n0 = p._GetNode(0);
 			const n1 = p._GetNode(1);
@@ -1561,6 +1561,7 @@ self.C3_ExpressionFuncs = [
 		() => 260,
 		() => 285,
 		() => "opt",
+		() => 4,
 		p => {
 			const v0 = p._GetNode(0).GetVar();
 			const f1 = p._GetNode(1).GetBoundMethod();
@@ -1604,18 +1605,13 @@ self.C3_ExpressionFuncs = [
 			const f1 = p._GetNode(1).GetBoundMethod();
 			return () => (n0.ExpObject() - (8 * f1()));
 		},
-		() => 6,
-		() => 12,
-		() => 17,
-		() => 20,
-		() => 8,
-		() => 22,
+		() => "UI",
 		p => {
 			const n0 = p._GetNode(0);
 			return () => (n0.ExpObject() + 230);
 		},
 		() => "Time Clock",
-		() => "https://timeclock.gamegen.nexus/",
+		() => "https://timeclock.gamegen.nexus/student",
 		() => "Game Gen Time Clock",
 		() => "Braincert Lessons",
 		() => "https://gamegen.braincert.com/account/login",
@@ -1624,31 +1620,226 @@ self.C3_ExpressionFuncs = [
 		() => "Checked in with your mentor, yeah!",
 		() => "Showing off your work, nice job!",
 		() => "Getting into the action, excellent!",
-		() => 0.5,
 		() => 567,
 		() => 93,
+		() => 5,
+		() => 0.5,
 		() => "Juicy",
-		() => "Good morning, ready to start a new day?",
-		() => "What could possibly go wrong?",
-		() => "Chili Dogs!",
-		() => "I've run out of things to say.",
-		p => {
-			const n0 = p._GetNode(0);
-			return () => n0.ExpObject(0);
-		},
+		() => "Morning",
 		p => {
 			const n0 = p._GetNode(0);
 			const f1 = p._GetNode(1).GetBoundMethod();
 			const f2 = p._GetNode(2).GetBoundMethod();
-			return () => n0.ExpObject(f1(f2(1, 4)));
+			const n3 = p._GetNode(3);
+			return () => n0.ExpObject(f1(f2(0, n3.ExpObject())));
 		},
-		() => "Megaman",
+		() => "Afternoon",
+		() => "Evening",
+		() => "Night",
 		p => {
 			const f0 = p._GetNode(0).GetBoundMethod();
-			return () => f0(0, 1, 2);
+			const f1 = p._GetNode(1).GetBoundMethod();
+			return () => f0(f1(1, 101));
+		},
+		() => 65,
+		() => 94,
+		() => 95,
+		() => "Megaman",
+		() => "Left",
+		() => "Right",
+		() => "Idle",
+		p => {
+			const f0 = p._GetNode(0).GetBoundMethod();
+			return () => f0("Left", "Right", "Idle");
 		},
 		() => "Walk",
-		() => "Stand"
+		() => "Stand",
+		() => "Wario",
+		p => {
+			const f0 = p._GetNode(0).GetBoundMethod();
+			return () => f0(1);
+		},
+		() => 0.6,
+		() => "EnterDoor",
+		p => {
+			const n0 = p._GetNode(0);
+			const f1 = p._GetNode(1).GetBoundMethod();
+			return () => (n0.ExpObject() - (50 * f1()));
+		},
+		() => 728,
+		() => "Inside",
+		() => 0.005,
+		() => "ExitDoor",
+		() => "Scene",
+		() => 1463,
+		() => 729,
+		() => -50,
+		p => {
+			const n0 = p._GetNode(0);
+			const f1 = p._GetNode(1).GetBoundMethod();
+			return () => (n0.ExpObject() + (50 * f1()));
+		},
+		() => 768,
+		() => "Walking",
+		() => "Woah you just leveled up, That's awesome!",
+		() => "Level 1",
+		() => "Level 2",
+		() => "Level 3",
+		() => "Level 4",
+		() => "Level 5",
+		() => 6,
+		() => 12,
+		() => 1000,
+		() => 17,
+		() => 20,
+		() => 759,
+		() => 8,
+		() => 22,
+		() => "ShopUI",
+		() => "Close",
+		() => "Hidden",
+		() => "Customize",
+		() => "UI Shop",
+		p => {
+			const f0 = p._GetNode(0).GetBoundMethod();
+			const v1 = p._GetNode(1).GetVar();
+			const f2 = p._GetNode(2).GetBoundMethod();
+			const f3 = p._GetNode(3).GetBoundMethod();
+			const n4 = p._GetNode(4);
+			return () => f0(1, v1.GetValue(), f2(f3(n4.ExpObject(), 1, " ")));
+		},
+		p => {
+			const n0 = p._GetNode(0);
+			const v1 = p._GetNode(1).GetVar();
+			return () => (n0.ExpObject() + v1.GetValue());
+		},
+		p => {
+			const n0 = p._GetNode(0);
+			const v1 = p._GetNode(1).GetVar();
+			return () => (n0.ExpObject() - v1.GetValue());
+		},
+		p => {
+			const n0 = p._GetNode(0);
+			const v1 = p._GetNode(1).GetVar();
+			const v2 = p._GetNode(2).GetVar();
+			return () => (((n0.ExpObject() - v1.GetValue()) + 6) - v2.GetValue());
+		},
+		p => {
+			const v0 = p._GetNode(0).GetVar();
+			const v1 = p._GetNode(1).GetVar();
+			return () => (v0.GetValue() - v1.GetValue());
+		},
+		p => {
+			const n0 = p._GetNode(0);
+			return () => (n0.ExpObject() - 12);
+		},
+		p => {
+			const v0 = p._GetNode(0).GetVar();
+			const v1 = p._GetNode(1).GetVar();
+			return () => ((v0.GetValue() + v1.GetValue()) / 2);
+		},
+		p => {
+			const f0 = p._GetNode(0).GetBoundMethod();
+			const v1 = p._GetNode(1).GetVar();
+			const v2 = p._GetNode(2).GetVar();
+			const v3 = p._GetNode(3).GetVar();
+			const v4 = p._GetNode(4).GetVar();
+			const v5 = p._GetNode(5).GetVar();
+			return () => f0(1, Math.floor((((v1.GetValue() - v2.GetValue()) + v3.GetValue()) / (v4.GetValue() + v5.GetValue()))));
+		},
+		() => "row",
+		p => {
+			const f0 = p._GetNode(0).GetBoundMethod();
+			const v1 = p._GetNode(1).GetVar();
+			return () => (f0(v1.GetValue(), "|") - 1);
+		},
+		p => {
+			const f0 = p._GetNode(0).GetBoundMethod();
+			const f1 = p._GetNode(1).GetBoundMethod();
+			const f2 = p._GetNode(2).GetBoundMethod();
+			const v3 = p._GetNode(3).GetVar();
+			const f4 = p._GetNode(4).GetBoundMethod();
+			return () => f0(f1(f2(v3.GetValue(), f4("row"), "|"), 0, ":"));
+		},
+		p => {
+			const f0 = p._GetNode(0).GetBoundMethod();
+			const f1 = p._GetNode(1).GetBoundMethod();
+			const v2 = p._GetNode(2).GetVar();
+			const f3 = p._GetNode(3).GetBoundMethod();
+			return () => f0(f1(v2.GetValue(), f3("row"), "|"), 1, ":");
+		},
+		p => {
+			const f0 = p._GetNode(0).GetBoundMethod();
+			const v1 = p._GetNode(1).GetVar();
+			return () => f0(v1.GetValue(), ",");
+		},
+		p => {
+			const v0 = p._GetNode(0).GetVar();
+			return () => and("Unlocked At Level ", v0.GetValue());
+		},
+		() => "theme",
+		p => {
+			const v0 = p._GetNode(0).GetVar();
+			return () => (v0.GetValue() - 1);
+		},
+		p => {
+			const f0 = p._GetNode(0).GetBoundMethod();
+			const v1 = p._GetNode(1).GetVar();
+			return () => Math.floor((f0("theme") / v1.GetValue()));
+		},
+		p => {
+			const f0 = p._GetNode(0).GetBoundMethod();
+			const v1 = p._GetNode(1).GetVar();
+			return () => (f0("theme") % v1.GetValue());
+		},
+		p => {
+			const f0 = p._GetNode(0).GetBoundMethod();
+			const v1 = p._GetNode(1).GetVar();
+			const v2 = p._GetNode(2).GetVar();
+			const v3 = p._GetNode(3).GetVar();
+			const v4 = p._GetNode(4).GetVar();
+			return () => f0(v1.GetValue(), (v2.GetValue() - (v3.GetValue() * v4.GetValue())));
+		},
+		p => {
+			const v0 = p._GetNode(0).GetVar();
+			const v1 = p._GetNode(1).GetVar();
+			const v2 = p._GetNode(2).GetVar();
+			const v3 = p._GetNode(3).GetVar();
+			const v4 = p._GetNode(4).GetVar();
+			const v5 = p._GetNode(5).GetVar();
+			const v6 = p._GetNode(6).GetVar();
+			const v7 = p._GetNode(7).GetVar();
+			const v8 = p._GetNode(8).GetVar();
+			return () => (((v0.GetValue() - (((v1.GetValue() * v2.GetValue()) + ((v3.GetValue() - 1) * v4.GetValue())) / 2)) + (v5.GetValue() * (v6.GetValue() + v7.GetValue()))) + (v8.GetValue() / 2));
+		},
+		p => {
+			const v0 = p._GetNode(0).GetVar();
+			const v1 = p._GetNode(1).GetVar();
+			const v2 = p._GetNode(2).GetVar();
+			const v3 = p._GetNode(3).GetVar();
+			const v4 = p._GetNode(4).GetVar();
+			return () => ((v0.GetValue() + (v1.GetValue() * (v2.GetValue() + v3.GetValue()))) + (v4.GetValue() / 2));
+		},
+		p => {
+			const f0 = p._GetNode(0).GetBoundMethod();
+			const f1 = p._GetNode(1).GetBoundMethod();
+			const v2 = p._GetNode(2).GetVar();
+			const f3 = p._GetNode(3).GetBoundMethod();
+			return () => f0(f1(v2.GetValue(), f3("theme"), ","));
+		},
+		p => {
+			const v0 = p._GetNode(0).GetVar();
+			const v1 = p._GetNode(1).GetVar();
+			const v2 = p._GetNode(2).GetVar();
+			const v3 = p._GetNode(3).GetVar();
+			const v4 = p._GetNode(4).GetVar();
+			const v5 = p._GetNode(5).GetVar();
+			return () => (((Math.ceil((v0.GetValue() / v1.GetValue())) * (v2.GetValue() + v3.GetValue())) - v4.GetValue()) + v5.GetValue());
+		},
+		p => {
+			const f0 = p._GetNode(0).GetBoundMethod();
+			return () => f0("ShopUI");
+		}
 ];
 
 

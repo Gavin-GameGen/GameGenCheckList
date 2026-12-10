@@ -67,22 +67,65 @@ export function updateProgressBar(runtime, totalExp) {
   const text = runtime.objects.STextProgBarNum?.getFirstInstance();
   const levelText = runtime.objects.STextLevel?.getFirstInstance();
 
-  if (bar) {
-    if (!originFraction.has(bar)) {
-      const bb = bar.getBoundingBox();
-      originFraction.set(bar, bb.width > 0 ? (bar.x - bb.left) / bb.width : 0.5);
-    }
-    // The track to fill: the background if it is there, otherwise the bar's own spot.
-    const track = (bg ?? bar).getBoundingBox();
-    const width = track.width * info.fraction;
-
-    bar.width = width;
-    bar.x = track.left + width * originFraction.get(bar);
-    bar.isVisible = width >= 1;
-  }
+  // The track to fill: the background if it is there, otherwise the bar's own spot.
+  if (bar) fillBar(bar, (bg ?? bar).getBoundingBox(), info.fraction);
 
   if (text) text.text = BAR_TEXT(info);
   if (levelText) levelText.text = LEVEL_TEXT(info);
 
   return info;
+}
+
+// Stretches `bar` from the left edge of `track` (a bounding box) to `fraction`
+// (0..1) of its width, whatever origin the sprite has.
+function fillBar(bar, track, fraction) {
+  if (!originFraction.has(bar)) {
+    const bb = bar.getBoundingBox();
+    originFraction.set(bar, bb.width > 0 ? (bar.x - bb.left) / bb.width : 0.5);
+  }
+  const f = Math.min(1, Math.max(0, Number(fraction) || 0));
+  const width = track.width * f;
+
+  bar.width = width;
+  bar.x = track.left + width * originFraction.get(bar);
+  bar.isVisible = width >= 1;
+}
+
+// ---------------------------------------------------------------- the daily bar
+// GUI_DailyEXPBar (student view) shows how much of today's checklist EXP the
+// student has earned: empty with nothing ticked, full with everything ticked.
+//
+// "Everything" is the sum of the EXP of the items actually on today's list
+// (after itemsForToday() in schedule.js), so a day with an extra item, like
+// the Friday item, just has a bigger total - the bar still ends up full when
+// every box is ticked. On a weekend-locked day the list is empty and the bar
+// stays empty.
+//
+// The bar has no background, so the size and spot it was given in the editor
+// is the full bar: move or resize it there and the fill follows.
+//
+// Two things feed it, and either can arrive first:
+//   LoadChecklist -> updateDailyBar(runtime, { items })   today's list
+//   LoadTotals    -> updateDailyBar(runtime, { earned })  today's pending_exp
+
+const dailyBar = { earned: 0, max: 0 };
+const dailyTrack = new WeakMap();   // the bar's editor-placed box, per instance
+
+export function updateDailyBar(runtime, { items, earned } = {}) {
+  if (items !== undefined)
+    dailyBar.max = (items ?? []).reduce((sum, i) => sum + (Number(i.exp) || 0), 0);
+  if (earned !== undefined)
+    dailyBar.earned = Math.max(0, Number(earned) || 0);
+
+  const fraction = dailyBar.max > 0 ? dailyBar.earned / dailyBar.max : 0;
+
+  const bar = runtime.objects.GUI_DailyEXPBar?.getFirstInstance();
+  if (bar) {
+    if (!dailyTrack.has(bar)) {
+      const bb = bar.getBoundingBox();
+      dailyTrack.set(bar, { left: bb.left, width: bb.width });
+    }
+    fillBar(bar, dailyTrack.get(bar), fraction);
+  }
+  return { ...dailyBar, fraction: Math.min(1, fraction) };
 }

@@ -61,7 +61,7 @@ export const canMentor = role => MENTOR_ROLES.includes(role);
 const MOCK_USERS = [
   { user_id: "u01", display_name: "Test Admin",       role: "admin",   mentor: "",             total_exp:    0,   avatar_url: null },
   { user_id: "u02", display_name: "Test Mentor",      role: "mentor",  mentor: "",             total_exp:    0,   avatar_url: null },
-  { user_id: "u03", display_name: "Test Student",     role: "student", mentor: "Test Mentor",  total_exp:  340,   avatar_url: null },
+  { user_id: "u03", display_name: "Test Student",     role: "student", mentor: "Test Mentor",  total_exp:  11340,   avatar_url: null },
   { user_id: "u04", display_name: "Test Pending",     role: "pending", mentor: "",             total_exp:    0,   avatar_url: null },
     //======================= ABOVE ARE THE ROLES YOU WILL BE SIGNED IN AS WHEN YOU SELECT A ROLE ==================================
   { user_id: "u05", display_name: "Alex Admin",       role: "admin",   mentor: "",             total_exp:    0,   avatar_url: null },
