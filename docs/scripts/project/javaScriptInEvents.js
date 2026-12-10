@@ -222,22 +222,6 @@ const scriptsInEvents = {
 		tapDetailText(runtime);
 	},
 
-	async Viewswitch_Event2(runtime, localVars)
-	{
-		// Shows the button for admins and sets its wording for this view.
-		initViewSwitch(runtime);
-	},
-
-	async Viewswitch_Event4(runtime, localVars)
-	{
-		switchViewFromTap(runtime);
-	},
-
-	async Viewswitch_Event6(runtime, localVars)
-	{
-		switchViewFromTap(runtime);
-	},
-
 	async Adminlogic_Event2(runtime, localVars)
 	{
 		// The bar gets a real HTML text box laid over ASpriteSearchBarBG
@@ -410,14 +394,20 @@ const scriptsInEvents = {
 		closeMentorDropdown(runtime);
 	},
 
-	async Studentfeaturelogic_Event27_Act1(runtime, localVars)
+	async Viewswitch_Event2(runtime, localVars)
 	{
-		loadJuicyDialogue(runtime);
+		// Shows the button for admins and sets its wording for this view.
+		initViewSwitch(runtime);
 	},
 
-	async Studentfeaturelogic_Event66_Act1(runtime, localVars)
+	async Viewswitch_Event4(runtime, localVars)
 	{
-		playLevelUp(runtime);
+		switchViewFromTap(runtime);
+	},
+
+	async Viewswitch_Event6(runtime, localVars)
+	{
+		switchViewFromTap(runtime);
 	},
 
 	async Studentuicustomization_Event7_Act6(runtime, localVars)
@@ -441,6 +431,16 @@ const scriptsInEvents = {
 			padding: 10,
 			modal: true
 		});
+	},
+
+	async Studentfeaturelogic_Event27_Act1(runtime, localVars)
+	{
+		loadJuicyDialogue(runtime);
+	},
+
+	async Studentfeaturelogic_Event66_Act1(runtime, localVars)
+	{
+		playLevelUp(runtime);
 	}
 };
 
