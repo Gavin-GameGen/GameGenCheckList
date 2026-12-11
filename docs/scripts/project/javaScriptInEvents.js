@@ -410,6 +410,16 @@ const scriptsInEvents = {
 		switchViewFromTap(runtime);
 	},
 
+	async Studentfeaturelogic_Event27_Act1(runtime, localVars)
+	{
+		loadJuicyDialogue(runtime);
+	},
+
+	async Studentfeaturelogic_Event66_Act1(runtime, localVars)
+	{
+		playLevelUp(runtime);
+	},
+
 	async Studentuicustomization_Event7_Act6(runtime, localVars)
 	{
 		destroyScroller("shop");
@@ -431,16 +441,6 @@ const scriptsInEvents = {
 			padding: 10,
 			modal: true
 		});
-	},
-
-	async Studentfeaturelogic_Event27_Act1(runtime, localVars)
-	{
-		loadJuicyDialogue(runtime);
-	},
-
-	async Studentfeaturelogic_Event66_Act1(runtime, localVars)
-	{
-		playLevelUp(runtime);
 	}
 };
 
