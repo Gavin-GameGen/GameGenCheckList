@@ -12,5 +12,6 @@ import { orderAdminUsers, reorderAdminUsers, decorateAdminRows, resetAdminSearch
 import { initViewSwitch, switchViewFromTap } from "./viewswitch.js";
 import { bootSignedIn } from "./boot.js";
 import { loadStudentIdentity } from "./identity.js";
+import { loadSettings, saveSetting } from "./settings.js";
 import { initEventBox, destroyEventBox, tapEventBox, openEventBox, closeEventBox, isEventBoxOpen, initStudentEvent, EVENTS } from "./eventsystem.js";
 import { loadJuicyDialogue, JUICY_DIALOGUE } from "./juicy.js";

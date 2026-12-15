@@ -448,6 +448,14 @@
 					}
 				},
 				{
+					"name": "settings.js",
+					"type": "application/javascript",
+					"sid": 342125042349730,
+					"script-info": {
+						"purpose": "none"
+					}
+				},
+				{
 					"name": "importForEvents.js",
 					"type": "application/javascript",
 					"sid": 554412935259982,
