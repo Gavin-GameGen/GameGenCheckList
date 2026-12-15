@@ -12,6 +12,7 @@ import { orderAdminUsers, reorderAdminUsers, decorateAdminRows, resetAdminSearch
 import { initViewSwitch, switchViewFromTap } from "./viewswitch.js";
 import { bootSignedIn } from "./boot.js";
 import { loadStudentIdentity } from "./identity.js";
+import { loadSettings, saveSetting } from "./settings.js";
 import { initEventBox, destroyEventBox, tapEventBox, openEventBox, closeEventBox, isEventBoxOpen, initStudentEvent, EVENTS } from "./eventsystem.js";
 import { loadJuicyDialogue, JUICY_DIALOGUE } from "./juicy.js";
 
@@ -103,6 +104,9 @@ const scriptsInEvents = {
 		// Show the user's Discord picture (SSpriteAvatar) and username (STextStudentName).
 		// Not awaited, so the checklist doesn't wait on the picture download.
 		loadStudentIdentity(runtime);
+		
+		// Put back what the user has customized, e.g. their theme (settings.js).
+		loadSettings(runtime);
 		
 		// Events (eventsystem.js): SSpriteEvent and STextEventInfo stay hidden until
 		// a mentor starts an event, then show its name and a countdown until it
@@ -220,22 +224,6 @@ const scriptsInEvents = {
 	async Mentorlogic_Event24(runtime, localVars)
 	{
 		tapDetailText(runtime);
-	},
-
-	async Viewswitch_Event2(runtime, localVars)
-	{
-		// Shows the button for admins and sets its wording for this view.
-		initViewSwitch(runtime);
-	},
-
-	async Viewswitch_Event4(runtime, localVars)
-	{
-		switchViewFromTap(runtime);
-	},
-
-	async Viewswitch_Event6(runtime, localVars)
-	{
-		switchViewFromTap(runtime);
 	},
 
 	async Adminlogic_Event2(runtime, localVars)
@@ -410,6 +398,22 @@ const scriptsInEvents = {
 		closeMentorDropdown(runtime);
 	},
 
+	async Viewswitch_Event2(runtime, localVars)
+	{
+		// Shows the button for admins and sets its wording for this view.
+		initViewSwitch(runtime);
+	},
+
+	async Viewswitch_Event4(runtime, localVars)
+	{
+		switchViewFromTap(runtime);
+	},
+
+	async Viewswitch_Event6(runtime, localVars)
+	{
+		switchViewFromTap(runtime);
+	},
+
 	async Studentfeaturelogic_Event27_Act1(runtime, localVars)
 	{
 		loadJuicyDialogue(runtime);
@@ -441,6 +445,12 @@ const scriptsInEvents = {
 			padding: 10,
 			modal: true
 		});
+	},
+
+	async Studentuicustomization_Event23_Act3(runtime, localVars)
+	{
+		// Attach it to their account (settings.js).
+		saveSetting(runtime, "theme");
 	}
 };
 

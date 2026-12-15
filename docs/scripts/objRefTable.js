@@ -150,6 +150,7 @@ self.C3_GetObjectRefTable = function () {
 		C3.Plugins.Sprite.Acts.MoveToTop,
 		C3.JavaScriptInEvents.Studentuicustomization_Event20_Act4,
 		C3.Plugins.Sprite.Cnds.IsVisible,
+		C3.JavaScriptInEvents.Studentuicustomization_Event23_Act3,
 		C3.Plugins.Mouse.Cnds.OnWheel,
 		C3.Plugins.System.Cnds.Every
 	];

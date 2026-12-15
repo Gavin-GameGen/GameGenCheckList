@@ -234,6 +234,14 @@ function writeMockEvent(e) {
   try { localStorage.setItem(MOCK_EVENT_KEY, JSON.stringify(e)); } catch {}
 }
 
+// ---------------------------------------------------------------- mock settings
+// user_id -> { theme: 4, ... }, kept in this browser so a saved theme is still
+// there after a reload in mock mode too.
+const MOCK_SETTINGS_KEY = "checkin:mock:settings";
+function readMockSettings() {
+  try { return JSON.parse(localStorage.getItem(MOCK_SETTINGS_KEY) ?? "null") ?? {}; } catch { return {}; }
+}
+
 // ---------------------------------------------------------------- mock
 const mock = {
   users: structuredClone(MOCK_USERS),
@@ -548,8 +556,21 @@ const mock = {
     if (e && e.id === eventId) writeMockEvent({ ...e, cancelled: true });
   },
 
+  // what the signed-in user has customized (settings.js)  -> { theme: 4, ... }
+  async getMySettings() {
+    const me = this._requireRole("student", ...MENTOR_ROLES);
+    return readMockSettings()[me.user_id] ?? {};
+  },
+  async saveMySetting(name, value) {
+    const me = this._requireRole("student", ...MENTOR_ROLES);
+    const all = readMockSettings();
+    all[me.user_id] = { ...all[me.user_id], [name]: value };
+    try { localStorage.setItem(MOCK_SETTINGS_KEY, JSON.stringify(all)); } catch {}
+  },
+
   reset() {
     try { localStorage.removeItem(MOCK_EVENT_KEY); } catch {}
+    try { localStorage.removeItem(MOCK_SETTINGS_KEY); } catch {}
     this.users = structuredClone(MOCK_USERS);
     this.assignments = assignmentsFromUsers(MOCK_USERS);
     this.items = structuredClone(MOCK_ITEMS);
@@ -743,6 +764,15 @@ const supabaseApi = {
   },
   async cancelEvent(eventId) {
     check(await client().rpc("cancel_event", { p_event_id: eventId }));
+  },
+
+  // what the signed-in user has customized (settings.js, settings.sql)
+  //   -> { theme: 4, ... }, {} if nothing has been saved
+  async getMySettings() {
+    return check(await client().rpc("get_my_settings")) ?? {};
+  },
+  async saveMySetting(name, value) {
+    check(await client().rpc("save_my_setting", { p_name: name, p_value: value }));
   }
 };
 
