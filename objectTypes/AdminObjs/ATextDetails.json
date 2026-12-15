@@ -1,0 +1,10 @@
+{
+	"name": "ATextDetails",
+	"plugin-id": "Text",
+	"sid": 259693670310634,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [],
+	"behaviorTypes": [],
+	"effectTypes": []
+}

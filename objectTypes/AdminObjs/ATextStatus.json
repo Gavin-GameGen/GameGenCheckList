@@ -1,0 +1,10 @@
+{
+	"name": "ATextStatus",
+	"plugin-id": "Text",
+	"sid": 244544270390062,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [],
+	"behaviorTypes": [],
+	"effectTypes": []
+}

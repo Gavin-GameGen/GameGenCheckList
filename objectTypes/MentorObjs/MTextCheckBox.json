@@ -1,0 +1,18 @@
+{
+	"name": "MTextCheckBox",
+	"plugin-id": "Text",
+	"sid": 256846344386869,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [
+		{
+			"name": "itemId",
+			"type": "number",
+			"desc": "The checklist item this heading names",
+			"show": true,
+			"sid": 881004821330008
+		}
+	],
+	"behaviorTypes": [],
+	"effectTypes": []
+}

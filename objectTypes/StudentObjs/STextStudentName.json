@@ -1,0 +1,10 @@
+{
+	"name": "STextStudentName",
+	"plugin-id": "Text",
+	"sid": 198094618399056,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [],
+	"behaviorTypes": [],
+	"effectTypes": []
+}

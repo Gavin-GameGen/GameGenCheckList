@@ -1,0 +1,18 @@
+{
+	"name": "ATextDetail",
+	"plugin-id": "Text",
+	"sid": 712020463174657,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [
+		{
+			"name": "part",
+			"type": "string",
+			"desc": "title, body, close or hint - set by detailbox.js",
+			"show": true,
+			"sid": 390706533385822
+		}
+	],
+	"behaviorTypes": [],
+	"effectTypes": []
+}

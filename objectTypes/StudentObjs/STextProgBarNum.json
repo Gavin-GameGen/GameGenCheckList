@@ -1,0 +1,10 @@
+{
+	"name": "STextProgBarNum",
+	"plugin-id": "Text",
+	"sid": 816150523194380,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [],
+	"behaviorTypes": [],
+	"effectTypes": []
+}

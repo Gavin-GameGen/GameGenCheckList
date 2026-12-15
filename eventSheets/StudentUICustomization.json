@@ -1,0 +1,1423 @@
+{
+	"name": "StudentUICustomization",
+	"events": [
+		{
+			"eventType": "variable",
+			"name": "CurrentTheme",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 522284515686957
+		},
+		{
+			"eventType": "variable",
+			"name": "UIShopOpen",
+			"type": "boolean",
+			"initialValue": "false",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 353454970179057
+		},
+		{
+			"eventType": "variable",
+			"name": "ShopRows",
+			"type": "string",
+			"initialValue": "1:0,1,2|2:3,4,5|3:6,7,8,9|4:10",
+			"comment": "The shop's rows, top to bottom. Each row is  Level:Themes  and rows are split by | . Example 1:0,1|2:2,3,4 = a row unlocked at Level 1 with themes 0 and 1, then a row at Level 2 with themes 2, 3 and 4. A theme number is the SSpriteShopUIButton frame shown and the value passed to UpdateTheme.",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 964913159946662
+		},
+		{
+			"eventType": "variable",
+			"name": "ShopPad",
+			"type": "number",
+			"initialValue": "30",
+			"comment": "Space between the edge of the shop background and its contents.",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 892626630119547
+		},
+		{
+			"eventType": "variable",
+			"name": "ShopGap",
+			"type": "number",
+			"initialValue": "20",
+			"comment": "Space between theme buttons, across and down.",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 570893233084943
+		},
+		{
+			"eventType": "variable",
+			"name": "ShopTitleGap",
+			"type": "number",
+			"initialValue": "6",
+			"comment": "Space between a row's title and its buttons.",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 935064231389821
+		},
+		{
+			"eventType": "variable",
+			"name": "ShopRowGap",
+			"type": "number",
+			"initialValue": "30",
+			"comment": "Space between the end of one row and the next row's title.",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 818605046303606
+		},
+		{
+			"eventType": "variable",
+			"name": "ShopBarW",
+			"type": "number",
+			"initialValue": "18",
+			"comment": "Width of the shop's scroll bar.",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 790607693048993
+		},
+		{
+			"eventType": "variable",
+			"name": "ShopWheelStep",
+			"type": "number",
+			"initialValue": "80",
+			"comment": "How far one mouse-wheel notch scrolls the shop.",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 870209317683653
+		},
+		{
+			"eventType": "variable",
+			"name": "ShopTop",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "Top of the shop's scrolling area. Set when the shop opens.",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 127675888557363
+		},
+		{
+			"eventType": "variable",
+			"name": "ShopBottom",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "Bottom of the shop's scrolling area. Set when the shop opens.",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 370483168914625
+		},
+		{
+			"eventType": "variable",
+			"name": "ShopScrollPending",
+			"type": "boolean",
+			"initialValue": "false",
+			"comment": "Set when the shop is built, so the scroll bar is set up one event later, once the new rows exist.",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 937603853860465
+		},
+		{
+			"eventType": "variable",
+			"name": "ShopIdleTimer",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 438907862415251
+		},
+		{
+			"eventType": "variable",
+			"name": "ShopIdleLimit",
+			"type": "number",
+			"initialValue": "15",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 278555171833422
+		},
+		{
+			"functionName": "UpdateTheme",
+			"functionDescription": "",
+			"functionCategory": "",
+			"functionReturnType": "none",
+			"functionCopyPicked": false,
+			"functionIsAsync": false,
+			"functionParameters": [
+				{
+					"name": "ThemeVal",
+					"type": "number",
+					"initialValue": "0",
+					"comment": "",
+					"sid": 834830610154591
+				}
+			],
+			"eventType": "function-block",
+			"conditions": [],
+			"actions": [],
+			"sid": 564351342212770,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [],
+					"actions": [
+						{
+							"id": "set-animation-frame",
+							"objectClass": "Border_Checklist",
+							"sid": 378168616298643,
+							"parameters": {
+								"frame-number": "ThemeVal"
+							}
+						},
+						{
+							"id": "set-animation-frame",
+							"objectClass": "SSpriteEvent",
+							"sid": 441900071830047,
+							"parameters": {
+								"frame-number": "ThemeVal"
+							}
+						},
+						{
+							"id": "set-animation-frame",
+							"objectClass": "Border_Scene",
+							"sid": 314502263294318,
+							"parameters": {
+								"frame-number": "ThemeVal"
+							}
+						},
+						{
+							"id": "set-animation-frame",
+							"objectClass": "GUI_Button_Braincert",
+							"sid": 125196280159150,
+							"parameters": {
+								"frame-number": "ThemeVal"
+							}
+						},
+						{
+							"id": "set-animation-frame",
+							"objectClass": "GUI_Button_TimeClock",
+							"sid": 781630873300779,
+							"parameters": {
+								"frame-number": "ThemeVal"
+							}
+						},
+						{
+							"id": "set-animation-frame",
+							"objectClass": "BKG",
+							"sid": 168242556575012,
+							"parameters": {
+								"frame-number": "ThemeVal"
+							}
+						},
+						{
+							"id": "set-animation-frame",
+							"objectClass": "SSpriteUICustomizeButton",
+							"sid": 576436898477917,
+							"parameters": {
+								"frame-number": "ThemeVal"
+							}
+						},
+						{
+							"id": "set-animation-frame",
+							"objectClass": "DefaultBackground",
+							"sid": 789908509199410,
+							"parameters": {
+								"frame-number": "ThemeVal"
+							}
+						},
+						{
+							"id": "set-animation-frame",
+							"objectClass": "SSpriteLockedBackground",
+							"sid": 369470228834171,
+							"parameters": {
+								"frame-number": "ThemeVal"
+							}
+						},
+						{
+							"id": "set-animation",
+							"objectClass": "SSpriteButton",
+							"sid": 533657808904702,
+							"disabled": true,
+							"parameters": {
+								"animation": "\"\" & ThemeVal",
+								"from": "beginning"
+							}
+						}
+					],
+					"sid": 498123200570013
+				}
+			]
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-tap-object",
+					"objectClass": "Touch",
+					"sid": 766862086761286,
+					"parameters": {
+						"object": "SSpriteUICustomizeButton"
+					}
+				}
+			],
+			"actions": [],
+			"sid": 401622807584470,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 111178728345181,
+							"parameters": {
+								"variable": "UIShopOpen"
+							}
+						}
+					],
+					"actions": [
+						{
+							"callFunction": "CloseUIShop",
+							"sid": 825704475602779
+						}
+					],
+					"sid": 286961877451971
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "else",
+							"objectClass": "System",
+							"sid": 719456982020255
+						}
+					],
+					"actions": [
+						{
+							"callFunction": "OpenUIShop",
+							"sid": 964034241618167
+						}
+					],
+					"sid": 458603856545157
+				}
+			]
+		},
+		{
+			"functionName": "OpenUIShop",
+			"functionDescription": "",
+			"functionCategory": "",
+			"functionReturnType": "none",
+			"functionCopyPicked": false,
+			"functionIsAsync": false,
+			"functionParameters": [],
+			"eventType": "function-block",
+			"conditions": [],
+			"actions": [
+				{
+					"id": "move-to-layer",
+					"objectClass": "SSpriteUICustomizeBackground",
+					"sid": 501929637398678,
+					"parameters": {
+						"layer": "\"ShopUI\""
+					}
+				},
+				{
+					"id": "set-text",
+					"objectClass": "STextCustomize",
+					"sid": 697668121296608,
+					"parameters": {
+						"text": "\"Close\""
+					}
+				},
+				{
+					"id": "set-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 478485886709020,
+					"parameters": {
+						"variable": "UIShopOpen",
+						"value": "true"
+					}
+				},
+				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 361582535396270,
+					"parameters": {
+						"variable": "ShopIdleTimer",
+						"value": "0"
+					}
+				},
+				{
+					"callFunction": "BuildUIShop",
+					"sid": 926077657654661
+				}
+			],
+			"sid": 498139002443004
+		},
+		{
+			"functionName": "CloseUIShop",
+			"functionDescription": "",
+			"functionCategory": "",
+			"functionReturnType": "none",
+			"functionCopyPicked": false,
+			"functionIsAsync": false,
+			"functionParameters": [],
+			"eventType": "function-block",
+			"conditions": [],
+			"actions": [
+				{
+					"id": "move-to-layer",
+					"objectClass": "SSpriteUICustomizeBackground",
+					"sid": 864548160732101,
+					"parameters": {
+						"layer": "\"Hidden\""
+					}
+				},
+				{
+					"id": "set-text",
+					"objectClass": "STextCustomize",
+					"sid": 245424880946221,
+					"parameters": {
+						"text": "\"Customize\""
+					}
+				},
+				{
+					"id": "set-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 553943652639808,
+					"parameters": {
+						"variable": "UIShopOpen",
+						"value": "false"
+					}
+				},
+				{
+					"callFunction": "ClearUIShop",
+					"sid": 359090430835453
+				},
+				{
+					"id": "set-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 378777240235354,
+					"parameters": {
+						"variable": "ShopScrollPending",
+						"value": "false"
+					}
+				},
+				{
+					"type": "script",
+					"language": "javascript",
+					"script": [
+						"destroyScroller(\"shop\");"
+					]
+				},
+				{
+					"id": "set-visible",
+					"objectClass": "MScrollTrack",
+					"sid": 396387782131020,
+					"parameters": {
+						"visibility": "invisible"
+					}
+				},
+				{
+					"id": "set-visible",
+					"objectClass": "MScrollThumb",
+					"sid": 304891009087382,
+					"parameters": {
+						"visibility": "invisible"
+					}
+				}
+			],
+			"sid": 145297570510844
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "UI Shop",
+			"description": "The theme shop opened by the Customize button.",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "comment",
+					"text": "Building and clearing the shop. OpenUIShop calls BuildUIShop; CloseUIShop calls ClearUIShop."
+				},
+				{
+					"functionName": "BuildUIShop",
+					"functionDescription": "",
+					"functionCategory": "",
+					"functionReturnType": "none",
+					"functionCopyPicked": false,
+					"functionIsAsync": false,
+					"functionParameters": [],
+					"eventType": "function-block",
+					"conditions": [],
+					"actions": [],
+					"sid": 826678845934594,
+					"children": [
+						{
+							"eventType": "variable",
+							"name": "ShopLevel",
+							"type": "number",
+							"initialValue": "0",
+							"comment": "",
+							"isStatic": false,
+							"isConstant": false,
+							"sid": 213262127265605
+						},
+						{
+							"eventType": "variable",
+							"name": "ShopLeft",
+							"type": "number",
+							"initialValue": "0",
+							"comment": "",
+							"isStatic": false,
+							"isConstant": false,
+							"sid": 337627211505548
+						},
+						{
+							"eventType": "variable",
+							"name": "ShopRight",
+							"type": "number",
+							"initialValue": "0",
+							"comment": "",
+							"isStatic": false,
+							"isConstant": false,
+							"sid": 446528172465668
+						},
+						{
+							"eventType": "variable",
+							"name": "CenterX",
+							"type": "number",
+							"initialValue": "0",
+							"comment": "",
+							"isStatic": false,
+							"isConstant": false,
+							"sid": 165640141522540
+						},
+						{
+							"eventType": "variable",
+							"name": "BtnW",
+							"type": "number",
+							"initialValue": "0",
+							"comment": "",
+							"isStatic": false,
+							"isConstant": false,
+							"sid": 294805016147944
+						},
+						{
+							"eventType": "variable",
+							"name": "BtnH",
+							"type": "number",
+							"initialValue": "0",
+							"comment": "",
+							"isStatic": false,
+							"isConstant": false,
+							"sid": 108838161086133
+						},
+						{
+							"eventType": "variable",
+							"name": "PerLine",
+							"type": "number",
+							"initialValue": "1",
+							"comment": "",
+							"isStatic": false,
+							"isConstant": false,
+							"sid": 219698600548194
+						},
+						{
+							"eventType": "variable",
+							"name": "CursorY",
+							"type": "number",
+							"initialValue": "0",
+							"comment": "",
+							"isStatic": false,
+							"isConstant": false,
+							"sid": 901275915972021
+						},
+						{
+							"eventType": "variable",
+							"name": "RowLevel",
+							"type": "number",
+							"initialValue": "0",
+							"comment": "",
+							"isStatic": false,
+							"isConstant": false,
+							"sid": 709838921139448
+						},
+						{
+							"eventType": "variable",
+							"name": "RowThemes",
+							"type": "string",
+							"initialValue": "",
+							"comment": "",
+							"isStatic": false,
+							"isConstant": false,
+							"sid": 671395321917741
+						},
+						{
+							"eventType": "variable",
+							"name": "ThemeCount",
+							"type": "number",
+							"initialValue": "0",
+							"comment": "",
+							"isStatic": false,
+							"isConstant": false,
+							"sid": 516230390009672
+						},
+						{
+							"eventType": "variable",
+							"name": "Line",
+							"type": "number",
+							"initialValue": "0",
+							"comment": "",
+							"isStatic": false,
+							"isConstant": false,
+							"sid": 423046316773069
+						},
+						{
+							"eventType": "variable",
+							"name": "Col",
+							"type": "number",
+							"initialValue": "0",
+							"comment": "",
+							"isStatic": false,
+							"isConstant": false,
+							"sid": 709931534310740
+						},
+						{
+							"eventType": "variable",
+							"name": "InLine",
+							"type": "number",
+							"initialValue": "0",
+							"comment": "",
+							"isStatic": false,
+							"isConstant": false,
+							"sid": 886968542652082
+						},
+						{
+							"eventType": "comment",
+							"text": "Lays the shop out inside SSpriteUICustomizeBackground: for each row in ShopRows, a copy of STextUIShopRowText, then a copy of SSpriteShopUIButton per theme. Rows above the player's level get a SSpriteShopUILockIcon on every button."
+						},
+						{
+							"eventType": "block",
+							"conditions": [],
+							"actions": [
+								{
+									"callFunction": "ClearUIShop",
+									"sid": 288784046509448
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 768335264948418,
+									"parameters": {
+										"variable": "ShopLevel",
+										"value": "max(1, UserLevel, int(tokenat(STextLevel.Text, 1, \" \")))"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 414398032264945,
+									"parameters": {
+										"variable": "ShopTop",
+										"value": "SSpriteUICustomizeBackground.BBoxTop + ShopPad"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 939175564800210,
+									"parameters": {
+										"variable": "ShopBottom",
+										"value": "SSpriteUICustomizeBackground.BBoxBottom - ShopPad"
+									}
+								},
+								{
+									"id": "set-position",
+									"objectClass": "MScrollTrack",
+									"sid": 885060360000040,
+									"parameters": {
+										"x": "SSpriteUICustomizeBackground.BBoxRight - ShopPad + 6 - ShopBarW",
+										"y": "ShopTop"
+									}
+								},
+								{
+									"id": "set-size",
+									"objectClass": "MScrollTrack",
+									"sid": 398303492128165,
+									"parameters": {
+										"width": "ShopBarW",
+										"height": "ShopBottom - ShopTop"
+									}
+								},
+								{
+									"id": "set-position",
+									"objectClass": "MScrollThumb",
+									"sid": 283319447723413,
+									"parameters": {
+										"x": "MScrollTrack.X",
+										"y": "ShopTop"
+									}
+								},
+								{
+									"id": "set-width",
+									"objectClass": "MScrollThumb",
+									"sid": 818852010614522,
+									"parameters": {
+										"width": "ShopBarW"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 972557134992698,
+									"parameters": {
+										"variable": "ShopLeft",
+										"value": "SSpriteUICustomizeBackground.BBoxLeft + ShopPad"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 259398139004613,
+									"parameters": {
+										"variable": "ShopRight",
+										"value": "MScrollTrack.X - 12"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 736704669420091,
+									"parameters": {
+										"variable": "CenterX",
+										"value": "(ShopLeft + ShopRight) / 2"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 669724612015437,
+									"parameters": {
+										"variable": "BtnW",
+										"value": "SSpriteShopUIButton.Width"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 626953258044793,
+									"parameters": {
+										"variable": "BtnH",
+										"value": "SSpriteShopUIButton.Height"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 434995111811576,
+									"parameters": {
+										"variable": "PerLine",
+										"value": "max(1, floor((ShopRight - ShopLeft + ShopGap) / (BtnW + ShopGap)))"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 947099522097800,
+									"parameters": {
+										"variable": "CursorY",
+										"value": "ShopTop"
+									}
+								}
+							],
+							"sid": 727265439477582
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "for",
+									"objectClass": "System",
+									"sid": 532007813808808,
+									"parameters": {
+										"name": "\"row\"",
+										"start-index": "0",
+										"end-index": "tokencount(ShopRows, \"|\") - 1"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 190302586964171,
+									"parameters": {
+										"variable": "RowLevel",
+										"value": "int(tokenat(tokenat(ShopRows, loopindex(\"row\"), \"|\"), 0, \":\"))"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 347356919744278,
+									"parameters": {
+										"variable": "RowThemes",
+										"value": "tokenat(tokenat(ShopRows, loopindex(\"row\"), \"|\"), 1, \":\")"
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 807154932009255,
+									"parameters": {
+										"variable": "ThemeCount",
+										"value": "tokencount(RowThemes, \",\")"
+									}
+								},
+								{
+									"id": "create-object",
+									"objectClass": "System",
+									"sid": 678472097682160,
+									"parameters": {
+										"object-to-create": "STextUIShopRowText",
+										"layer": "\"ShopUI\"",
+										"x": "ShopLeft",
+										"y": "CursorY",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								},
+								{
+									"id": "set-width",
+									"objectClass": "STextUIShopRowText",
+									"sid": 520823888876137,
+									"parameters": {
+										"width": "ShopRight - ShopLeft"
+									}
+								},
+								{
+									"id": "set-text",
+									"objectClass": "STextUIShopRowText",
+									"sid": 987994832924302,
+									"parameters": {
+										"text": "\"Unlocked At Level \" & RowLevel"
+									}
+								},
+								{
+									"id": "add-to-eventvar",
+									"objectClass": "System",
+									"sid": 646072699846449,
+									"parameters": {
+										"variable": "CursorY",
+										"value": "STextUIShopRowText.Height + ShopTitleGap"
+									}
+								}
+							],
+							"sid": 765479361454775,
+							"children": [
+								{
+									"eventType": "comment",
+									"text": "One button per theme. Buttons fill a line left to right and wrap onto a new line under the same title when the next one would not fit. Each line is centred."
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "for",
+											"objectClass": "System",
+											"sid": 470618387891975,
+											"parameters": {
+												"name": "\"theme\"",
+												"start-index": "0",
+												"end-index": "ThemeCount - 1"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 400514798240260,
+											"parameters": {
+												"variable": "Line",
+												"value": "floor(loopindex(\"theme\") / PerLine)"
+											}
+										},
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 235464354740113,
+											"parameters": {
+												"variable": "Col",
+												"value": "loopindex(\"theme\") % PerLine"
+											}
+										},
+										{
+											"id": "set-eventvar-value",
+											"objectClass": "System",
+											"sid": 369479828621154,
+											"parameters": {
+												"variable": "InLine",
+												"value": "min(PerLine, ThemeCount - Line * PerLine)"
+											}
+										},
+										{
+											"id": "create-object",
+											"objectClass": "System",
+											"sid": 331473916469321,
+											"parameters": {
+												"object-to-create": "SSpriteShopUIButton",
+												"layer": "\"ShopUI\"",
+												"x": "CenterX - (InLine * BtnW + (InLine - 1) * ShopGap) / 2 + Col * (BtnW + ShopGap) + BtnW / 2",
+												"y": "CursorY + Line * (BtnH + ShopGap) + BtnH / 2",
+												"create-hierarchy": false,
+												"template-name": "\"\""
+											}
+										},
+										{
+											"id": "set-instvar-value",
+											"objectClass": "SSpriteShopUIButton",
+											"sid": 217963252019328,
+											"parameters": {
+												"instance-variable": "ThemeValue",
+												"value": "int(tokenat(RowThemes, loopindex(\"theme\"), \",\"))"
+											}
+										},
+										{
+											"id": "set-animation-frame",
+											"objectClass": "SSpriteShopUIButton",
+											"sid": 875878119292100,
+											"parameters": {
+												"frame-number": "SSpriteShopUIButton.ThemeValue"
+											}
+										}
+									],
+									"sid": 176989106279885,
+									"children": [
+										{
+											"eventType": "comment",
+											"text": "Row not reached yet: cover the button with a lock. The lock also stops the button being picked (see 'Theme button tapped')."
+										},
+										{
+											"eventType": "block",
+											"conditions": [
+												{
+													"id": "compare-eventvar",
+													"objectClass": "System",
+													"sid": 325200504340019,
+													"parameters": {
+														"variable": "RowLevel",
+														"comparison": 4,
+														"value": "ShopLevel"
+													}
+												}
+											],
+											"actions": [
+												{
+													"id": "create-object",
+													"objectClass": "System",
+													"sid": 689588536803635,
+													"parameters": {
+														"object-to-create": "SSpriteShopUILockIcon",
+														"layer": "\"ShopUI\"",
+														"x": "SSpriteShopUIButton.X",
+														"y": "SSpriteShopUIButton.Y",
+														"create-hierarchy": false,
+														"template-name": "\"\""
+													}
+												},
+												{
+													"id": "set-size",
+													"objectClass": "SSpriteShopUILockIcon",
+													"sid": 814489087578230,
+													"parameters": {
+														"width": "SSpriteShopUIButton.Width",
+														"height": "SSpriteShopUIButton.Height"
+													}
+												},
+												{
+													"id": "set-instvar-value",
+													"objectClass": "SSpriteShopUILockIcon",
+													"sid": 959914556931753,
+													"parameters": {
+														"instance-variable": "ThemeValue",
+														"value": "SSpriteShopUIButton.ThemeValue"
+													}
+												}
+											],
+											"sid": 720900517396009
+										}
+									]
+								},
+								{
+									"eventType": "block",
+									"conditions": [],
+									"actions": [
+										{
+											"id": "add-to-eventvar",
+											"objectClass": "System",
+											"sid": 367738868350849,
+											"parameters": {
+												"variable": "CursorY",
+												"value": "ceil(ThemeCount / PerLine) * (BtnH + ShopGap) - ShopGap + ShopRowGap"
+											}
+										}
+									],
+									"sid": 773622874462370
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [],
+							"actions": [
+								{
+									"id": "set-boolean-eventvar",
+									"objectClass": "System",
+									"sid": 568931534193360,
+									"parameters": {
+										"variable": "ShopScrollPending",
+										"value": "true"
+									}
+								}
+							],
+							"sid": 477109522530479
+						}
+					]
+				},
+				{
+					"functionName": "ClearUIShop",
+					"functionDescription": "",
+					"functionCategory": "",
+					"functionReturnType": "none",
+					"functionCopyPicked": false,
+					"functionIsAsync": false,
+					"functionParameters": [],
+					"eventType": "function-block",
+					"conditions": [],
+					"actions": [],
+					"sid": 225724815561864,
+					"children": [
+						{
+							"eventType": "comment",
+							"text": "Destroys the copies made by BuildUIShop. IID 0 of each object is the template placed in the layout (above the screen), so it is kept to copy from next time."
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "pick-by-comparison",
+									"objectClass": "System",
+									"sid": 895339592846185,
+									"parameters": {
+										"object": "STextUIShopRowText",
+										"expression": "STextUIShopRowText.IID",
+										"comparison": 4,
+										"value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "destroy",
+									"objectClass": "STextUIShopRowText",
+									"sid": 149523670423455
+								}
+							],
+							"sid": 843627525330914
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "pick-by-comparison",
+									"objectClass": "System",
+									"sid": 545227326389641,
+									"parameters": {
+										"object": "SSpriteShopUIButton",
+										"expression": "SSpriteShopUIButton.IID",
+										"comparison": 4,
+										"value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "destroy",
+									"objectClass": "SSpriteShopUIButton",
+									"sid": 563990689754838
+								}
+							],
+							"sid": 575170436509055
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "pick-by-comparison",
+									"objectClass": "System",
+									"sid": 803871312063807,
+									"parameters": {
+										"object": "SSpriteShopUILockIcon",
+										"expression": "SSpriteShopUILockIcon.IID",
+										"comparison": 4,
+										"value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "destroy",
+									"objectClass": "SSpriteShopUILockIcon",
+									"sid": 601511094070052
+								}
+							],
+							"sid": 735919627580845
+						}
+					]
+				},
+				{
+					"eventType": "comment",
+					"text": "Scroll bar: set up once the rows from BuildUIShop exist. Uses MScrollTrack / MScrollThumb."
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 603012161346758,
+							"parameters": {
+								"variable": "ShopScrollPending"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 700188938711475,
+							"parameters": {
+								"variable": "ShopScrollPending",
+								"value": "false"
+							}
+						},
+						{
+							"id": "move-to-top",
+							"objectClass": "MScrollTrack",
+							"sid": 680308179477787
+						},
+						{
+							"id": "move-to-top",
+							"objectClass": "MScrollThumb",
+							"sid": 965470004213457
+						},
+						{
+							"type": "script",
+							"language": "javascript",
+							"script": [
+								"// Reuses scripts/scroll.js (the same scroller as the admin and mentor lists).",
+								"// IID 0 of each object is the template above the screen, so it is left out.",
+								"const shopRows = () => [\"STextUIShopRowText\", \"SSpriteShopUIButton\", \"SSpriteShopUILockIcon\"]",
+								"\t.flatMap(name => runtime.objects[name].getAllInstances().slice(1));",
+								"initScroller(runtime, \"shop\", {",
+								"\trows: shopRows,",
+								"\ttrack: \"MScrollTrack\",",
+								"\tthumb: \"MScrollThumb\",",
+								"\ttop: runtime.globalVars.ShopTop,",
+								"\tbottom: runtime.globalVars.ShopBottom,",
+								"\twheelStep: runtime.globalVars.ShopWheelStep,",
+								"\tpadding: 10,",
+								"\tmodal: true",
+								"});"
+							]
+						}
+					],
+					"sid": 552426395237809
+				},
+				{
+					"eventType": "comment",
+					"text": "Theme button tapped: if a lock with the same ThemeValue covers it, nothing happens. Otherwise switch to that theme. Taps outside the scrolling area are ignored."
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-tap-object",
+							"objectClass": "Touch",
+							"sid": 168722836518967,
+							"parameters": {
+								"object": "SSpriteShopUIButton"
+							}
+						},
+						{
+							"id": "compare-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 224530657458083,
+							"parameters": {
+								"variable": "UIShopOpen"
+							}
+						},
+						{
+							"id": "is-visible",
+							"objectClass": "SSpriteShopUIButton",
+							"sid": 223214989923434
+						},
+						{
+							"id": "pick-by-comparison",
+							"objectClass": "System",
+							"sid": 244796692746610,
+							"parameters": {
+								"object": "SSpriteShopUIButton",
+								"expression": "SSpriteShopUIButton.IID",
+								"comparison": 4,
+								"value": "0"
+							}
+						},
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 719244796711208,
+							"parameters": {
+								"first-value": "Touch.Y(\"ShopUI\")",
+								"comparison": 5,
+								"second-value": "ShopTop"
+							}
+						},
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 678780187599139,
+							"parameters": {
+								"first-value": "Touch.Y(\"ShopUI\")",
+								"comparison": 3,
+								"second-value": "ShopBottom"
+							}
+						}
+					],
+					"actions": [],
+					"sid": 103120118328263,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "pick-by-comparison",
+									"objectClass": "System",
+									"sid": 480492273540018,
+									"parameters": {
+										"object": "SSpriteShopUILockIcon",
+										"expression": "SSpriteShopUILockIcon.ThemeValue",
+										"comparison": 0,
+										"value": "SSpriteShopUIButton.ThemeValue"
+									}
+								},
+								{
+									"id": "pick-by-comparison",
+									"objectClass": "System",
+									"sid": 938429886440975,
+									"parameters": {
+										"object": "SSpriteShopUILockIcon",
+										"expression": "SSpriteShopUILockIcon.IID",
+										"comparison": 4,
+										"value": "0"
+									}
+								}
+							],
+							"actions": [],
+							"sid": 901082641895720
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "else",
+									"objectClass": "System",
+									"sid": 673695882141974
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 805853004231200,
+									"parameters": {
+										"variable": "CurrentTheme",
+										"value": "SSpriteShopUIButton.ThemeValue"
+									}
+								},
+								{
+									"callFunction": "UpdateTheme",
+									"sid": 722396652947597,
+									"parameters": [
+										"SSpriteShopUIButton.ThemeValue"
+									]
+								}
+							],
+							"sid": 226399020203096
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 104610390235390,
+							"parameters": {
+								"variable": "UIShopOpen"
+							}
+						}
+					],
+					"actions": [],
+					"sid": 718883541346253,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-tap-object",
+									"objectClass": "Touch",
+									"sid": 788856721740110,
+									"parameters": {
+										"object": "SSpriteUICustomizeBackground"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 872474495364511,
+									"parameters": {
+										"variable": "ShopIdleTimer",
+										"value": "0"
+									}
+								}
+							],
+							"sid": 241106906932769
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-mouse-wheel",
+									"objectClass": "Mouse",
+									"sid": 202550794361912,
+									"parameters": {
+										"direction": "any"
+									}
+								},
+								{
+									"id": "cursor-is-over-object",
+									"objectClass": "Mouse",
+									"sid": 986236478550077,
+									"parameters": {
+										"object": "SSpriteUICustomizeBackground"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 523685222546622,
+									"parameters": {
+										"variable": "ShopIdleTimer",
+										"value": "0"
+									}
+								}
+							],
+							"sid": 962093316775766
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 703479362903406,
+									"parameters": {
+										"variable": "ShopIdleTimer",
+										"comparison": 4,
+										"value": "ShopIdleLimit"
+									}
+								}
+							],
+							"actions": [
+								{
+									"callFunction": "CloseUIShop",
+									"sid": 438576060904583
+								}
+							],
+							"sid": 914473078476195
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 392039853305229,
+							"parameters": {
+								"variable": "UIShopOpen"
+							}
+						},
+						{
+							"id": "every-x-seconds",
+							"objectClass": "System",
+							"sid": 727412716160231,
+							"parameters": {
+								"interval-seconds": "1.0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "add-to-eventvar",
+							"objectClass": "System",
+							"sid": 571511440851389,
+							"parameters": {
+								"variable": "ShopIdleTimer",
+								"value": "1"
+							}
+						}
+					],
+					"sid": 893395092985354
+				}
+			],
+			"sid": 720720985570818
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "every-tick",
+					"objectClass": "System",
+					"sid": 714590126437877
+				}
+			],
+			"actions": [
+				{
+					"id": "set-text",
+					"objectClass": "DebugText",
+					"sid": 354771441694540,
+					"parameters": {
+						"text": "ShopIdleTimer"
+					}
+				}
+			],
+			"sid": 186651339073899
+		}
+	],
+	"sid": 934371728816604
+}

@@ -1,0 +1,1179 @@
+{
+	"name": "AdminLogic",
+	"events": [
+		{
+			"eventType": "include",
+			"includeSheet": "ViewSwitch"
+		},
+		{
+			"eventType": "variable",
+			"name": "AdminBusy",
+			"type": "boolean",
+			"initialValue": "false",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 879441636401476
+		},
+		{
+			"eventType": "variable",
+			"name": "DropdownUserId",
+			"type": "string",
+			"initialValue": "",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 290492664552176
+		},
+		{
+			"eventType": "variable",
+			"name": "DropdownTop",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "Where a dropdown's top edge ends up: under the row normally, above it when the row is near the bottom of the screen.",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 771004821330601
+		},
+		{
+			"eventType": "variable",
+			"name": "ADetailTapX",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "Where the last tap on the Details box landed, on the Popup layer.",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 796887675648288
+		},
+		{
+			"eventType": "variable",
+			"name": "ADetailTapY",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "Where the last tap on the Details box landed, on the Popup layer.",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 534075481272165
+		},
+		{
+			"eventType": "comment",
+			"text": "Details panel"
+		},
+		{
+			"eventType": "comment",
+			"text": "Search bar - typing reorders the user table, best matching names at the top (adminsearch.js). Nobody is hidden; rows that don't match are faded. Escape or clearing the bar puts the table back."
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-start-of-layout",
+					"objectClass": "System",
+					"sid": 143789432838781
+				}
+			],
+			"actions": [],
+			"sid": 829337982300548,
+			"children": [
+				{
+					"eventType": "script",
+					"language": "javascript",
+					"script": [
+						"// The bar gets a real HTML text box laid over ASpriteSearchBarBG",
+						"// (studentsearch.js). With onType there is no drop-down: it just reports",
+						"// what is typed and the table is re-sorted.",
+						"initStudentSearch(runtime, {",
+						"  bar:         \"ASpriteSearchBarBG\",",
+						"  placeholder: \"ATextSearchBarText\",",
+						"  onType:      text => reorderAdminUsers(runtime, text)",
+						"});"
+					]
+				}
+			]
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-end-of-layout",
+					"objectClass": "System",
+					"sid": 121417590461009
+				}
+			],
+			"actions": [],
+			"sid": 490544594832661,
+			"children": [
+				{
+					"eventType": "script",
+					"language": "javascript",
+					"script": [
+						"// Take the text box off the page and forget the search.",
+						"destroyStudentSearch();",
+						"resetAdminSearch();"
+					]
+				}
+			]
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-start-of-layout",
+					"objectClass": "System",
+					"sid": 472642811229091
+				}
+			],
+			"actions": [],
+			"sid": 588529153800030,
+			"children": [
+				{
+					"eventType": "script",
+					"language": "javascript",
+					"script": [
+						"// The slide-out Details panel (detailbox.js). Tap a student's name to",
+						"// select them, then tap the \"<\" tab on the right edge to slide it in.",
+						"initDetailBox(runtime, {",
+						"  box:   \"ASpriteDetailBoxBG\",",
+						"  text:  \"ATextDetail\",",
+						"  layer: \"Popup\",",
+						"  names: \"ATextUserRow\",",
+						"  // Only the name cell of a student row can be selected.",
+						"  idOf: cell => cell.instVars.col === \"name\" && cell.instVars.role === \"student\" ? cell.instVars.userId : \"\",",
+						"  describe: id => {",
+						"    const json  = runtime.objects.AJsonUsers.getFirstInstance();",
+						"    const users = json ? json.getJsonDataCopy() : [];",
+						"    const user  = (Array.isArray(users) ? users : []).find(u => u.user_id === id);",
+						"    if (!user) return { title: \"Details\", body: \"\" };",
+						"    return {",
+						"      title: user.display_name,",
+						"      body: [",
+						"        \"Role:  [b]\" + user.role + \"[/b]\",",
+						"        \"Mentor:  [b]\" + (user.mentor_name || \"Unassigned\") + \"[/b]\",",
+						"        \"User ID:  \" + user.user_id",
+						"      ].join(\"\\n\")",
+						"    };",
+						"  },",
+						"  // The panel covers the Details column, so put any open dropdown away.",
+						"  onOpen: () => {",
+						"    closeMentorDropdown(runtime);",
+						"    runtime.callFunction(\"CloseRoleDropdown\");",
+						"  }",
+						"});"
+					]
+				}
+			]
+		},
+		{
+			"eventType": "comment",
+			"text": "Scrolling for the user list"
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-start-of-layout",
+					"objectClass": "System",
+					"sid": 612045511072836
+				}
+			],
+			"actions": [],
+			"sid": 612045522964185,
+			"children": [
+				{
+					"eventType": "script",
+					"language": "javascript",
+					"script": [
+						"// The user list can be taller than the screen, so give it a scrollbar.",
+						"// Mouse wheel, dragging the thumb, or clicking the track all scroll it.",
+						"initListScroll(runtime, {",
+						"  rows: \"ATextUserRow\",",
+						"  track: \"ASpriteScrollTrack\",",
+						"  thumb: \"ASpriteScrollThumb\",",
+						"  top: 200,          // just under the column headings",
+						"  bottom: 1040,      // bottom of the layout",
+						"  wheelStep: 70,     // one row per wheel notch",
+						"  onScroll: () => {",
+						"    // A dropdown left open would float away from its row.",
+						"    if (runtime.globalVars.DropdownUserId !== \"\") {",
+						"      closeMentorDropdown(runtime);",
+						"      runtime.callFunction(\"CloseRoleDropdown\");",
+						"    }",
+						"  }",
+						"});"
+					]
+				}
+			]
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-start-of-layout",
+					"objectClass": "System",
+					"sid": 562888224079387
+				}
+			],
+			"actions": [
+				{
+					"callFunction": "LoadUsers",
+					"sid": 987274034467850
+				}
+			],
+			"sid": 710364651974971
+		},
+		{
+			"functionName": "LoadUsers",
+			"functionDescription": "",
+			"functionCategory": "",
+			"functionReturnType": "none",
+			"functionCopyPicked": false,
+			"functionIsAsync": false,
+			"functionParameters": [],
+			"eventType": "function-block",
+			"conditions": [],
+			"actions": [],
+			"sid": 992271870274334,
+			"children": [
+				{
+					"eventType": "script",
+					"language": "javascript",
+					"script": [
+						"try {",
+						"  const users = await api.listUsers();",
+						"  // Sorted for whatever is in the search bar, so a reload keeps the order.",
+						"  runtime.objects.AJsonUsers.getFirstInstance().setJsonDataCopy(orderAdminUsers(users ?? []));",
+						"  runtime.callFunction(\"OnUsersLoaded\");",
+						"} catch (err) {",
+						"  console.error(\"Loading users failed:\", err);",
+						"  runtime.callFunction(\"ShowAdminStatus\", \"Couldn't load users: \" + err.message);",
+						"}"
+					]
+				}
+			]
+		},
+		{
+			"functionName": "ShowAdminStatus",
+			"functionDescription": "",
+			"functionCategory": "",
+			"functionReturnType": "none",
+			"functionCopyPicked": false,
+			"functionIsAsync": false,
+			"functionParameters": [
+				{
+					"name": "message",
+					"type": "string",
+					"initialValue": "",
+					"comment": "",
+					"sid": 552342655035332
+				}
+			],
+			"eventType": "function-block",
+			"conditions": [],
+			"actions": [
+				{
+					"id": "set-text",
+					"objectClass": "ATextStatus",
+					"sid": 177446462700321,
+					"parameters": {
+						"text": "\"message\""
+					}
+				}
+			],
+			"sid": 658004542603838
+		},
+		{
+			"functionName": "OnUsersLoaded",
+			"functionDescription": "",
+			"functionCategory": "",
+			"functionReturnType": "none",
+			"functionCopyPicked": false,
+			"functionIsAsync": false,
+			"functionParameters": [],
+			"eventType": "function-block",
+			"conditions": [],
+			"actions": [
+				{
+					"id": "destroy",
+					"objectClass": "ATextUserRow",
+					"sid": 203433769689814
+				},
+				{
+					"id": "set-text",
+					"objectClass": "ATextStatus",
+					"sid": 511169431386460,
+					"parameters": {
+						"text": "AJsonUsers.ArraySize(\".\") & \" users\""
+					}
+				}
+			],
+			"sid": 486977015629587,
+			"children": [
+				{
+					"eventType": "variable",
+					"name": "row",
+					"type": "number",
+					"initialValue": "0",
+					"comment": "",
+					"isStatic": false,
+					"isConstant": false,
+					"sid": 959779044615080
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "for-each",
+							"objectClass": "AJsonUsers",
+							"sid": 124554842511332,
+							"parameters": {
+								"path": "\".\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "create-object",
+							"objectClass": "System",
+							"sid": 275921858379973,
+							"parameters": {
+								"object-to-create": "ATextUserRow",
+								"layer": "0",
+								"x": "100",
+								"y": "220 + row * 70",
+								"create-hierarchy": false,
+								"template-name": "\"\""
+							}
+						},
+						{
+							"id": "set-text",
+							"objectClass": "ATextUserRow",
+							"sid": 644106208720126,
+							"parameters": {
+								"text": "AJsonUsers.Get(\".display_name\")"
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "ATextUserRow",
+							"sid": 420569156704956,
+							"parameters": {
+								"instance-variable": "userId",
+								"value": "AJsonUsers.Get(\".user_id\")"
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "ATextUserRow",
+							"sid": 720715950772566,
+							"parameters": {
+								"instance-variable": "role",
+								"value": "AJsonUsers.Get(\".role\")"
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "ATextUserRow",
+							"sid": 823865179532176,
+							"parameters": {
+								"instance-variable": "col",
+								"value": "\"name\""
+							}
+						},
+						{
+							"id": "create-object",
+							"objectClass": "System",
+							"sid": 577791482320716,
+							"parameters": {
+								"object-to-create": "ATextUserRow",
+								"layer": "0",
+								"x": "750",
+								"y": "220 + row * 70",
+								"create-hierarchy": false,
+								"template-name": "\"\""
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "ATextUserRow",
+							"sid": 286173375865052,
+							"parameters": {
+								"instance-variable": "userId",
+								"value": "AJsonUsers.Get(\".user_id\")"
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "ATextUserRow",
+							"sid": 208843632022373,
+							"parameters": {
+								"instance-variable": "col",
+								"value": "\"role\""
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "ATextUserRow",
+							"sid": 440054484677363,
+							"parameters": {
+								"instance-variable": "role",
+								"value": "AJsonUsers.Get(\".role\")"
+							}
+						},
+						{
+							"id": "set-text",
+							"objectClass": "ATextUserRow",
+							"sid": 702651505085938,
+							"parameters": {
+								"text": "AJsonUsers.Get(\".role\")"
+							}
+						},
+						{
+							"id": "create-object",
+							"objectClass": "System",
+							"sid": 257744542626341,
+							"parameters": {
+								"object-to-create": "ATextUserRow",
+								"layer": "0",
+								"x": "1100",
+								"y": "220 + row * 70",
+								"create-hierarchy": false,
+								"template-name": "\"\""
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "ATextUserRow",
+							"sid": 771004821330602,
+							"parameters": {
+								"instance-variable": "userId",
+								"value": "AJsonUsers.Get(\".user_id\")"
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "ATextUserRow",
+							"sid": 771004821330603,
+							"parameters": {
+								"instance-variable": "role",
+								"value": "AJsonUsers.Get(\".role\")"
+							}
+						},
+						{
+							"id": "set-text",
+							"objectClass": "ATextUserRow",
+							"sid": 857626093190674,
+							"parameters": {
+								"text": "\"\""
+							}
+						},
+						{
+							"id": "add-to-eventvar",
+							"objectClass": "System",
+							"sid": 474967418961063,
+							"parameters": {
+								"variable": "row",
+								"value": "1"
+							}
+						}
+					],
+					"sid": 773432933637189,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 423340951467521,
+									"parameters": {
+										"first-value": "AJsonUsers.Get(\".role\")",
+										"comparison": 0,
+										"second-value": "\"student\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "ATextUserRow",
+									"sid": 306724516736681,
+									"parameters": {
+										"text": "\"Mentor: \" & (AJsonUsers.Get(\".mentor_name\") = \"\" ? \"Unassigned\" : AJsonUsers.Get(\".mentor_name\")) & \"   ▾\""
+									}
+								},
+								{
+									"id": "set-instvar-value",
+									"objectClass": "ATextUserRow",
+									"sid": 771004821330604,
+									"parameters": {
+										"instance-variable": "col",
+										"value": "\"mentors\""
+									}
+								}
+							],
+							"sid": 762442546233437
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 363502956050777,
+									"parameters": {
+										"first-value": "AJsonUsers.Get(\".role\")",
+										"comparison": 0,
+										"second-value": "\"mentor\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "ATextUserRow",
+									"sid": 667534751516791,
+									"parameters": {
+										"text": "AJsonUsers.Get(\".student_count\") & \" students\""
+									}
+								}
+							],
+							"sid": 405470423190359
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 842173261116811,
+									"parameters": {
+										"first-value": "AJsonUsers.Get(\".role\")",
+										"comparison": 0,
+										"second-value": "\"admin\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "ATextUserRow",
+									"sid": 601249541117972,
+									"parameters": {
+										"text": "AJsonUsers.Get(\".student_count\") & \" students\""
+									}
+								}
+							],
+							"sid": 175623762267413
+						}
+					]
+				},
+				{
+					"eventType": "script",
+					"language": "javascript",
+					"script": [
+						"// The rows were just rebuilt: re-measure the list and resize the",
+						"// scrollbar. The scroll position is kept where the user left it.",
+						"// Bold the matched letters and fade rows that don't match the search bar.",
+						"// Does nothing while the bar is empty.",
+						"decorateAdminRows(runtime);",
+						"",
+						"refreshListScroll();",
+						"",
+						"// Put the highlight back on the selected student's new name cell and",
+						"// refresh the Details panel (e.g. their mentor just changed).",
+						"refreshDetailBox();"
+					]
+				}
+			]
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-tap-object",
+					"objectClass": "Touch",
+					"sid": 443034066461750,
+					"parameters": {
+						"object": "ATextStatus"
+					}
+				}
+			],
+			"actions": [
+				{
+					"callFunction": "LoadUsers",
+					"sid": 844009077839728
+				}
+			],
+			"sid": 205343738221141
+		},
+		{
+			"functionName": "OpenRoleDropdown",
+			"functionDescription": "",
+			"functionCategory": "",
+			"functionReturnType": "none",
+			"functionCopyPicked": false,
+			"functionIsAsync": false,
+			"functionParameters": [
+				{
+					"name": "x",
+					"type": "number",
+					"initialValue": "0",
+					"comment": "",
+					"sid": 214573769242224
+				},
+				{
+					"name": "y",
+					"type": "number",
+					"initialValue": "0",
+					"comment": "",
+					"sid": 607081863945536
+				},
+				{
+					"name": "current",
+					"type": "string",
+					"initialValue": "",
+					"comment": "",
+					"sid": 631223491174760
+				}
+			],
+			"eventType": "function-block",
+			"conditions": [],
+			"actions": [
+				{
+					"id": "destroy",
+					"objectClass": "ATextRoleOption",
+					"sid": 255684928235100
+				},
+				{
+					"id": "destroy",
+					"objectClass": "ASpriteDropdownBG",
+					"sid": 281868352910532
+				},
+				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 771004821330605,
+					"parameters": {
+						"variable": "DropdownTop",
+						"value": "max(10, y + (5 * 55 + 10) > 1070 ? y - 50 - (5 * 55 + 10) : y)"
+					}
+				},
+				{
+					"id": "create-object",
+					"objectClass": "System",
+					"sid": 455588319218010,
+					"parameters": {
+						"object-to-create": "ASpriteDropdownBG",
+						"layer": "\"Popup\"",
+						"x": "x-10",
+						"y": "DropdownTop",
+						"create-hierarchy": false,
+						"template-name": "\"\""
+					}
+				},
+				{
+					"id": "set-size",
+					"objectClass": "ASpriteDropdownBG",
+					"sid": 575264645182986,
+					"parameters": {
+						"width": "260",
+						"height": "5 * 55 + 10"
+					}
+				}
+			],
+			"sid": 100448411342033,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "for",
+							"objectClass": "System",
+							"sid": 561598340015986,
+							"parameters": {
+								"name": "\"opt\"",
+								"start-index": "0",
+								"end-index": "4"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "create-object",
+							"objectClass": "System",
+							"sid": 114541666162919,
+							"parameters": {
+								"object-to-create": "ATextRoleOption",
+								"layer": "\"Popup\"",
+								"x": "x",
+								"y": "DropdownTop + 5 + loopindex * 55",
+								"create-hierarchy": false,
+								"template-name": "\"\""
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "ATextRoleOption",
+							"sid": 799932189095616,
+							"parameters": {
+								"instance-variable": "role",
+								"value": "tokenat(\"pending,student,mentor,admin,\", loopindex, \",\")"
+							}
+						},
+						{
+							"id": "set-text",
+							"objectClass": "ATextRoleOption",
+							"sid": 483799979905563,
+							"parameters": {
+								"text": "ATextRoleOption.role = \"\" ? \"Cancel\" : (ATextRoleOption.role = current ? \"> \" : \"   \") & ATextRoleOption.role"
+							}
+						}
+					],
+					"sid": 720736707774530
+				}
+			]
+		},
+		{
+			"functionName": "SetRoleFromDropdown",
+			"functionDescription": "",
+			"functionCategory": "",
+			"functionReturnType": "none",
+			"functionCopyPicked": false,
+			"functionIsAsync": false,
+			"functionParameters": [
+				{
+					"name": "roleLocal",
+					"type": "string",
+					"initialValue": "",
+					"comment": "",
+					"sid": 398719108197407
+				}
+			],
+			"eventType": "function-block",
+			"conditions": [],
+			"actions": [],
+			"sid": 881855934530515,
+			"children": [
+				{
+					"eventType": "script",
+					"language": "javascript",
+					"script": [
+						"const userId = runtime.globalVars.DropdownUserId;",
+						"const role = localVars.roleLocal;",
+						"runtime.callFunction(\"CloseRoleDropdown\");",
+						"if (!role) return;   // Cancel",
+						"",
+						"runtime.globalVars.AdminBusy = true;",
+						"try {",
+						"  await api.setUserRole(userId, role);",
+						"  runtime.callFunction(\"LoadUsers\");   // redraw the list with the new role",
+						"} catch (err) {",
+						"  console.error(\"Role change failed:\", err);",
+						"  runtime.callFunction(\"ShowAdminStatus\", \"Couldn't change role: \" + err.message);",
+						"} finally {",
+						"  runtime.globalVars.AdminBusy = false;",
+						"}"
+					]
+				}
+			]
+		},
+		{
+			"eventType": "comment",
+			"text": "DETAILS PANEL - tap a student's name to select them, tap the \"<\" tab to slide the panel in, tap the tab or \"✕ Close\" to slide it back out."
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-tap-object",
+					"objectClass": "Touch",
+					"sid": 586187641713929,
+					"parameters": {
+						"object": "ATextUserRow"
+					}
+				}
+			],
+			"actions": [],
+			"sid": 586610272186609,
+			"children": [
+				{
+					"eventType": "script",
+					"language": "javascript",
+					"script": [
+						"// detailbox.js ignores every cell except a student's name.",
+						"selectStudentFromTap(runtime);"
+					]
+				}
+			]
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-tap-object",
+					"objectClass": "Touch",
+					"sid": 233193568564318,
+					"parameters": {
+						"object": "ASpriteDetailBoxBG"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 794573510363905,
+					"parameters": {
+						"variable": "ADetailTapX",
+						"value": "Touch.X(\"Popup\")"
+					}
+				},
+				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 656546800360251,
+					"parameters": {
+						"variable": "ADetailTapY",
+						"value": "Touch.Y(\"Popup\")"
+					}
+				}
+			],
+			"sid": 932370661770874,
+			"children": [
+				{
+					"eventType": "script",
+					"language": "javascript",
+					"script": [
+						"tapDetailBox(runtime.globalVars.ADetailTapX, runtime.globalVars.ADetailTapY);"
+					]
+				}
+			]
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "every-tick",
+					"objectClass": "System",
+					"sid": 105107138461050
+				}
+			],
+			"actions": [],
+			"sid": 921739125456005,
+			"children": [
+				{
+					"eventType": "script",
+					"language": "javascript",
+					"script": [
+						"// Slides the Details panel a frame's worth.",
+						"stepDetailBox(runtime.dt);"
+					]
+				}
+			]
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-tap-object",
+					"objectClass": "Touch",
+					"sid": 256950644687208,
+					"parameters": {
+						"object": "ATextDetail"
+					}
+				}
+			],
+			"actions": [],
+			"sid": 165417129785548,
+			"children": [
+				{
+					"eventType": "script",
+					"language": "javascript",
+					"script": [
+						"tapDetailText(runtime);"
+					]
+				}
+			]
+		},
+		{
+			"eventType": "comment",
+			"text": "========================================"
+		},
+		{
+			"eventType": "comment",
+			"text": "THE FOLLOWING EVENTS NEED TO REMAIN IN THIS ORDER"
+		},
+		{
+			"eventType": "comment",
+			"text": "WHY: When you tap an option, the row underneath it also counts as tapped. Because the two events that open a dropdown only fire while no dropdown is open, they ignore that tap, and the events below them handle it. Moving an opening event below the option events would let that stray tap reopen a dropdown the moment the first one closed."
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-tap-object",
+					"objectClass": "Touch",
+					"sid": 222653544560936,
+					"parameters": {
+						"object": "ATextUserRow"
+					}
+				},
+				{
+					"id": "compare-instance-variable",
+					"objectClass": "ATextUserRow",
+					"sid": 912809994312583,
+					"parameters": {
+						"instance-variable": "col",
+						"comparison": 0,
+						"value": "\"role\""
+					}
+				},
+				{
+					"id": "compare-eventvar",
+					"objectClass": "System",
+					"sid": 598106962919535,
+					"parameters": {
+						"variable": "DropdownUserId",
+						"comparison": 0,
+						"value": "\"\""
+					}
+				},
+				{
+					"id": "compare-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 969382367332029,
+					"parameters": {
+						"variable": "AdminBusy"
+					},
+					"isInverted": true
+				}
+			],
+			"actions": [
+				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 335833268759512,
+					"parameters": {
+						"variable": "DropdownUserId",
+						"value": "ATextUserRow.userId"
+					}
+				},
+				{
+					"callFunction": "OpenRoleDropdown",
+					"sid": 315013284195720,
+					"parameters": [
+						"ATextUserRow.X",
+						"ATextUserRow.Y + 45",
+						"ATextUserRow.role"
+					]
+				}
+			],
+			"sid": 338514352044431
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-tap-object",
+					"objectClass": "Touch",
+					"sid": 771004821330701,
+					"parameters": {
+						"object": "ATextUserRow"
+					}
+				},
+				{
+					"id": "compare-instance-variable",
+					"objectClass": "ATextUserRow",
+					"sid": 771004821330702,
+					"parameters": {
+						"instance-variable": "col",
+						"comparison": 0,
+						"value": "\"mentors\""
+					}
+				},
+				{
+					"id": "compare-eventvar",
+					"objectClass": "System",
+					"sid": 771004821330703,
+					"parameters": {
+						"variable": "DropdownUserId",
+						"comparison": 0,
+						"value": "\"\""
+					}
+				},
+				{
+					"id": "compare-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 771004821330704,
+					"parameters": {
+						"variable": "AdminBusy"
+					},
+					"isInverted": true
+				}
+			],
+			"actions": [
+				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 771004821330705,
+					"parameters": {
+						"variable": "DropdownUserId",
+						"value": "ATextUserRow.userId"
+					}
+				}
+			],
+			"sid": 771004821330706,
+			"children": [
+				{
+					"eventType": "script",
+					"language": "javascript",
+					"script": [
+						"// A Details cell hidden behind the open Details panel does nothing.",
+						"const cell = runtime.objects.ATextUserRow.getFirstPickedInstance();",
+						"if (isUnderDetailBox(cell)) {",
+						"  runtime.globalVars.DropdownUserId = \"\";",
+						"  return;",
+						"}",
+						"closeDetailBox();",
+						"",
+						"// The panel opens against the row it belongs to: just under it normally,",
+						"// and just above it when the row sits near the bottom of the screen.",
+						"// With dozens of mentors the list inside gets its own scrollbar.",
+						"const row = runtime.objects.ATextUserRow.getFirstPickedInstance();",
+						"if (row)",
+						"  await openMentorDropdown(runtime, row.instVars.userId, row.x, row.y, row.height);"
+					]
+				}
+			]
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-tap-object",
+					"objectClass": "Touch",
+					"sid": 408577238350670,
+					"parameters": {
+						"object": "ATextRoleOption"
+					}
+				},
+				{
+					"id": "compare-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 837967295817632,
+					"parameters": {
+						"variable": "AdminBusy"
+					},
+					"isInverted": true
+				}
+			],
+			"actions": [
+				{
+					"callFunction": "SetRoleFromDropdown",
+					"sid": 290561805423061,
+					"parameters": [
+						"ATextRoleOption.role"
+					]
+				}
+			],
+			"sid": 659817654428919
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-tap-object",
+					"objectClass": "Touch",
+					"sid": 771004821330707,
+					"parameters": {
+						"object": "ATextMentorOption"
+					}
+				},
+				{
+					"id": "compare-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 771004821330708,
+					"parameters": {
+						"variable": "AdminBusy"
+					},
+					"isInverted": true
+				}
+			],
+			"actions": [],
+			"sid": 771004821330709,
+			"children": [
+				{
+					"eventType": "script",
+					"language": "javascript",
+					"script": [
+						"// Sets that mentor as the student's one mentor, replacing whoever",
+						"// was there, and closes the panel.",
+						"await pickMentorFromTap(runtime);"
+					]
+				}
+			]
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-tap-object",
+					"objectClass": "Touch",
+					"sid": 771004821330710,
+					"parameters": {
+						"object": "ATextMentorDone"
+					}
+				}
+			],
+			"actions": [],
+			"sid": 771004821330711,
+			"children": [
+				{
+					"eventType": "script",
+					"language": "javascript",
+					"script": [
+						"closeMentorDropdown(runtime);"
+					]
+				}
+			]
+		},
+		{
+			"eventType": "comment",
+			"text": "========================================"
+		},
+		{
+			"functionName": "CloseRoleDropdown",
+			"functionDescription": "",
+			"functionCategory": "",
+			"functionReturnType": "none",
+			"functionCopyPicked": false,
+			"functionIsAsync": false,
+			"functionParameters": [],
+			"eventType": "function-block",
+			"conditions": [],
+			"actions": [
+				{
+					"id": "destroy",
+					"objectClass": "ATextRoleOption",
+					"sid": 140996458263416
+				},
+				{
+					"id": "destroy",
+					"objectClass": "ASpriteDropdownBG",
+					"sid": 717358421117443
+				},
+				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 151640679995449,
+					"parameters": {
+						"variable": "DropdownUserId",
+						"value": "\"\""
+					}
+				}
+			],
+			"sid": 847877110570356
+		}
+	],
+	"sid": 371948978342260
+}

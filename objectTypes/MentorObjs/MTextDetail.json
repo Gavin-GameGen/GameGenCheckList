@@ -1,0 +1,18 @@
+{
+	"name": "MTextDetail",
+	"plugin-id": "Text",
+	"sid": 330156767232443,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [
+		{
+			"name": "part",
+			"type": "string",
+			"desc": "title, body, close or hint - set by detailbox.js",
+			"show": true,
+			"sid": 160078562902145
+		}
+	],
+	"behaviorTypes": [],
+	"effectTypes": []
+}

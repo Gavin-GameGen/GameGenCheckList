@@ -1,0 +1,16 @@
+{
+	"name": "GUI_Text_Help",
+	"plugin-id": "Text",
+	"sid": 425402819483206,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [],
+	"behaviorTypes": [
+		{
+			"behaviorId": "Pin",
+			"name": "Pin",
+			"sid": 673151178682759
+		}
+	],
+	"effectTypes": []
+}

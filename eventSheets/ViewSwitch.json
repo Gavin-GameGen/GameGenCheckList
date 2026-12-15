@@ -1,0 +1,84 @@
+{
+	"name": "ViewSwitch",
+	"events": [
+		{
+			"eventType": "comment",
+			"text": "The \"Switch to Mentor View\" / \"Switch to Admin View\" button in the top-left corner (viewswitch.js). Included by AdminLogic and MentorLogic. Only admins see it; for mentors it stays hidden on the mentor view."
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-start-of-layout",
+					"objectClass": "System",
+					"sid": 737815320505557
+				}
+			],
+			"actions": [],
+			"sid": 133486017748781,
+			"children": [
+				{
+					"eventType": "script",
+					"language": "javascript",
+					"script": [
+						"// Shows the button for admins and sets its wording for this view.",
+						"initViewSwitch(runtime);"
+					]
+				}
+			]
+		},
+		{
+			"eventType": "comment",
+			"text": "The label sits on top of the button, so a tap can land on either one. viewswitch.js makes sure it only switches once."
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-tap-object",
+					"objectClass": "Touch",
+					"sid": 745667464200004,
+					"parameters": {
+						"object": "SwitchViewButton"
+					}
+				}
+			],
+			"actions": [],
+			"sid": 458176840177016,
+			"children": [
+				{
+					"eventType": "script",
+					"language": "javascript",
+					"script": [
+						"switchViewFromTap(runtime);"
+					]
+				}
+			]
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-tap-object",
+					"objectClass": "Touch",
+					"sid": 556092314115728,
+					"parameters": {
+						"object": "SwitchViewText"
+					}
+				}
+			],
+			"actions": [],
+			"sid": 591162542547329,
+			"children": [
+				{
+					"eventType": "script",
+					"language": "javascript",
+					"script": [
+						"switchViewFromTap(runtime);"
+					]
+				}
+			]
+		}
+	],
+	"sid": 389657341199075
+}

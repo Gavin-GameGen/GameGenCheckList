@@ -1,0 +1,12 @@
+{
+	"name": "Browser",
+	"plugin-id": "Browser",
+	"sid": 556385142396521,
+	"singleglobal-inst": {
+		"type": "Browser",
+		"properties": {},
+		"uid": 104,
+		"sid": 541189665079942,
+		"tags": ""
+	}
+}

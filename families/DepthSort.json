@@ -1,0 +1,21 @@
+{
+	"name": "DepthSort",
+	"plugin-id": "Sprite",
+	"sid": 987495806808233,
+	"instanceVariables": [
+		{
+			"name": "SortY",
+			"type": "number",
+			"desc": "",
+			"show": true,
+			"sid": 113050598772543
+		}
+	],
+	"behaviorTypes": [],
+	"effectTypes": [],
+	"members": [
+		"Sprite_TCSkater",
+		"Sprite_Megaman",
+		"Sprite_Wario"
+	]
+}

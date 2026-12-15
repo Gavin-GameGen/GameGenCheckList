@@ -1,0 +1,10 @@
+{
+	"name": "ATextRole",
+	"plugin-id": "Text",
+	"sid": 647444810230783,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [],
+	"behaviorTypes": [],
+	"effectTypes": []
+}

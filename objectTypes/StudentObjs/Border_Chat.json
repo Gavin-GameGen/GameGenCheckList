@@ -1,0 +1,62 @@
+{
+	"name": "Border_Chat",
+	"plugin-id": "Sprite",
+	"sid": 286624411321323,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [],
+	"behaviorTypes": [],
+	"effectTypes": [],
+	"animations": {
+		"items": [
+			{
+				"frames": [
+					{
+						"width": 256,
+						"height": 160,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 7189920,
+						"collisionPoly": {
+							"points": [
+								0.0748663101604278,
+								0.005,
+								0.9518716577540107,
+								0.015,
+								0.9946524064171123,
+								0.07,
+								0.983957219251337,
+								0.855,
+								0.9518716577540107,
+								0.885,
+								0.7433155080213903,
+								0.995,
+								0.0481283422459893,
+								0.885,
+								0.0053475935828877,
+								0.83,
+								0.016042780748663103,
+								0.045
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 281049115030031,
+				"name": "Animation 1",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 5
+			}
+		],
+		"subfolders": []
+	}
+}

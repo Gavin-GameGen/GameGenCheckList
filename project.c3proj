@@ -1,0 +1,642 @@
+{
+	"projectFormatVersion": 1,
+	"savedWithRelease": 51500,
+	"name": "CheckInSite",
+	"runtime": "c3",
+	"useWorker": "no",
+	"bundleAddons": false,
+	"usedAddons": [
+		{
+			"type": "plugin",
+			"id": "Arr",
+			"name": "Array",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "plugin",
+			"id": "Browser",
+			"name": "Browser",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "plugin",
+			"id": "Date",
+			"name": "Date",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "plugin",
+			"id": "Json",
+			"name": "JSON",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "plugin",
+			"id": "Keyboard",
+			"name": "Keyboard",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "plugin",
+			"id": "Mouse",
+			"name": "Mouse",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "plugin",
+			"id": "Sprite",
+			"name": "Sprite",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "plugin",
+			"id": "Text",
+			"name": "Text",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "plugin",
+			"id": "TiledBg",
+			"name": "Tiled Background",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "plugin",
+			"id": "Touch",
+			"name": "Touch",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "behavior",
+			"id": "Bullet",
+			"name": "Bullet",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "behavior",
+			"id": "Pin",
+			"name": "Pin",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "behavior",
+			"id": "Platform",
+			"name": "Platform",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "behavior",
+			"id": "Sin",
+			"name": "Sine",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "behavior",
+			"id": "wrap",
+			"name": "Wrap",
+			"author": "Scirra",
+			"bundled": false
+		}
+	],
+	"uniqueId": "a1dghctsdzs",
+	"objectTypes": {
+		"items": [
+			"JSON",
+			"Touch",
+			"Browser",
+			"Date",
+			"Keyboard",
+			"Mouse",
+			"STextEventInfo",
+			"Button_Debug",
+			"Sprite2",
+			"Sprite_Wario",
+			"JuicyMorningGreetings",
+			"JuicyChatter",
+			"JuicyRares",
+			"JuicyBeginnerTips",
+			"JuicyAdvancedTips",
+			"JuicyAfternoonGreetings",
+			"DoorTrigger",
+			"Sprite_Luigi",
+			"SSpriteUICustomizeButton",
+			"STextCustomize",
+			"SSpriteUICustomizeBackground",
+			"SSpriteShopUIButton",
+			"STextUIShopRowText",
+			"SSpriteShopUILockIcon"
+		],
+		"subfolders": [
+			{
+				"items": [
+					"TestButton",
+					"TestText",
+					"TempViewText"
+				],
+				"subfolders": [],
+				"name": "Test Objs"
+			},
+			{
+				"items": [
+					"ATextStatus",
+					"ATextDetails",
+					"ATextName",
+					"ATextRole",
+					"AJsonUsers",
+					"ATextUserRow",
+					"ASpriteDropdownBG",
+					"ATextRoleOption",
+					"ASpriteScrollTrack",
+					"ASpriteScrollThumb",
+					"ATextMentorOption",
+					"ATextMentorDone",
+					"ASpriteMentorTrack",
+					"ASpriteMentorThumb",
+					"ASpriteDetailBoxBG",
+					"ATextDetail",
+					"ASpriteSearchBarBG",
+					"ATextSearchBarText"
+				],
+				"subfolders": [],
+				"name": "AdminObjs"
+			},
+			{
+				"items": [
+					"MSpriteCheckBox",
+					"MButtonSubmit",
+					"MTextSubmit",
+					"MTextStudentName",
+					"MTextCheckBox",
+					"MSpriteDetailBoxBG",
+					"MTextDetail",
+					"MSpriteSearchBarBG",
+					"MTextSearchBarText",
+					"MSearchDropdownBG",
+					"MButtonPin",
+					"MSpriteDivider",
+					"MTextSearchResult",
+					"MTextPin",
+					"MScrollTrack",
+					"MScrollThumb",
+					"MSpriteEventBoxBG"
+				],
+				"subfolders": [],
+				"name": "MentorObjs"
+			},
+			{
+				"items": [
+					"STextTempEXP",
+					"STextTotalEXP",
+					"STextLevel",
+					"SSpriteButton",
+					"STextButton",
+					"SSpriteProgBarBG",
+					"STextProgBarNum",
+					"SSpriteProgBar",
+					"SSpriteLevelUp",
+					"STextLeveUp",
+					"SSpriteConfetti",
+					"STextHeldEXP",
+					"SSpriteLockedBackground",
+					"STextLockedInfo",
+					"BKG",
+					"Border_Chat",
+					"Border_Checklist",
+					"Border_Profile",
+					"Border_Scene",
+					"DebugText",
+					"GUI_Button_Braincert",
+					"GUI_Button_TimeClock",
+					"GUI_DailyEXPBar",
+					"GUI_HelpTextBKG",
+					"GUI_Text_Help",
+					"GUI_Text_JuicyTalk",
+					"SSpriteAvatar",
+					"Scene_BKG",
+					"Scene_Building",
+					"Scene_Bush01",
+					"Scene_OpenSign",
+					"Sprite7",
+					"Sprite_Blimp",
+					"Sprite_Juicy",
+					"Sprite_Megaman",
+					"Sprite_TCSkater",
+					"STextStudentName",
+					"STextApprovalNote",
+					"Text_Date",
+					"Text_DQTitle",
+					"Text_Time",
+					"TextLabel_EXP",
+					"TiledBackground",
+					"SSpriteEvent"
+				],
+				"subfolders": [],
+				"name": "StudentObjs"
+			},
+			{
+				"items": [
+					"PTextInfo"
+				],
+				"subfolders": [],
+				"name": "PendingObjs"
+			},
+			{
+				"items": [
+					"SwitchViewButton",
+					"SwitchViewText",
+					"DefaultBackground"
+				],
+				"subfolders": [],
+				"name": "SharedObjs"
+			}
+		]
+	},
+	"functionsName": "Functions",
+	"autosaveData": null,
+	"containers": [],
+	"families": {
+		"items": [
+			"DepthSort"
+		],
+		"subfolders": []
+	},
+	"layouts": {
+		"items": [
+			"Main",
+			"StudentLayout",
+			"MentorLayout",
+			"AdminLayout",
+			"PendingLayout",
+			"Objects"
+		],
+		"subfolders": []
+	},
+	"eventSheets": {
+		"items": [
+			"Includes",
+			"CoreLogic",
+			"BootLogic",
+			"Testing",
+			"StudentLogic",
+			"MentorLogic",
+			"AdminLogic",
+			"ViewSwitch",
+			"StudentFeatureLogic",
+			"StudentUICustomization"
+		],
+		"subfolders": []
+	},
+	"rootFileFolders": {
+		"script": {
+			"items": [
+				{
+					"name": "main.js",
+					"type": "application/javascript",
+					"sid": 479809626408572,
+					"script-info": {
+						"purpose": "main"
+					}
+				},
+				{
+					"name": "data.js",
+					"type": "application/javascript",
+					"sid": 558100790461146,
+					"script-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "scroll.js",
+					"type": "application/javascript",
+					"sid": 612045312907744,
+					"script-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "mentors.js",
+					"type": "application/javascript",
+					"sid": 771004821330559,
+					"script-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "mentor.js",
+					"type": "application/javascript",
+					"sid": 881004821330001,
+					"script-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "detailbox.js",
+					"type": "application/javascript",
+					"sid": 986992010509449,
+					"script-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "studentsearch.js",
+					"type": "application/javascript",
+					"sid": 983660935449663,
+					"script-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "namematch.js",
+					"type": "application/javascript",
+					"sid": 213414315801059,
+					"script-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "adminsearch.js",
+					"type": "application/javascript",
+					"sid": 968520303041792,
+					"script-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "level.js",
+					"type": "application/javascript",
+					"sid": 374227681952746,
+					"script-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "levelup.js",
+					"type": "application/javascript",
+					"sid": 608888887957412,
+					"script-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "schedule.js",
+					"type": "application/javascript",
+					"sid": 731552908614270,
+					"script-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "viewswitch.js",
+					"type": "application/javascript",
+					"sid": 921705749947554,
+					"script-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "boot.js",
+					"type": "application/javascript",
+					"sid": 417302958861204,
+					"script-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "identity.js",
+					"type": "application/javascript",
+					"sid": 640918273645501,
+					"script-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "eventsystem.js",
+					"type": "application/javascript",
+					"sid": 813224855857770,
+					"script-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "juicy.js",
+					"type": "application/javascript",
+					"sid": 919260769322388,
+					"script-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "livesync.js",
+					"type": "application/javascript",
+					"sid": 472019385561207,
+					"script-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "importForEvents.js",
+					"type": "application/javascript",
+					"sid": 554412935259982,
+					"script-info": {
+						"purpose": "imports-for-events"
+					}
+				}
+			],
+			"subfolders": []
+		},
+		"sound": {
+			"items": [],
+			"subfolders": []
+		},
+		"music": {
+			"items": [],
+			"subfolders": []
+		},
+		"video": {
+			"items": [],
+			"subfolders": []
+		},
+		"font": {
+			"items": [
+				{
+					"name": "VCR_OSD_MONO_1.001.ttf",
+					"type": "application/font-sfnt",
+					"sid": 398955653651162,
+					"file-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "upheavtt.ttf",
+					"type": "application/font-sfnt",
+					"sid": 970249356511933,
+					"file-info": {
+						"purpose": "none"
+					}
+				}
+			],
+			"subfolders": []
+		},
+		"icon": {
+			"items": [
+				{
+					"name": "icon-16.png",
+					"type": "image/png",
+					"sid": 334843826683763,
+					"icon-info": {
+						"purpose": "app-icon"
+					}
+				},
+				{
+					"name": "icon-64.png",
+					"type": "image/png",
+					"sid": 198171193051442,
+					"icon-info": {
+						"purpose": "app-icon"
+					}
+				},
+				{
+					"name": "icon-256.png",
+					"type": "image/png",
+					"sid": 314839725390014,
+					"icon-info": {
+						"purpose": "app-icon"
+					}
+				},
+				{
+					"name": "loading-logo.png",
+					"type": "image/png",
+					"sid": 168500933459800,
+					"icon-info": {
+						"purpose": "loading-logo"
+					}
+				},
+				{
+					"name": "icon-512.png",
+					"type": "image/png",
+					"sid": 902534218466853,
+					"icon-info": {
+						"purpose": "app-icon"
+					}
+				},
+				{
+					"name": "icon-128.png",
+					"type": "image/png",
+					"sid": 580870457466032,
+					"icon-info": {
+						"purpose": "app-icon"
+					}
+				},
+				{
+					"name": "icon-32.png",
+					"type": "image/png",
+					"sid": 432793972916851,
+					"icon-info": {
+						"purpose": "app-icon"
+					}
+				}
+			],
+			"subfolders": []
+		},
+		"general": {
+			"items": [],
+			"subfolders": []
+		}
+	},
+	"timelines": {
+		"items": [
+			"Timeline 1"
+		],
+		"subfolders": [
+			{
+				"items": [],
+				"subfolders": []
+			}
+		]
+	},
+	"flowcharts": {
+		"items": [
+			"Flowchart 1"
+		],
+		"subfolders": []
+	},
+	"models3d": {
+		"items": [],
+		"subfolders": []
+	},
+	"properties": {
+		"description": "",
+		"version": "1.0.0.0",
+		"autoIncrementVersion": false,
+		"author": "",
+		"authorEmail": "",
+		"authorWebsite": "",
+		"appId": "",
+		"androidAppCategory": "game",
+		"saveLLMContextFile": true,
+		"pixelRounding": false,
+		"fov": 0.7853981633974483,
+		"useLoaderLayout": false,
+		"fullscreenMode": "letterbox-scale",
+		"fullscreenQuality": "high",
+		"viewportFit": "auto",
+		"backgroundColor": [
+			0,
+			0,
+			0,
+			0
+		],
+		"splashColor": [
+			1,
+			1,
+			1,
+			0
+		],
+		"useThemeColor": false,
+		"themeColor": [
+			1,
+			1,
+			1,
+			0
+		],
+		"orientations": "portrait",
+		"webgpu": "auto",
+		"multitexturing": "auto",
+		"gpuPreference": "high-performance",
+		"framerateMode": "vsync",
+		"fixedFramerate": 30,
+		"sampling": "trilinear",
+		"downscaling": "medium",
+		"renderingMode": "auto",
+		"anisotropicFiltering": "auto",
+		"zNear": 10,
+		"zFar": 100000,
+		"maxSpriteSheetSize": 2048,
+		"loaderStyle": "splash",
+		"preloadSounds": true,
+		"uidAllocationMode": "increment",
+		"collisionsMode": "2d",
+		"zAxisScale": "regular",
+		"cordovaiOSScheme": "app",
+		"cordovaAndroidScheme": "https",
+		"exportFileStructure": "folders",
+		"scriptsType": "module"
+	},
+	"viewportWidth": 1920,
+	"viewportHeight": 1080,
+	"firstLayout": null
+}

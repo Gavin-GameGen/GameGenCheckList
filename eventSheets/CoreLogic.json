@@ -1,0 +1,379 @@
+{
+	"name": "CoreLogic",
+	"events": [
+		{
+			"functionName": "LoadChecklist",
+			"functionDescription": "Fetch today's checklist from api (mock or Supabase), put it in the JSON object, then build the buttons.",
+			"functionCategory": "",
+			"functionReturnType": "none",
+			"functionCopyPicked": false,
+			"functionIsAsync": false,
+			"functionParameters": [],
+			"eventType": "function-block",
+			"conditions": [],
+			"actions": [],
+			"sid": 123538861111971,
+			"children": [
+				{
+					"eventType": "script",
+					"language": "javascript",
+					"script": [
+						"try {",
+						"  // Locked for the weekend (schedule.js): build no checkboxes.",
+						"  // Day-only items (e.g. the Friday item) are dropped on other days, see DAY_ONLY_ITEMS in schedule.js.",
+						"  const items = isWeekendLocked() ? [] : itemsForToday(await api.getChecklist());",
+						"  // Use the JSON instance if one is placed in a layout, otherwise create one.",
+						"  const json = runtime.objects.JSON.getFirstInstance()",
+						"            ?? runtime.objects.JSON.createInstance(0, 0, 0);",
+						"  json.setJsonDataCopy(items ?? []);",
+						"  // Today's list sets how much EXP fills the daily bar (see level.js).",
+						"  updateDailyBar(runtime, { items });",
+						"  runtime.callFunction(\"OnChecklistLoaded\");",
+						"} catch (err) {",
+						"  console.error(\"Loading checklist failed:\", err);",
+						"}"
+					]
+				}
+			]
+		},
+		{
+			"functionName": "OnChecklistLoaded",
+			"functionDescription": "",
+			"functionCategory": "",
+			"functionReturnType": "none",
+			"functionCopyPicked": false,
+			"functionIsAsync": false,
+			"functionParameters": [],
+			"eventType": "function-block",
+			"conditions": [],
+			"actions": [
+				{
+					"id": "destroy",
+					"objectClass": "SSpriteButton",
+					"sid": 219687217490548
+				},
+				{
+					"id": "destroy",
+					"objectClass": "STextButton",
+					"sid": 600083492264979
+				}
+			],
+			"sid": 502546998080622,
+			"children": [
+				{
+					"eventType": "variable",
+					"name": "row",
+					"type": "number",
+					"initialValue": "0",
+					"comment": "",
+					"isStatic": false,
+					"isConstant": false,
+					"sid": 629200766123796
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "for-each",
+							"objectClass": "JSON",
+							"sid": 153979442005521,
+							"parameters": {
+								"path": "\".\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "create-object",
+							"objectClass": "System",
+							"sid": 435323951267453,
+							"parameters": {
+								"object-to-create": "SSpriteButton",
+								"layer": "\"Buttons\"",
+								"x": "50",
+								"y": "195 + row * 100",
+								"create-hierarchy": false,
+								"template-name": "\"\""
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "SSpriteButton",
+							"sid": 871978207235383,
+							"parameters": {
+								"instance-variable": "itemId",
+								"value": "JSON.Get(\".item_id\")"
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "SSpriteButton",
+							"sid": 589579889521407,
+							"parameters": {
+								"instance-variable": "done",
+								"value": "JSON.Get(\".done\")"
+							}
+						},
+						{
+							"id": "set-animation",
+							"objectClass": "SSpriteButton",
+							"sid": 978991757951887,
+							"parameters": {
+								"animation": "\"Item\" & JSON.Get(\".item_id\")",
+								"from": "beginning"
+							}
+						},
+						{
+							"id": "set-animation-frame",
+							"objectClass": "SSpriteButton",
+							"sid": 511472218411868,
+							"parameters": {
+								"frame-number": "SSpriteButton.done"
+							}
+						},
+						{
+							"id": "create-object",
+							"objectClass": "System",
+							"sid": 819573384531551,
+							"parameters": {
+								"object-to-create": "STextButton",
+								"layer": "\"Text\"",
+								"x": "142",
+								"y": "195 + row * 100",
+								"create-hierarchy": false,
+								"template-name": "\"\""
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "STextButton",
+							"sid": 521805046904459,
+							"parameters": {
+								"instance-variable": "itemId",
+								"value": "JSON.Get(\".item_id\")"
+							}
+						},
+						{
+							"id": "set-text",
+							"objectClass": "STextButton",
+							"sid": 291752100024148,
+							"parameters": {
+								"text": "JSON.Get(\".label\") & \"  (+\" & JSON.Get(\".exp\") & \" EXP)\""
+							}
+						},
+						{
+							"id": "add-to-eventvar",
+							"objectClass": "System",
+							"sid": 217522615548738,
+							"parameters": {
+								"variable": "row",
+								"value": "1"
+							}
+						}
+					],
+					"sid": 524433350136919
+				}
+			]
+		},
+		{
+			"functionName": "LoadTotals",
+			"functionDescription": "",
+			"functionCategory": "",
+			"functionReturnType": "none",
+			"functionCopyPicked": false,
+			"functionIsAsync": false,
+			"functionParameters": [],
+			"eventType": "function-block",
+			"conditions": [],
+			"actions": [],
+			"sid": 710414282796734,
+			"children": [
+				{
+					"eventType": "script",
+					"language": "javascript",
+					"script": [
+						"try {",
+						"  const totals = await api.getTotals();",
+						"  const totalText = runtime.objects.STextTotalEXP.getFirstInstance();",
+						"  const tempText  = runtime.objects.STextTempEXP.getFirstInstance();",
+						"  const heldText  = runtime.objects.STextHeldEXP.getFirstInstance();",
+						"  if (totalText) totalText.text = \"Total EXP: \" + (totals?.total_exp ?? 0);",
+						"  if (tempText)  tempText.text  = \"Today's EXP: +\" + (totals?.pending_exp ?? 0);",
+						"  // Yesterday's EXP: cleared from the checklist at midnight, added to the total at 10am.",
+						"  if (heldText)  heldText.text  = \"Held EXP: +\" + (totals?.held_exp ?? 0);",
+						"  // Fill the level bar and set its \"total / next level\" text (see level.js).",
+						"  updateProgressBar(runtime, totals?.total_exp ?? 0);",
+						"  // Fill the daily bar with today's EXP (see level.js).",
+						"  updateDailyBar(runtime, { earned: totals?.pending_exp ?? 0 });",
+						"  // Play the level-up celebration if they have gone up a level since they last saw it",
+						"  // (covers EXP committed at 10am while the app was closed). See levelup.js.",
+						"  // Not while the weekend lock covers the screen: it plays on Monday instead.",
+						"  if (!isWeekendLocked()) await checkForLevelUp(runtime, totals?.total_exp ?? 0);",
+						"} catch (err) {",
+						"  console.error(\"Loading totals failed:\", err);",
+						"}"
+					]
+				}
+			]
+		},
+		{
+			"functionName": "SaveItem",
+			"functionDescription": "",
+			"functionCategory": "",
+			"functionReturnType": "none",
+			"functionCopyPicked": false,
+			"functionIsAsync": false,
+			"functionParameters": [
+				{
+					"name": "itemId",
+					"type": "number",
+					"initialValue": "0",
+					"comment": "",
+					"sid": 229725050687474
+				},
+				{
+					"name": "done",
+					"type": "number",
+					"initialValue": "0",
+					"comment": "",
+					"sid": 359240990576403
+				}
+			],
+			"eventType": "function-block",
+			"conditions": [],
+			"actions": [],
+			"sid": 948523161799151,
+			"children": [
+				{
+					"eventType": "script",
+					"language": "javascript",
+					"script": [
+						"const itemId = localVars.itemId;",
+						"const done = localVars.done;",
+						"try {",
+						"  await api.setDone(itemId, done === 1);",
+						"  runtime.callFunction(\"SaveFinished\", itemId, 1);",
+						"} catch (err) {",
+						"  console.error(\"Save failed:\", err);",
+						"  runtime.callFunction(\"SaveFinished\", itemId, 0);",
+						"}"
+					]
+				}
+			]
+		},
+		{
+			"functionName": "SaveFinished",
+			"functionDescription": "",
+			"functionCategory": "",
+			"functionReturnType": "none",
+			"functionCopyPicked": false,
+			"functionIsAsync": false,
+			"functionParameters": [
+				{
+					"name": "itemId",
+					"type": "number",
+					"initialValue": "0",
+					"comment": "",
+					"sid": 319545857196804
+				},
+				{
+					"name": "ok",
+					"type": "number",
+					"initialValue": "0",
+					"comment": "",
+					"sid": 748776991484835
+				}
+			],
+			"eventType": "function-block",
+			"conditions": [],
+			"actions": [],
+			"sid": 396350805563901,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "SSpriteButton",
+							"sid": 766330472308866,
+							"parameters": {
+								"instance-variable": "itemId",
+								"comparison": 0,
+								"value": "itemId"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-instvar-value",
+							"objectClass": "SSpriteButton",
+							"sid": 393586636215386,
+							"parameters": {
+								"instance-variable": "saving",
+								"value": "0"
+							}
+						}
+					],
+					"sid": 136648331339963
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-instance-variable",
+							"objectClass": "SSpriteButton",
+							"sid": 514412815966107,
+							"parameters": {
+								"instance-variable": "itemId",
+								"comparison": 0,
+								"value": "itemId"
+							}
+						},
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 310753979009006,
+							"parameters": {
+								"first-value": "ok",
+								"comparison": 0,
+								"second-value": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-instvar-value",
+							"objectClass": "SSpriteButton",
+							"sid": 509373201567990,
+							"parameters": {
+								"instance-variable": "done",
+								"value": "1 - SSpriteButton.done"
+							}
+						},
+						{
+							"id": "set-animation-frame",
+							"objectClass": "SSpriteButton",
+							"sid": 557022875395566,
+							"parameters": {
+								"frame-number": "SSpriteButton.done"
+							}
+						}
+					],
+					"sid": 678934471099058
+				},
+				{
+					"eventType": "block",
+					"conditions": [],
+					"actions": [
+						{
+							"callFunction": "LoadTotals",
+							"sid": 792494695472690
+						}
+					],
+					"sid": 647268988505590
+				}
+			]
+		}
+	],
+	"sid": 587561158462254
+}

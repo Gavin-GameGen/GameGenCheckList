@@ -1,0 +1,168 @@
+{
+	"name": "StudentLogic",
+	"events": [
+		{
+			"eventType": "include",
+			"includeSheet": "CoreLogic"
+		},
+		{
+			"eventType": "include",
+			"includeSheet": "StudentFeatureLogic"
+		},
+		{
+			"eventType": "include",
+			"includeSheet": "StudentUICustomization"
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-start-of-layout",
+					"objectClass": "System",
+					"sid": 457393151236913
+				}
+			],
+			"actions": [
+				{
+					"callFunction": "LoadChecklist",
+					"sid": 276852945105948
+				},
+				{
+					"callFunction": "LoadTotals",
+					"sid": 639415531176475
+				}
+			],
+			"sid": 371971634590995,
+			"children": [
+				{
+					"eventType": "script",
+					"language": "javascript",
+					"script": [
+						"// Reload totals every few minutes and when the app comes back to the foreground,",
+						"// so EXP committed at 10am (and any level-up) shows up while the app is open.",
+						"watchForCommittedExp(runtime);",
+						"",
+						"// Saturday and Sunday (Pacific): cover the screen with the lock sprite and text.",
+						"//applyWeekendLock(runtime);",
+						"",
+						"// Show the user's Discord picture (SSpriteAvatar) and username (STextStudentName).",
+						"// Not awaited, so the checklist doesn't wait on the picture download.",
+						"loadStudentIdentity(runtime);",
+						"",
+						"// Events (eventsystem.js): SSpriteEvent and STextEventInfo stay hidden until",
+						"// a mentor starts an event, then show its name and a countdown until it",
+						"// runs out or is cancelled.",
+						"initStudentEvent(runtime, { sprite: \"SSpriteEvent\", text: \"STextEventInfo\" });"
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 529184630277415,
+							"parameters": {
+								"variable": "Testing"
+							},
+							"isInverted": true
+						}
+					],
+					"actions": [
+						{
+							"type": "comment",
+							"text": "The level-up test button is only for the Testing sheet"
+						}
+					],
+					"sid": 390572816644209
+				}
+			]
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-tap-object",
+					"objectClass": "Touch",
+					"sid": 549894089255061,
+					"parameters": {
+						"object": "SSpriteButton"
+					}
+				},
+				{
+					"id": "compare-instance-variable",
+					"objectClass": "SSpriteButton",
+					"sid": 907469015989954,
+					"parameters": {
+						"instance-variable": "saving",
+						"comparison": 0,
+						"value": "0"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-instvar-value",
+					"objectClass": "SSpriteButton",
+					"sid": 567644212086325,
+					"parameters": {
+						"instance-variable": "done",
+						"value": "1 - SSpriteButton.done"
+					}
+				},
+				{
+					"id": "set-animation-frame",
+					"objectClass": "SSpriteButton",
+					"sid": 792677045489393,
+					"parameters": {
+						"frame-number": "SSpriteButton.done"
+					}
+				},
+				{
+					"id": "set-instvar-value",
+					"objectClass": "SSpriteButton",
+					"sid": 224256617371709,
+					"parameters": {
+						"instance-variable": "saving",
+						"value": "1"
+					}
+				},
+				{
+					"callFunction": "SaveItem",
+					"sid": 384202695043259,
+					"parameters": [
+						"SSpriteButton.itemId",
+						"SSpriteButton.done"
+					]
+				}
+			],
+			"sid": 920190942766937
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-tap-object",
+					"objectClass": "Touch",
+					"sid": 618254907731554,
+					"parameters": {
+						"object": "SSpriteLevelUp"
+					}
+				}
+			],
+			"actions": [],
+			"sid": 274190368552817,
+			"children": [
+				{
+					"eventType": "script",
+					"language": "javascript",
+					"script": [
+						"// Tap the banner (or its text, which sits on top of it) to send it back up early.",
+						"dismissLevelUp();"
+					]
+				}
+			]
+		}
+	],
+	"sid": 333291927491311
+}

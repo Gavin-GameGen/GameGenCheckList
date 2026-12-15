@@ -1,0 +1,32 @@
+{
+	"name": "ATextUserRow",
+	"plugin-id": "Text",
+	"sid": 808910156428832,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [
+		{
+			"name": "userId",
+			"type": "string",
+			"desc": "",
+			"show": true,
+			"sid": 805690027027542
+		},
+		{
+			"name": "role",
+			"type": "string",
+			"desc": "",
+			"show": true,
+			"sid": 105540422780962
+		},
+		{
+			"name": "col",
+			"type": "string",
+			"desc": "",
+			"show": true,
+			"sid": 173473317109725
+		}
+	],
+	"behaviorTypes": [],
+	"effectTypes": []
+}

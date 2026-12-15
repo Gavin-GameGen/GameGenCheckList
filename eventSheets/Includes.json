@@ -1,0 +1,46 @@
+{
+	"name": "Includes",
+	"events": [
+		{
+			"eventType": "variable",
+			"name": "Testing",
+			"type": "boolean",
+			"initialValue": "false",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 641116150775424
+		},
+		{
+			"eventType": "variable",
+			"name": "Role",
+			"type": "string",
+			"initialValue": "pending",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 727244847510520
+		},
+		{
+			"eventType": "comment",
+			"text": "======================================================="
+		},
+		{
+			"eventType": "comment",
+			"text": "THIS SCRIPT IS FOR TESTING NEW FEATURES DO NOT PUSH TO PRODUCTION WITH THIS INCLUDED"
+		},
+		{
+			"eventType": "comment",
+			"text": "======================================================="
+		},
+		{
+			"eventType": "comment",
+			"text": "INCLUDE TESTING HAS TO GO ABOVE BOOT LOGIC SO IT RUNS FIRST"
+		},
+		{
+			"eventType": "include",
+			"includeSheet": "BootLogic"
+		}
+	],
+	"sid": 936265349349406
+}

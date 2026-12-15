@@ -1,0 +1,25 @@
+{
+	"name": "MTextPin",
+	"plugin-id": "Text",
+	"sid": 135803938413866,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [
+		{
+			"name": "studentId",
+			"type": "string",
+			"desc": "The student this label's button pins or unpins",
+			"show": true,
+			"sid": 993369459077921
+		},
+		{
+			"name": "action",
+			"type": "string",
+			"desc": "pin, unpin, or empty for a plain tag like Yours",
+			"show": true,
+			"sid": 109878629928081
+		}
+	],
+	"behaviorTypes": [],
+	"effectTypes": []
+}

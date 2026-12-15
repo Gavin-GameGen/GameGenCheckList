@@ -1,0 +1,18 @@
+{
+	"name": "MTextStudentName",
+	"plugin-id": "Text",
+	"sid": 892342525201350,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [
+		{
+			"name": "studentId",
+			"type": "string",
+			"desc": "Empty on the heading, set on each student row",
+			"show": true,
+			"sid": 881004821330007
+		}
+	],
+	"behaviorTypes": [],
+	"effectTypes": []
+}

@@ -1,0 +1,3364 @@
+{
+	"name": "StudentFeatureLogic",
+	"events": [
+		{
+			"eventType": "variable",
+			"name": "JuicyTalkInterval",
+			"type": "number",
+			"initialValue": "10",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 574263566405386
+		},
+		{
+			"eventType": "variable",
+			"name": "JuicyTalkTimer",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 155220877268565
+		},
+		{
+			"eventType": "variable",
+			"name": "JuicyRandomDialogue",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 304642794645247
+		},
+		{
+			"eventType": "variable",
+			"name": "MegamanInterval",
+			"type": "number",
+			"initialValue": "2",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 670361219085657
+		},
+		{
+			"eventType": "variable",
+			"name": "MegamanTimer",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 679001381432087
+		},
+		{
+			"eventType": "variable",
+			"name": "MegamanState",
+			"type": "string",
+			"initialValue": "Left",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 919480232701428
+		},
+		{
+			"eventType": "variable",
+			"name": "DoorCooldownTimer",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 476765269832857
+		},
+		{
+			"eventType": "variable",
+			"name": "DoorCooldownDuration",
+			"type": "number",
+			"initialValue": "30",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 961838910551976
+		},
+		{
+			"eventType": "variable",
+			"name": "LuigiState",
+			"type": "string",
+			"initialValue": "Walking",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 420960307175093
+		},
+		{
+			"eventType": "variable",
+			"name": "WarioState",
+			"type": "string",
+			"initialValue": "Walking",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 776452800100917
+		},
+		{
+			"eventType": "variable",
+			"name": "PeriodOfDay",
+			"type": "string",
+			"initialValue": "null",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 221328203978870
+		},
+		{
+			"eventType": "variable",
+			"name": "UserLevel",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 844233863397762
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-start-of-layout",
+					"objectClass": "System",
+					"sid": 170097044529167
+				}
+			],
+			"actions": [
+				{
+					"callFunction": "ChronoUpdate",
+					"sid": 899617130680258
+				},
+				{
+					"callFunction": "UpdateUserLevel",
+					"sid": 828864183593573
+				},
+				{
+					"id": "pin-to-object-properties",
+					"objectClass": "GUI_Text_Help",
+					"sid": 582408603456767,
+					"behaviorType": "Pin",
+					"parameters": {
+						"pin-to": "GUI_HelpTextBKG",
+						"x": true,
+						"y": true,
+						"angle": true,
+						"width-type": "no",
+						"height-type": "no",
+						"z": false
+					}
+				},
+				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 768750897120527,
+					"parameters": {
+						"variable": "JuicyTalkTimer",
+						"value": "0"
+					}
+				},
+				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 961784655426080,
+					"parameters": {
+						"variable": "MegamanTimer",
+						"value": "0"
+					}
+				},
+				{
+					"callFunction": "SortZScene",
+					"sid": 927441265790308
+				}
+			],
+			"sid": 419573282989833,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 301177032518524,
+							"disabled": true,
+							"parameters": {
+								"first-value": "Date.GetDay(Date.Now)",
+								"comparison": 0,
+								"second-value": "3"
+							}
+						}
+					],
+					"actions": [],
+					"sid": 588752701594747
+				}
+			]
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "every-tick",
+					"objectClass": "System",
+					"sid": 436528641885728
+				}
+			],
+			"actions": [
+				{
+					"callFunction": "SortZScene",
+					"sid": 266584249374828
+				},
+				{
+					"callFunction": "ChronoUpdate",
+					"sid": 601569743470869
+				},
+				{
+					"id": "set-text",
+					"objectClass": "Text_Time",
+					"sid": 425556056968394,
+					"parameters": {
+						"text": "Date.ToLocaleTimeString(Date.Now)"
+					}
+				},
+				{
+					"id": "set-text",
+					"objectClass": "Text_Date",
+					"sid": 712830553812231,
+					"parameters": {
+						"text": "tokenat(\"Sunday|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday\", Date.GetDay(Date.Now), \"|\") & \", \" & Date.ToLocaleDateString(Date.Now)"
+					}
+				},
+				{
+					"id": "set-image-offset-x",
+					"objectClass": "TiledBackground",
+					"sid": 845089951044923,
+					"parameters": {
+						"offset-x": "TiledBackground.ImageOffsetX - 8 * dt"
+					}
+				}
+			],
+			"sid": 243041853494823
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "UI",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "cursor-is-over-object",
+							"objectClass": "Mouse",
+							"sid": 567068392561438,
+							"parameters": {
+								"object": "GUI_Button_TimeClock"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-visible",
+							"objectClass": "GUI_HelpTextBKG",
+							"sid": 280865529495950,
+							"parameters": {
+								"visibility": "visible"
+							}
+						},
+						{
+							"id": "set-position",
+							"objectClass": "GUI_HelpTextBKG",
+							"sid": 273318495153498,
+							"parameters": {
+								"x": "GUI_Button_TimeClock.X + 230",
+								"y": "GUI_Button_TimeClock.Y"
+							}
+						},
+						{
+							"id": "set-visible",
+							"objectClass": "GUI_Text_Help",
+							"sid": 399091110969741,
+							"parameters": {
+								"visibility": "visible"
+							}
+						},
+						{
+							"id": "set-text",
+							"objectClass": "GUI_Text_Help",
+							"sid": 972622801225063,
+							"parameters": {
+								"text": "\"Time Clock\""
+							}
+						}
+					],
+					"sid": 385864342856713,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-click",
+									"objectClass": "Mouse",
+									"sid": 888683997092039,
+									"parameters": {
+										"mouse-button": "left",
+										"click-type": "clicked"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "open-url-in-new-window",
+									"objectClass": "Browser",
+									"sid": 449525440491444,
+									"parameters": {
+										"url": "\"https://timeclock.gamegen.nexus/student\"",
+										"tag": "\"Game Gen Time Clock\""
+									}
+								}
+							],
+							"sid": 872813154652395
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "else",
+							"objectClass": "System",
+							"sid": 638358289314730
+						},
+						{
+							"id": "trigger-once-while-true",
+							"objectClass": "System",
+							"sid": 303763319648515
+						}
+					],
+					"actions": [
+						{
+							"id": "set-visible",
+							"objectClass": "GUI_HelpTextBKG",
+							"sid": 716953503311833,
+							"parameters": {
+								"visibility": "invisible"
+							}
+						},
+						{
+							"id": "set-visible",
+							"objectClass": "GUI_Text_Help",
+							"sid": 688905771197818,
+							"parameters": {
+								"visibility": "invisible"
+							}
+						}
+					],
+					"sid": 420691753643082
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "cursor-is-over-object",
+							"objectClass": "Mouse",
+							"sid": 826291445103068,
+							"parameters": {
+								"object": "GUI_Button_Braincert"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-visible",
+							"objectClass": "GUI_HelpTextBKG",
+							"sid": 409976547124175,
+							"parameters": {
+								"visibility": "visible"
+							}
+						},
+						{
+							"id": "set-position",
+							"objectClass": "GUI_HelpTextBKG",
+							"sid": 105888233051246,
+							"parameters": {
+								"x": "GUI_Button_Braincert.X + 230",
+								"y": "GUI_Button_Braincert.Y"
+							}
+						},
+						{
+							"id": "set-visible",
+							"objectClass": "GUI_Text_Help",
+							"sid": 741052632301982,
+							"parameters": {
+								"visibility": "visible"
+							}
+						},
+						{
+							"id": "set-text",
+							"objectClass": "GUI_Text_Help",
+							"sid": 701595685442752,
+							"parameters": {
+								"text": "\"Braincert Lessons\""
+							}
+						}
+					],
+					"sid": 503628443488297,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-click",
+									"objectClass": "Mouse",
+									"sid": 546527883554244,
+									"parameters": {
+										"mouse-button": "left",
+										"click-type": "clicked"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "open-url-in-new-window",
+									"objectClass": "Browser",
+									"sid": 297565599282294,
+									"parameters": {
+										"url": "\"https://gamegen.braincert.com/account/login\"",
+										"tag": "\"Game Gen Braincert\""
+									}
+								}
+							],
+							"sid": 125136053971406
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "else",
+							"objectClass": "System",
+							"sid": 970910246840270
+						},
+						{
+							"id": "trigger-once-while-true",
+							"objectClass": "System",
+							"sid": 229483251858473
+						}
+					],
+					"actions": [
+						{
+							"id": "set-visible",
+							"objectClass": "GUI_HelpTextBKG",
+							"sid": 811476050389906,
+							"parameters": {
+								"visibility": "invisible"
+							}
+						},
+						{
+							"id": "set-visible",
+							"objectClass": "GUI_Text_Help",
+							"sid": 176791794552332,
+							"parameters": {
+								"visibility": "invisible"
+							}
+						}
+					],
+					"sid": 952528254613149
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "cursor-is-over-object",
+							"objectClass": "Mouse",
+							"sid": 993432849104866,
+							"parameters": {
+								"object": "SSpriteButton"
+							}
+						}
+					],
+					"actions": [],
+					"sid": 843386047901321,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-click",
+									"objectClass": "Mouse",
+									"sid": 536174233533297,
+									"parameters": {
+										"mouse-button": "left",
+										"click-type": "clicked"
+									}
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 994994129028753,
+									"parameters": {
+										"first-value": "SSpriteButton.IID",
+										"comparison": 0,
+										"second-value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "GUI_Text_JuicyTalk",
+									"sid": 391802662121864,
+									"parameters": {
+										"text": "\"Clocked in and ready to rock!\""
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 271615113837657,
+									"parameters": {
+										"variable": "JuicyTalkTimer",
+										"value": "0"
+									}
+								}
+							],
+							"sid": 216979640840825
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-click",
+									"objectClass": "Mouse",
+									"sid": 389172550673957,
+									"parameters": {
+										"mouse-button": "left",
+										"click-type": "clicked"
+									}
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 702773882790264,
+									"parameters": {
+										"first-value": "SSpriteButton.IID",
+										"comparison": 0,
+										"second-value": "1"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "GUI_Text_JuicyTalk",
+									"sid": 134483705745813,
+									"parameters": {
+										"text": "\"Checked in with your mentor, yeah!\""
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 876615293284241,
+									"parameters": {
+										"variable": "JuicyTalkTimer",
+										"value": "0"
+									}
+								}
+							],
+							"sid": 400299664350584
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-click",
+									"objectClass": "Mouse",
+									"sid": 183052831179165,
+									"parameters": {
+										"mouse-button": "left",
+										"click-type": "clicked"
+									}
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 704815215420808,
+									"parameters": {
+										"first-value": "SSpriteButton.IID",
+										"comparison": 0,
+										"second-value": "2"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "GUI_Text_JuicyTalk",
+									"sid": 821365810491505,
+									"parameters": {
+										"text": "\"Showing off your work, nice job!\""
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 257351836496246,
+									"parameters": {
+										"variable": "JuicyTalkTimer",
+										"value": "0"
+									}
+								}
+							],
+							"sid": 677622149475816
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "on-click",
+									"objectClass": "Mouse",
+									"sid": 794211325851209,
+									"parameters": {
+										"mouse-button": "left",
+										"click-type": "clicked"
+									}
+								},
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 697842002668168,
+									"parameters": {
+										"first-value": "SSpriteButton.IID",
+										"comparison": 0,
+										"second-value": "3"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "GUI_Text_JuicyTalk",
+									"sid": 369808803747522,
+									"parameters": {
+										"text": "\"Getting into the action, excellent!\""
+									}
+								},
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 795259661965625,
+									"parameters": {
+										"variable": "JuicyTalkTimer",
+										"value": "0"
+									}
+								}
+							],
+							"sid": 488270385310621
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 166727898382427,
+									"parameters": {
+										"first-value": "SSpriteButton.IID",
+										"comparison": 0,
+										"second-value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-active",
+									"objectClass": "SSpriteButton",
+									"sid": 931326953624120,
+									"behaviorType": "Sine",
+									"parameters": {
+										"state": "active"
+									}
+								}
+							],
+							"sid": 317612987670065
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 407046923767272,
+									"parameters": {
+										"first-value": "SSpriteButton.IID",
+										"comparison": 0,
+										"second-value": "1"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-active",
+									"objectClass": "SSpriteButton",
+									"sid": 488602937957557,
+									"behaviorType": "Sine",
+									"parameters": {
+										"state": "active"
+									}
+								}
+							],
+							"sid": 316798038255595
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 514428563277260,
+									"parameters": {
+										"first-value": "SSpriteButton.IID",
+										"comparison": 0,
+										"second-value": "2"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-active",
+									"objectClass": "SSpriteButton",
+									"sid": 557621961814627,
+									"behaviorType": "Sine",
+									"parameters": {
+										"state": "active"
+									}
+								}
+							],
+							"sid": 991218061696955
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 782233867143469,
+									"parameters": {
+										"first-value": "SSpriteButton.IID",
+										"comparison": 0,
+										"second-value": "3"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-active",
+									"objectClass": "SSpriteButton",
+									"sid": 970733277279693,
+									"behaviorType": "Sine",
+									"parameters": {
+										"state": "active"
+									}
+								}
+							],
+							"sid": 235038284156531
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "cursor-is-over-object",
+							"objectClass": "Mouse",
+							"sid": 894469101403451,
+							"parameters": {
+								"object": "SSpriteButton"
+							},
+							"isInverted": true
+						}
+					],
+					"actions": [],
+					"sid": 771801693395283,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 421964307930159,
+									"parameters": {
+										"first-value": "SSpriteButton.IID",
+										"comparison": 0,
+										"second-value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-active",
+									"objectClass": "SSpriteButton",
+									"sid": 442218619081022,
+									"behaviorType": "Sine",
+									"parameters": {
+										"state": "inactive"
+									}
+								},
+								{
+									"id": "set-size",
+									"objectClass": "SSpriteButton",
+									"sid": 850585605991024,
+									"parameters": {
+										"width": "567",
+										"height": "93"
+									}
+								}
+							],
+							"sid": 568361665582822
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 587182565346965,
+									"parameters": {
+										"first-value": "SSpriteButton.IID",
+										"comparison": 0,
+										"second-value": "1"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-active",
+									"objectClass": "SSpriteButton",
+									"sid": 499174106862828,
+									"behaviorType": "Sine",
+									"parameters": {
+										"state": "inactive"
+									}
+								},
+								{
+									"id": "set-size",
+									"objectClass": "SSpriteButton",
+									"sid": 537440406958918,
+									"parameters": {
+										"width": "567",
+										"height": "93"
+									}
+								}
+							],
+							"sid": 389115646214659
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 308805342810817,
+									"parameters": {
+										"first-value": "SSpriteButton.IID",
+										"comparison": 0,
+										"second-value": "2"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-active",
+									"objectClass": "SSpriteButton",
+									"sid": 532456267404958,
+									"behaviorType": "Sine",
+									"parameters": {
+										"state": "inactive"
+									}
+								},
+								{
+									"id": "set-size",
+									"objectClass": "SSpriteButton",
+									"sid": 122071279138514,
+									"parameters": {
+										"width": "567",
+										"height": "93"
+									}
+								}
+							],
+							"sid": 892011281013452
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 422395037289729,
+									"parameters": {
+										"first-value": "SSpriteButton.IID",
+										"comparison": 0,
+										"second-value": "3"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-active",
+									"objectClass": "SSpriteButton",
+									"sid": 993829511491849,
+									"behaviorType": "Sine",
+									"parameters": {
+										"state": "inactive"
+									}
+								},
+								{
+									"id": "set-size",
+									"objectClass": "SSpriteButton",
+									"sid": 903069670443983,
+									"parameters": {
+										"width": "567",
+										"height": "93"
+									}
+								}
+							],
+							"sid": 370246831250407
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-created",
+							"objectClass": "SSpriteButton",
+							"sid": 776008482670915
+						}
+					],
+					"actions": [
+						{
+							"id": "set-movement",
+							"objectClass": "SSpriteButton",
+							"sid": 838473744416294,
+							"behaviorType": "Sine",
+							"parameters": {
+								"movement": "size"
+							}
+						},
+						{
+							"id": "set-magnitude",
+							"objectClass": "SSpriteButton",
+							"sid": 838739375523881,
+							"behaviorType": "Sine",
+							"parameters": {
+								"magnitude": "5"
+							}
+						},
+						{
+							"id": "set-period",
+							"objectClass": "SSpriteButton",
+							"sid": 971541972089206,
+							"behaviorType": "Sine",
+							"parameters": {
+								"period": ".5"
+							}
+						},
+						{
+							"id": "set-active",
+							"objectClass": "SSpriteButton",
+							"sid": 701421019223001,
+							"behaviorType": "Sine",
+							"parameters": {
+								"state": "inactive"
+							}
+						},
+						{
+							"id": "set-size",
+							"objectClass": "SSpriteButton",
+							"sid": 542345385890685,
+							"parameters": {
+								"width": "567",
+								"height": "93"
+							}
+						}
+					],
+					"sid": 973026970600296
+				}
+			],
+			"sid": 480130774441379
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "Juicy",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "comment",
+					"text": "Load Juicy's dialogue from scripts/juicy.js (edit the lines there)"
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 570269550838709
+						}
+					],
+					"actions": [
+						{
+							"type": "script",
+							"language": "javascript",
+							"script": [
+								"loadJuicyDialogue(runtime);"
+							]
+						}
+					],
+					"sid": 829555656577444
+				},
+				{
+					"eventType": "comment",
+					"text": "Set Greeting"
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-start-of-layout",
+							"objectClass": "System",
+							"sid": 903367042227628
+						}
+					],
+					"actions": [],
+					"sid": 136225652920445,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 999173522610498,
+									"parameters": {
+										"variable": "PeriodOfDay",
+										"comparison": 0,
+										"value": "\"Morning\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "GUI_Text_JuicyTalk",
+									"sid": 817053082102747,
+									"parameters": {
+										"text": "JuicyMorningGreetings.At(int(random(0, JuicyMorningGreetings.Width)))"
+									}
+								}
+							],
+							"sid": 292916442471952
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 993468004608199,
+									"parameters": {
+										"variable": "PeriodOfDay",
+										"comparison": 0,
+										"value": "\"Afternoon\""
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 983798830420966,
+									"parameters": {
+										"variable": "PeriodOfDay",
+										"comparison": 0,
+										"value": "\"Evening\""
+									}
+								},
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 585109899061764,
+									"parameters": {
+										"variable": "PeriodOfDay",
+										"comparison": 0,
+										"value": "\"Night\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "GUI_Text_JuicyTalk",
+									"sid": 214234820273531,
+									"parameters": {
+										"text": "JuicyAfternoonGreetings.At(int(random(0, JuicyAfternoonGreetings.Width)))"
+									}
+								}
+							],
+							"sid": 328297771288506,
+							"isOrBlock": true
+						}
+					]
+				},
+				{
+					"eventType": "comment",
+					"text": "Handle Juicy Dialogue"
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "every-tick",
+							"objectClass": "System",
+							"sid": 627656100842553
+						}
+					],
+					"actions": [
+						{
+							"id": "add-to-eventvar",
+							"objectClass": "System",
+							"sid": 166682984199517,
+							"parameters": {
+								"variable": "JuicyTalkTimer",
+								"value": "dt"
+							}
+						},
+						{
+							"id": "set-text",
+							"objectClass": "DebugText",
+							"sid": 969349227588596,
+							"disabled": true,
+							"parameters": {
+								"text": "JuicyTalkTimer"
+							}
+						}
+					],
+					"sid": 336920136077838
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 395469779642036,
+							"parameters": {
+								"variable": "JuicyTalkTimer",
+								"comparison": 5,
+								"value": "JuicyTalkInterval"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-text",
+							"objectClass": "GUI_Text_JuicyTalk",
+							"sid": 722194196623973,
+							"disabled": true,
+							"parameters": {
+								"text": "JuicyChatter.At(int(random(0, JuicyChatter.Width)))"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 799573172655622,
+							"parameters": {
+								"variable": "JuicyTalkTimer",
+								"value": "0"
+							}
+						}
+					],
+					"sid": 657839622337442,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 941563846223685,
+									"parameters": {
+										"variable": "UserLevel",
+										"comparison": 2,
+										"value": "4"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 924029752044744,
+									"parameters": {
+										"variable": "JuicyRandomDialogue",
+										"value": "int(random(1, 101))"
+									}
+								}
+							],
+							"sid": 960192168791916,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 968195929308393,
+											"parameters": {
+												"variable": "JuicyRandomDialogue",
+												"comparison": 3,
+												"value": "65"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-text",
+											"objectClass": "GUI_Text_JuicyTalk",
+											"sid": 892586938031373,
+											"parameters": {
+												"text": "JuicyChatter.At(int(random(0, JuicyChatter.Width)))"
+											}
+										}
+									],
+									"sid": 385992872065799
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 283165528180912,
+											"parameters": {
+												"variable": "JuicyRandomDialogue",
+												"comparison": 4,
+												"value": "65"
+											}
+										},
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 598849677217103,
+											"parameters": {
+												"variable": "JuicyRandomDialogue",
+												"comparison": 3,
+												"value": "94"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-text",
+											"objectClass": "GUI_Text_JuicyTalk",
+											"sid": 107527539833832,
+											"parameters": {
+												"text": "JuicyBeginnerTips.At(int(random(0, JuicyBeginnerTips.Width)))"
+											}
+										}
+									],
+									"sid": 719097143547578
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 747741799302525,
+											"parameters": {
+												"variable": "JuicyRandomDialogue",
+												"comparison": 5,
+												"value": "95"
+											}
+										},
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 724526969748398,
+											"parameters": {
+												"variable": "JuicyRandomDialogue",
+												"comparison": 3,
+												"value": "100"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-text",
+											"objectClass": "GUI_Text_JuicyTalk",
+											"sid": 580929364879340,
+											"parameters": {
+												"text": "JuicyRares.At(int(random(0, JuicyRares.Width)))"
+											}
+										}
+									],
+									"sid": 732591919009270
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 759366061363627,
+									"parameters": {
+										"variable": "UserLevel",
+										"comparison": 5,
+										"value": "4"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 913453192008513,
+									"parameters": {
+										"variable": "JuicyRandomDialogue",
+										"value": "int(random(1, 101))"
+									}
+								}
+							],
+							"sid": 824656949336938,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 783643468232824,
+											"parameters": {
+												"variable": "JuicyRandomDialogue",
+												"comparison": 3,
+												"value": "65"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-text",
+											"objectClass": "GUI_Text_JuicyTalk",
+											"sid": 796427349233351,
+											"parameters": {
+												"text": "JuicyChatter.At(int(random(0, JuicyChatter.Width)))"
+											}
+										}
+									],
+									"sid": 796137240166430
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 742118140245843,
+											"parameters": {
+												"variable": "JuicyRandomDialogue",
+												"comparison": 4,
+												"value": "65"
+											}
+										},
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 646502608281648,
+											"parameters": {
+												"variable": "JuicyRandomDialogue",
+												"comparison": 3,
+												"value": "94"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-text",
+											"objectClass": "GUI_Text_JuicyTalk",
+											"sid": 344756416027682,
+											"parameters": {
+												"text": "JuicyBeginnerTips.At(int(random(0, JuicyBeginnerTips.Width)))"
+											}
+										}
+									],
+									"sid": 920352798174540
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 805020368040703,
+											"parameters": {
+												"variable": "JuicyRandomDialogue",
+												"comparison": 5,
+												"value": "95"
+											}
+										},
+										{
+											"id": "compare-eventvar",
+											"objectClass": "System",
+											"sid": 302412791634147,
+											"parameters": {
+												"variable": "JuicyRandomDialogue",
+												"comparison": 3,
+												"value": "100"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-text",
+											"objectClass": "GUI_Text_JuicyTalk",
+											"sid": 804458884347429,
+											"parameters": {
+												"text": "JuicyRares.At(int(random(0, JuicyRares.Width)))"
+											}
+										}
+									],
+									"sid": 235928037838968
+								}
+							]
+						}
+					]
+				}
+			],
+			"sid": 781033623417940
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "Megaman",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "every-tick",
+							"objectClass": "System",
+							"sid": 472469484685794
+						}
+					],
+					"actions": [
+						{
+							"id": "add-to-eventvar",
+							"objectClass": "System",
+							"sid": 160380665910715,
+							"parameters": {
+								"variable": "MegamanTimer",
+								"value": "dt"
+							}
+						}
+					],
+					"sid": 892121365196349,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 474515528324781,
+									"parameters": {
+										"variable": "MegamanState",
+										"comparison": 0,
+										"value": "\"Left\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "simulate-control",
+									"objectClass": "Sprite_Megaman",
+									"sid": 687189388863816,
+									"behaviorType": "Platform",
+									"parameters": {
+										"control": "left"
+									}
+								}
+							],
+							"sid": 267368953177071
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 556230256873463,
+									"parameters": {
+										"variable": "MegamanState",
+										"comparison": 0,
+										"value": "\"Right\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "simulate-control",
+									"objectClass": "Sprite_Megaman",
+									"sid": 550672699788004,
+									"behaviorType": "Platform",
+									"parameters": {
+										"control": "right"
+									}
+								}
+							],
+							"sid": 472647203888463
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 233775208773851,
+									"parameters": {
+										"variable": "MegamanState",
+										"comparison": 0,
+										"value": "\"Idle\""
+									}
+								}
+							],
+							"actions": [],
+							"sid": 804054295837229
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 136237968037999,
+							"parameters": {
+								"variable": "MegamanTimer",
+								"comparison": 5,
+								"value": "MegamanInterval"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 820286053806568,
+							"parameters": {
+								"variable": "MegamanTimer",
+								"value": "0"
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 763695887760544,
+							"parameters": {
+								"variable": "MegamanState",
+								"value": "choose(\"Left\", \"Right\", \"Idle\")"
+							}
+						}
+					],
+					"sid": 458684712122522,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 826320715226964,
+									"parameters": {
+										"variable": "MegamanState",
+										"comparison": 0,
+										"value": "\"Left\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-animation",
+									"objectClass": "Sprite_Megaman",
+									"sid": 879941329372435,
+									"parameters": {
+										"animation": "\"Walk\"",
+										"from": "beginning"
+									}
+								},
+								{
+									"id": "set-mirrored",
+									"objectClass": "Sprite_Megaman",
+									"sid": 133928857183845,
+									"parameters": {
+										"state": "not-mirrored"
+									}
+								}
+							],
+							"sid": 901438569308626
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 934866616342786,
+									"parameters": {
+										"variable": "MegamanState",
+										"comparison": 0,
+										"value": "\"Right\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-animation",
+									"objectClass": "Sprite_Megaman",
+									"sid": 364976183815212,
+									"parameters": {
+										"animation": "\"Walk\"",
+										"from": "beginning"
+									}
+								},
+								{
+									"id": "set-mirrored",
+									"objectClass": "Sprite_Megaman",
+									"sid": 271763729813788,
+									"parameters": {
+										"state": "mirrored"
+									}
+								}
+							],
+							"sid": 259644340113153
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 741997199503141,
+									"parameters": {
+										"variable": "MegamanState",
+										"comparison": 0,
+										"value": "\"Idle\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-animation",
+									"objectClass": "Sprite_Megaman",
+									"sid": 359972333712678,
+									"parameters": {
+										"animation": "\"Stand\"",
+										"from": "beginning"
+									}
+								}
+							],
+							"sid": 773147006202586
+						}
+					]
+				}
+			],
+			"sid": 784552978725855
+		},
+		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "Wario",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-collision-with-another-object",
+							"objectClass": "DoorTrigger",
+							"sid": 342277941590989,
+							"parameters": {
+								"object": "Sprite_Wario"
+							}
+						},
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 951796998577907,
+							"parameters": {
+								"first-value": "random(1) ",
+								"comparison": 2,
+								"second-value": "0.6"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 798246187118553,
+							"parameters": {
+								"variable": "DoorCooldownTimer",
+								"comparison": 3,
+								"value": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 522661306849861,
+							"parameters": {
+								"variable": "WarioState",
+								"value": "\"EnterDoor\""
+							}
+						},
+						{
+							"id": "set-speed",
+							"objectClass": "Sprite_Wario",
+							"sid": 710326820931142,
+							"behaviorType": "Bullet",
+							"parameters": {
+								"speed": "0"
+							}
+						},
+						{
+							"id": "set-animation-frame",
+							"objectClass": "Scene_Building",
+							"sid": 337677321436153,
+							"parameters": {
+								"frame-number": "1"
+							}
+						}
+					],
+					"sid": 380760912937613
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 444461089892196,
+							"parameters": {
+								"variable": "WarioState",
+								"comparison": 0,
+								"value": "\"EnterDoor\""
+							}
+						}
+					],
+					"actions": [],
+					"sid": 345983453631154,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "every-tick",
+									"objectClass": "System",
+									"sid": 932486905980928
+								}
+							],
+							"actions": [
+								{
+									"id": "set-y",
+									"objectClass": "Sprite_Wario",
+									"sid": 432133136095376,
+									"parameters": {
+										"y": "Self.Y - (50 * dt)"
+									}
+								}
+							],
+							"sid": 493049319039243
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-y",
+									"objectClass": "Sprite_Wario",
+									"sid": 852313147120819,
+									"parameters": {
+										"comparison": 3,
+										"y-co-ordinate": "728"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 858403677498430,
+									"parameters": {
+										"variable": "WarioState",
+										"value": "\"Inside\""
+									}
+								},
+								{
+									"id": "set-animation-frame",
+									"objectClass": "Scene_Building",
+									"sid": 792051716019272,
+									"parameters": {
+										"frame-number": "0"
+									}
+								},
+								{
+									"id": "destroy",
+									"objectClass": "Sprite_Wario",
+									"sid": 433037957164204
+								}
+							],
+							"sid": 302162695322802
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 605821923186274,
+							"parameters": {
+								"variable": "WarioState",
+								"comparison": 0,
+								"value": "\"Inside\""
+							}
+						}
+					],
+					"actions": [],
+					"sid": 999808362757311,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 578076798243080,
+									"parameters": {
+										"first-value": "random(1) ",
+										"comparison": 2,
+										"second-value": "0.005"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 327846668164817,
+									"parameters": {
+										"variable": "WarioState",
+										"value": "\"ExitDoor\""
+									}
+								}
+							],
+							"sid": 185173402463520
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 757373949062039,
+							"parameters": {
+								"variable": "WarioState",
+								"comparison": 0,
+								"value": "\"ExitDoor\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 770069217565720,
+							"parameters": {
+								"variable": "DoorCooldownTimer",
+								"value": "DoorCooldownDuration"
+							}
+						}
+					],
+					"sid": 113219619610341,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 161966921921755,
+									"parameters": {
+										"first-value": "Sprite_Wario.Count",
+										"comparison": 0,
+										"second-value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "create-object",
+									"objectClass": "System",
+									"sid": 841532507397374,
+									"parameters": {
+										"object-to-create": "Sprite_Wario",
+										"layer": "\"Scene\"",
+										"x": "1463",
+										"y": "729",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								},
+								{
+									"id": "set-animation-frame",
+									"objectClass": "Scene_Building",
+									"sid": 402111450118072,
+									"parameters": {
+										"frame-number": "1"
+									}
+								}
+							],
+							"sid": 923435911183140,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-two-values",
+											"objectClass": "System",
+											"sid": 761684266367331,
+											"parameters": {
+												"first-value": "random(1) ",
+												"comparison": 2,
+												"second-value": "0.5"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-mirrored",
+											"objectClass": "Sprite_Wario",
+											"sid": 559094488542467,
+											"parameters": {
+												"state": "mirrored"
+											}
+										}
+									],
+									"sid": 621720089200535
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-mirrored",
+											"objectClass": "Sprite_Wario",
+											"sid": 763844136899727
+										}
+									],
+									"actions": [
+										{
+											"id": "set-speed",
+											"objectClass": "Sprite_Wario",
+											"sid": 634135167844909,
+											"behaviorType": "Bullet",
+											"parameters": {
+												"speed": "-50"
+											}
+										}
+									],
+									"sid": 315800821707947
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "else",
+											"objectClass": "System",
+											"sid": 255756092176190
+										},
+										{
+											"id": "is-mirrored",
+											"objectClass": "Sprite_Wario",
+											"sid": 246848204827351,
+											"isInverted": true
+										}
+									],
+									"actions": [
+										{
+											"id": "set-speed",
+											"objectClass": "Sprite_Wario",
+											"sid": 423084049289285,
+											"behaviorType": "Bullet",
+											"parameters": {
+												"speed": "50"
+											}
+										}
+									],
+									"sid": 376895496369224
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "every-tick",
+									"objectClass": "System",
+									"sid": 304836390119373
+								}
+							],
+							"actions": [
+								{
+									"id": "set-y",
+									"objectClass": "Sprite_Wario",
+									"sid": 305075747348486,
+									"parameters": {
+										"y": "Self.Y  + (50 * dt)"
+									}
+								}
+							],
+							"sid": 587158911855197
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-y",
+									"objectClass": "Sprite_Wario",
+									"sid": 965237403741360,
+									"parameters": {
+										"comparison": 5,
+										"y-co-ordinate": "768"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 460704722542022,
+									"parameters": {
+										"variable": "WarioState",
+										"value": "\"Walking\""
+									}
+								},
+								{
+									"id": "set-animation-frame",
+									"objectClass": "Scene_Building",
+									"sid": 210490710975962,
+									"parameters": {
+										"frame-number": "0"
+									}
+								}
+							],
+							"sid": 224779985243439
+						}
+					]
+				}
+			],
+			"sid": 784927160999239
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "compare-eventvar",
+					"objectClass": "System",
+					"sid": 485436148733683,
+					"parameters": {
+						"variable": "DoorCooldownTimer",
+						"comparison": 4,
+						"value": "0"
+					}
+				}
+			],
+			"actions": [],
+			"sid": 583324551119017,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "every-tick",
+							"objectClass": "System",
+							"sid": 925687359012638
+						}
+					],
+					"actions": [
+						{
+							"id": "subtract-from-eventvar",
+							"objectClass": "System",
+							"sid": 416809030127881,
+							"parameters": {
+								"variable": "DoorCooldownTimer",
+								"value": "dt"
+							}
+						}
+					],
+					"sid": 245961919015854
+				}
+			]
+		},
+		{
+			"eventType": "comment",
+			"text": "Level Up Debug"
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-tap-object",
+					"objectClass": "Touch",
+					"sid": 847887589565123,
+					"parameters": {
+						"object": "Button_Debug"
+					}
+				}
+			],
+			"actions": [
+				{
+					"type": "script",
+					"language": "javascript",
+					"script": [
+						"playLevelUp(runtime);"
+					]
+				}
+			],
+			"sid": 536875156449635
+		},
+		{
+			"eventType": "comment",
+			"text": "Level Up"
+		},
+		{
+			"functionName": "LevelUpTrigger",
+			"functionDescription": "",
+			"functionCategory": "",
+			"functionReturnType": "none",
+			"functionCopyPicked": false,
+			"functionIsAsync": false,
+			"functionParameters": [],
+			"eventType": "function-block",
+			"conditions": [],
+			"actions": [
+				{
+					"callFunction": "UpdateUserLevel",
+					"sid": 227391510289847
+				},
+				{
+					"id": "set-text",
+					"objectClass": "GUI_Text_JuicyTalk",
+					"sid": 673371810076560,
+					"parameters": {
+						"text": "\"Woah you just leveled up, That's awesome!\""
+					}
+				},
+				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 321631923436696,
+					"parameters": {
+						"variable": "JuicyTalkTimer",
+						"value": "0"
+					}
+				}
+			],
+			"sid": 859173566771533
+		},
+		{
+			"functionName": "UpdateUserLevel",
+			"functionDescription": "",
+			"functionCategory": "",
+			"functionReturnType": "none",
+			"functionCopyPicked": false,
+			"functionIsAsync": false,
+			"functionParameters": [],
+			"eventType": "function-block",
+			"conditions": [],
+			"actions": [],
+			"sid": 842307354893850,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-text",
+							"objectClass": "STextLevel",
+							"sid": 856714710681992,
+							"parameters": {
+								"text-to-compare": "\"Level 1\"",
+								"case-sensitivity": "ignore-case"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-text",
+							"objectClass": "DebugText",
+							"sid": 748009662176407,
+							"disabled": true,
+							"parameters": {
+								"text": "\"Level 1, Boss\""
+							}
+						},
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 641140097285516,
+							"parameters": {
+								"variable": "UserLevel",
+								"value": "1"
+							}
+						}
+					],
+					"sid": 865427637849438
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-text",
+							"objectClass": "STextLevel",
+							"sid": 345371863112156,
+							"parameters": {
+								"text-to-compare": "\"Level 2\"",
+								"case-sensitivity": "ignore-case"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 801274439943886,
+							"parameters": {
+								"variable": "UserLevel",
+								"value": "2"
+							}
+						}
+					],
+					"sid": 165006317834977
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-text",
+							"objectClass": "STextLevel",
+							"sid": 751961426535580,
+							"parameters": {
+								"text-to-compare": "\"Level 3\"",
+								"case-sensitivity": "ignore-case"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 956460088209615,
+							"parameters": {
+								"variable": "UserLevel",
+								"value": "3"
+							}
+						}
+					],
+					"sid": 529943097945829
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-text",
+							"objectClass": "STextLevel",
+							"sid": 403754031284867,
+							"parameters": {
+								"text-to-compare": "\"Level 4\"",
+								"case-sensitivity": "ignore-case"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 307922400711294,
+							"parameters": {
+								"variable": "UserLevel",
+								"value": "4"
+							}
+						}
+					],
+					"sid": 840078657786692
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-text",
+							"objectClass": "STextLevel",
+							"sid": 284861524187530,
+							"parameters": {
+								"text-to-compare": "\"Level 5\"",
+								"case-sensitivity": "ignore-case"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 208707720604926,
+							"parameters": {
+								"variable": "UserLevel",
+								"value": "5"
+							}
+						}
+					],
+					"sid": 400241642112182
+				}
+			]
+		},
+		{
+			"eventType": "comment",
+			"text": "Update Day and Time"
+		},
+		{
+			"functionName": "ChronoUpdate",
+			"functionDescription": "",
+			"functionCategory": "",
+			"functionReturnType": "none",
+			"functionCopyPicked": false,
+			"functionIsAsync": false,
+			"functionParameters": [],
+			"eventType": "function-block",
+			"conditions": [],
+			"actions": [],
+			"sid": 195472209729426,
+			"children": [
+				{
+					"eventType": "comment",
+					"text": "Periods of Day"
+				},
+				{
+					"eventType": "comment",
+					"text": "Morning"
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 423007130914491,
+							"parameters": {
+								"first-value": "Date.GetHours(Date.Now)",
+								"comparison": 5,
+								"second-value": "6"
+							}
+						},
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 918138224062446,
+							"parameters": {
+								"first-value": "Date.GetHours(Date.Now)",
+								"comparison": 2,
+								"second-value": "12"
+							}
+						},
+						{
+							"id": "trigger-once-while-true",
+							"objectClass": "System",
+							"sid": 636852977417173
+						}
+					],
+					"actions": [],
+					"sid": 276358871543119,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 250365356366052,
+									"parameters": {
+										"variable": "PeriodOfDay",
+										"comparison": 1,
+										"value": "\"Morning\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 741533258513110,
+									"parameters": {
+										"variable": "PeriodOfDay",
+										"value": "\"Morning\""
+									}
+								}
+							],
+							"sid": 826259681176351
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 742532173834057,
+									"parameters": {
+										"first-value": "Sprite_TCSkater.Count",
+										"comparison": 0,
+										"second-value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "create-object",
+									"objectClass": "System",
+									"sid": 181312760335278,
+									"parameters": {
+										"object-to-create": "Sprite_TCSkater",
+										"layer": "\"Scene\"",
+										"x": "1000",
+										"y": "768",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								}
+							],
+							"sid": 452774819303733
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 854194865961068,
+									"parameters": {
+										"first-value": "Sprite_Luigi.Count",
+										"comparison": 0,
+										"second-value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "create-object",
+									"objectClass": "System",
+									"sid": 647334497704543,
+									"parameters": {
+										"object-to-create": "Sprite_Luigi",
+										"layer": "\"Scene\"",
+										"x": "1000",
+										"y": "768",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								}
+							],
+							"sid": 464595301588384
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-animation-frame",
+									"objectClass": "Scene_BKG",
+									"sid": 604173045643330,
+									"parameters": {
+										"comparison": 1,
+										"number": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-animation-frame",
+									"objectClass": "Scene_BKG",
+									"sid": 501622787331185,
+									"parameters": {
+										"frame-number": "0"
+									}
+								}
+							],
+							"sid": 250012434525964
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-on-screen",
+									"objectClass": "Sprite_Wario",
+									"sid": 184541979201936,
+									"isInverted": true
+								}
+							],
+							"actions": [
+								{
+									"id": "destroy",
+									"objectClass": "Sprite_Wario",
+									"sid": 647928843071542
+								}
+							],
+							"sid": 879416482317708
+						}
+					]
+				},
+				{
+					"eventType": "comment",
+					"text": "Afternoon"
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 813828755958863,
+							"parameters": {
+								"first-value": "Date.GetHours(Date.Now)",
+								"comparison": 5,
+								"second-value": "12"
+							}
+						},
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 874532331629900,
+							"parameters": {
+								"first-value": "Date.GetHours(Date.Now)",
+								"comparison": 2,
+								"second-value": "17"
+							}
+						},
+						{
+							"id": "trigger-once-while-true",
+							"objectClass": "System",
+							"sid": 629598100952030
+						}
+					],
+					"actions": [],
+					"sid": 756556142614085,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 347351190301246,
+									"parameters": {
+										"variable": "PeriodOfDay",
+										"comparison": 1,
+										"value": "\"Afternoon\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 167513829874607,
+									"parameters": {
+										"variable": "PeriodOfDay",
+										"value": "\"Afternoon\""
+									}
+								}
+							],
+							"sid": 406922692253026
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-animation-frame",
+									"objectClass": "Scene_BKG",
+									"sid": 242724886335578,
+									"parameters": {
+										"comparison": 1,
+										"number": "1"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-animation-frame",
+									"objectClass": "Scene_BKG",
+									"sid": 437941047336396,
+									"parameters": {
+										"frame-number": "1"
+									}
+								}
+							],
+							"sid": 747223358391185
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 697312701192880,
+									"parameters": {
+										"first-value": "Sprite_TCSkater.Count",
+										"comparison": 0,
+										"second-value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "create-object",
+									"objectClass": "System",
+									"sid": 783811471805557,
+									"parameters": {
+										"object-to-create": "Sprite_TCSkater",
+										"layer": "\"Scene\"",
+										"x": "1000",
+										"y": "768",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								}
+							],
+							"sid": 527307808311484
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 351395300279802,
+									"parameters": {
+										"first-value": "Sprite_Luigi.Count",
+										"comparison": 0,
+										"second-value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "create-object",
+									"objectClass": "System",
+									"sid": 827802747479834,
+									"parameters": {
+										"object-to-create": "Sprite_Luigi",
+										"layer": "\"Scene\"",
+										"x": "1000",
+										"y": "768",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								}
+							],
+							"sid": 316841940635446
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-on-screen",
+									"objectClass": "Sprite_Wario",
+									"sid": 701764424012911,
+									"isInverted": true
+								}
+							],
+							"actions": [
+								{
+									"id": "destroy",
+									"objectClass": "Sprite_Wario",
+									"sid": 912716488668046
+								}
+							],
+							"sid": 242673527983523
+						}
+					]
+				},
+				{
+					"eventType": "comment",
+					"text": "Evening"
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 140489097651982,
+							"parameters": {
+								"first-value": "Date.GetHours(Date.Now)",
+								"comparison": 5,
+								"second-value": "17"
+							}
+						},
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 573892706708208,
+							"parameters": {
+								"first-value": "Date.GetHours(Date.Now)",
+								"comparison": 2,
+								"second-value": "20"
+							}
+						},
+						{
+							"id": "trigger-once-while-true",
+							"objectClass": "System",
+							"sid": 636948945701999
+						}
+					],
+					"actions": [],
+					"sid": 878231459396107,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 195868049560598,
+									"parameters": {
+										"variable": "PeriodOfDay",
+										"comparison": 1,
+										"value": "\"Evening\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 979896565324165,
+									"parameters": {
+										"variable": "PeriodOfDay",
+										"value": "\"Evening\""
+									}
+								}
+							],
+							"sid": 237143346658038
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-animation-frame",
+									"objectClass": "Scene_BKG",
+									"sid": 223237319184720,
+									"parameters": {
+										"comparison": 1,
+										"number": "2"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-animation-frame",
+									"objectClass": "Scene_BKG",
+									"sid": 817539494454396,
+									"parameters": {
+										"frame-number": "2"
+									}
+								}
+							],
+							"sid": 787038149865368
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 279421712387153,
+									"parameters": {
+										"first-value": "Sprite_Wario.Count",
+										"comparison": 0,
+										"second-value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "create-object",
+									"objectClass": "System",
+									"sid": 853193011459330,
+									"parameters": {
+										"object-to-create": "Sprite_Wario",
+										"layer": "\"Scene\"",
+										"x": "1000",
+										"y": "759",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								}
+							],
+							"sid": 727079589363780
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-on-screen",
+									"objectClass": "Sprite_TCSkater",
+									"sid": 737536463621120,
+									"isInverted": true
+								}
+							],
+							"actions": [
+								{
+									"id": "destroy",
+									"objectClass": "Sprite_TCSkater",
+									"sid": 882410919688557
+								}
+							],
+							"sid": 658469525043540
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-on-screen",
+									"objectClass": "Sprite_Luigi",
+									"sid": 264591770395333,
+									"isInverted": true
+								}
+							],
+							"actions": [
+								{
+									"id": "destroy",
+									"objectClass": "Sprite_Luigi",
+									"sid": 442840480716424
+								}
+							],
+							"sid": 254227744955307
+						}
+					]
+				},
+				{
+					"eventType": "comment",
+					"text": "Night"
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 159837075550202,
+							"parameters": {
+								"first-value": "Date.GetHours(Date.Now)",
+								"comparison": 5,
+								"second-value": "20"
+							}
+						},
+						{
+							"id": "trigger-once-while-true",
+							"objectClass": "System",
+							"sid": 754274707014241
+						}
+					],
+					"actions": [],
+					"sid": 353662398178687,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 380924955688681,
+									"parameters": {
+										"variable": "PeriodOfDay",
+										"comparison": 1,
+										"value": "\"Night\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 676024387769935,
+									"parameters": {
+										"variable": "PeriodOfDay",
+										"value": "\"Night\""
+									}
+								}
+							],
+							"sid": 635525750172465
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-animation-frame",
+									"objectClass": "Scene_BKG",
+									"sid": 791521592055239,
+									"parameters": {
+										"comparison": 1,
+										"number": "3"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-animation-frame",
+									"objectClass": "Scene_BKG",
+									"sid": 988853931810639,
+									"parameters": {
+										"frame-number": "3"
+									}
+								}
+							],
+							"sid": 592047478247316
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 877828195542551,
+									"parameters": {
+										"first-value": "Sprite_Wario.Count",
+										"comparison": 0,
+										"second-value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "create-object",
+									"objectClass": "System",
+									"sid": 751436753697279,
+									"parameters": {
+										"object-to-create": "Sprite_Wario",
+										"layer": "\"Scene\"",
+										"x": "1000",
+										"y": "759",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								}
+							],
+							"sid": 734405182792164
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-on-screen",
+									"objectClass": "Sprite_TCSkater",
+									"sid": 146286555508932,
+									"isInverted": true
+								}
+							],
+							"actions": [
+								{
+									"id": "destroy",
+									"objectClass": "Sprite_TCSkater",
+									"sid": 122243933095477
+								}
+							],
+							"sid": 416822158713441
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-on-screen",
+									"objectClass": "Sprite_Luigi",
+									"sid": 812683108103008,
+									"isInverted": true
+								}
+							],
+							"actions": [
+								{
+									"id": "destroy",
+									"objectClass": "Sprite_Luigi",
+									"sid": 100058332010869
+								}
+							],
+							"sid": 929765721837941
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 430907298760780,
+							"parameters": {
+								"first-value": "Date.GetHours(Date.Now)",
+								"comparison": 2,
+								"second-value": "6"
+							}
+						},
+						{
+							"id": "trigger-once-while-true",
+							"objectClass": "System",
+							"sid": 995600083041443
+						}
+					],
+					"actions": [],
+					"sid": 527948902472250,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-eventvar",
+									"objectClass": "System",
+									"sid": 371867617082035,
+									"parameters": {
+										"variable": "PeriodOfDay",
+										"comparison": 1,
+										"value": "\"Night\""
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 439739939106283,
+									"parameters": {
+										"variable": "PeriodOfDay",
+										"value": "\"Night\""
+									}
+								}
+							],
+							"sid": 280207608239773
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-animation-frame",
+									"objectClass": "Scene_BKG",
+									"sid": 248664789698058,
+									"parameters": {
+										"comparison": 1,
+										"number": "3"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-animation-frame",
+									"objectClass": "Scene_BKG",
+									"sid": 876795393350293,
+									"parameters": {
+										"frame-number": "3"
+									}
+								}
+							],
+							"sid": 886568706329730
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 379078859542120,
+									"parameters": {
+										"first-value": "Sprite_Wario.Count",
+										"comparison": 0,
+										"second-value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "create-object",
+									"objectClass": "System",
+									"sid": 273899304098490,
+									"parameters": {
+										"object-to-create": "Sprite_Wario",
+										"layer": "\"Scene\"",
+										"x": "1000",
+										"y": "759",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								}
+							],
+							"sid": 356986256334777
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-on-screen",
+									"objectClass": "Sprite_TCSkater",
+									"sid": 388768839973727,
+									"isInverted": true
+								}
+							],
+							"actions": [
+								{
+									"id": "destroy",
+									"objectClass": "Sprite_TCSkater",
+									"sid": 360399453709504
+								}
+							],
+							"sid": 434471979834187
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "is-on-screen",
+									"objectClass": "Sprite_Luigi",
+									"sid": 900618905837734,
+									"isInverted": true
+								}
+							],
+							"actions": [
+								{
+									"id": "destroy",
+									"objectClass": "Sprite_Luigi",
+									"sid": 270143980625242
+								}
+							],
+							"sid": 170607218227882
+						}
+					]
+				},
+				{
+					"eventType": "comment",
+					"text": "Hours of Operation"
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 679089094289172,
+							"parameters": {
+								"first-value": "Date.GetHours(Date.Now)",
+								"comparison": 5,
+								"second-value": "8"
+							}
+						},
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 297330050039213,
+							"parameters": {
+								"first-value": "Date.GetHours(Date.Now)",
+								"comparison": 2,
+								"second-value": "22"
+							}
+						},
+						{
+							"id": "trigger-once-while-true",
+							"objectClass": "System",
+							"sid": 321438078273743
+						}
+					],
+					"actions": [
+						{
+							"id": "set-animation-frame",
+							"objectClass": "Scene_OpenSign",
+							"sid": 557935418003028,
+							"parameters": {
+								"frame-number": "0"
+							}
+						}
+					],
+					"sid": 667090310066629
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 853767162597056,
+							"parameters": {
+								"first-value": "Date.GetHours(Date.Now)",
+								"comparison": 5,
+								"second-value": "22"
+							}
+						},
+						{
+							"id": "trigger-once-while-true",
+							"objectClass": "System",
+							"sid": 594918642659051
+						}
+					],
+					"actions": [
+						{
+							"id": "set-animation-frame",
+							"objectClass": "Scene_OpenSign",
+							"sid": 379139102306412,
+							"parameters": {
+								"frame-number": "1"
+							}
+						}
+					],
+					"sid": 291781850619252
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 399310776115643,
+							"parameters": {
+								"first-value": "Date.GetHours(Date.Now)",
+								"comparison": 2,
+								"second-value": "8"
+							}
+						},
+						{
+							"id": "trigger-once-while-true",
+							"objectClass": "System",
+							"sid": 990898865130251
+						}
+					],
+					"actions": [
+						{
+							"id": "set-animation-frame",
+							"objectClass": "Scene_OpenSign",
+							"sid": 272395993409786,
+							"parameters": {
+								"frame-number": "1"
+							}
+						}
+					],
+					"sid": 642276426641723
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 676286657481030,
+							"parameters": {
+								"first-value": "Date.GetDay(Date.Now)",
+								"comparison": 0,
+								"second-value": "6"
+							}
+						},
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 781044976561209,
+							"parameters": {
+								"first-value": "Date.GetDay(Date.Now)",
+								"comparison": 0,
+								"second-value": "0"
+							}
+						}
+					],
+					"actions": [],
+					"sid": 458614453946207,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "trigger-once-while-true",
+									"objectClass": "System",
+									"sid": 813110289332988
+								}
+							],
+							"actions": [
+								{
+									"id": "set-animation-frame",
+									"objectClass": "Scene_OpenSign",
+									"sid": 787133742878020,
+									"parameters": {
+										"frame-number": "1"
+									}
+								}
+							],
+							"sid": 264120332959481
+						}
+					],
+					"isOrBlock": true
+				}
+			]
+		},
+		{
+			"functionName": "SortZScene",
+			"functionDescription": "",
+			"functionCategory": "",
+			"functionReturnType": "none",
+			"functionCopyPicked": false,
+			"functionIsAsync": false,
+			"functionParameters": [],
+			"eventType": "function-block",
+			"conditions": [],
+			"actions": [
+				{
+					"id": "set-instvar-value",
+					"objectClass": "DepthSort",
+					"sid": 297520509351474,
+					"parameters": {
+						"instance-variable": "SortY",
+						"value": "Self.Y"
+					}
+				},
+				{
+					"id": "sort-z-order",
+					"objectClass": "System",
+					"sid": 268415083529511,
+					"parameters": {
+						"object": "DepthSort",
+						"instance-variable": {
+							"name": "SortY",
+							"objectClass": "DepthSort"
+						}
+					}
+				}
+			],
+			"sid": 139101586389239
+		}
+	],
+	"sid": 489109517973698
+}

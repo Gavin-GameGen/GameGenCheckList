@@ -1,0 +1,12 @@
+{
+	"name": "Date",
+	"plugin-id": "Date",
+	"sid": 283136927824848,
+	"singleglobal-inst": {
+		"type": "Date",
+		"properties": {},
+		"uid": 105,
+		"sid": 622300708839478,
+		"tags": ""
+	}
+}

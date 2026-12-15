@@ -17,6 +17,7 @@
 //                    bold the matched letters and fade the non-matches
 //   the search bar   (studentsearch.js, onType) calls reorderAdminUsers()
 
+import { api } from "./data.js";
 import { matchRank, normalizeQuery, boldMatch } from "./namematch.js";
 import { closeMentorDropdown } from "./mentors.js";
 import { scrollListTo } from "./scroll.js";
@@ -34,6 +35,26 @@ let loaded = [];       // the list exactly as api.listUsers() returned it
 export function orderAdminUsers(users) {
 	loaded = Array.isArray(users) ? users.slice() : [];
 	return sorted();
+}
+
+// Fetches the list again and redraws only if someone changed something: a new
+// sign-up, or another admin's edit. Called by livesync.js. Leaves the table
+// alone while a dropdown is open or a change is being saved.
+export async function syncAdminUsers(runtime) {
+	const busy = () =>
+		runtime.layout.name !== "AdminLayout" ||
+		runtime.globalVars.AdminBusy || runtime.globalVars.DropdownUserId !== "";
+
+	if (busy()) return;
+	const before = loaded;
+	const users = (await api.listUsers()) ?? [];
+	if (busy() || loaded !== before) return;       // reloaded meanwhile: that one is newer
+	if (JSON.stringify(users) === JSON.stringify(loaded)) return;
+
+	const json = runtime.objects.AJsonUsers.getFirstInstance();
+	if (!json) return;
+	json.setJsonDataCopy(orderAdminUsers(users));
+	runtime.callFunction("OnUsersLoaded");
 }
 
 // The search bar changed. Re-sorts the list already loaded (no new fetch),

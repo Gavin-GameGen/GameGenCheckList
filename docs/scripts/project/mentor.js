@@ -127,6 +127,16 @@ let loadToken = 0;
 // Students with a pin or unpin on its way to the backend.
 const pinBusy = new Set();
 
+// What the board on screen was drawn from, so syncMentorBoard only redraws
+// when the database says something different. null: nothing drawn, or the
+// last load failed.
+let drawnData = null;
+let drawnMine = "";
+
+// Bumped when a Submit starts and ends, so a background check that was
+// already on its way can't draw the row as it was before the save.
+let saveCount = 0;
+
 // ---------------------------------------------------------------- scrolling
 
 // Call once from "On start of layout", before loadMentorBoard. Gives the
@@ -156,6 +166,7 @@ export async function loadMentorBoard(runtime) {
 	const token = ++loadToken;
 
 	let items, mine, pinned;
+	let pinnedOk = true;
 	try {
 		[items, mine, pinned] = await Promise.all([
 			api.listChecklistItems(),
@@ -164,6 +175,7 @@ export async function loadMentorBoard(runtime) {
 			// still gets their own students.
 			api.getPinnedStudentsChecklists().catch(err => {
 				console.error("Loading pinned students failed:", err);
+				pinnedOk = false;
 				return [];
 			})
 		]);
@@ -177,11 +189,52 @@ export async function loadMentorBoard(runtime) {
 	}
 	if (token !== loadToken) return;     // a newer load has taken over
 
+	showBoard(runtime, items, mine, pinned);
+	if (!pinnedOk) drawnData = null;     // have the next full check try again
+}
+
+// Checks for changes made by other people and redraws only if there are any.
+// Called by livesync.js. Normally it just asks which students are assigned
+// (a tiny read); with `full` it compares the whole board. Errors are left to
+// the caller: the board on screen stays as it is.
+export async function syncMentorBoard(runtime, { full = false } = {}) {
+	const token = loadToken;
+	const saves = saveCount;
+	// A load, Submit or pin started meanwhile: its result is newer than ours.
+	const outdated = () =>
+		token !== loadToken || saves !== saveCount || pinBusy.size > 0 ||
+		runtime.layout.name !== "MentorLayout" || [...rows.values()].some(row => row.saving);
+
+	if (outdated()) return;
+	if (!full && drawnData !== null) {
+		const mine = await api.getMyStudents();
+		if (outdated() || mineKey(mine) === drawnMine) return;
+	}
+
+	const [items, mine, pinned] = await Promise.all([
+		api.listChecklistItems(),
+		api.getMyStudentsChecklists(),
+		api.getPinnedStudentsChecklists()
+	]);
+	if (outdated() || boardKey(items, mine, pinned) === drawnData) return;
+	showBoard(runtime, items, mine, pinned);
+}
+
+function boardKey(items, mine, pinned) {
+	return JSON.stringify([itemsForToday(items ?? []), mine ?? [], pinned ?? []]);
+}
+function mineKey(students) {
+	return (students ?? []).map(s => s.user_id).sort().join();
+}
+
+function showBoard(runtime, items, mine, pinned) {
 	const unsaved = captureUnsaved();
 	clearMentorBoard();
 	// Friday-only items and the like only get a column on their day (schedule.js).
 	drawBoard(runtime, itemsForToday(items ?? []), mine ?? [], pinned ?? []);
 	restoreUnsaved(unsaved);
+	drawnData = boardKey(items, mine, pinned);
+	drawnMine = mineKey(mine);
 
 	// Measure the new rows and resize the scrollbar. The scroll position is
 	// kept, so pinning someone doesn't jump the mentor back to the top.
@@ -211,6 +264,8 @@ export function clearMentorBoard() {
 	rows = new Map();
 	lastItems = [];
 	lastStudents = new Map();
+	drawnData = null;
+	drawnMine = "";
 }
 
 // ---------------------------------------------------------------- taps
@@ -246,6 +301,7 @@ export async function submitFromTap(runtime, from = "MButtonSubmit") {
 	if (!row || row.saving || row.readOnly) return;
 
 	row.saving = true;
+	saveCount++;
 	setLabel(row, LABELS.saving);
 	try {
 		const done = [...row.boxes.values()].filter(isChecked).map(box => box.instVars.itemId);
@@ -258,6 +314,7 @@ export async function submitFromTap(runtime, from = "MButtonSubmit") {
 		setLabel(row, LABELS.failed);
 	} finally {
 		row.saving = false;
+		saveCount++;
 	}
 }
 

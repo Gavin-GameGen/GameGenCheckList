@@ -1,0 +1,8 @@
+{
+	"name": "AJsonUsers",
+	"plugin-id": "Json",
+	"sid": 740970892557545,
+	"isGlobal": true,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": []
+}

@@ -1,0 +1,429 @@
+{
+	"name": "MentorLogic",
+	"events": [
+		{
+			"eventType": "include",
+			"includeSheet": "ViewSwitch"
+		},
+		{
+			"eventType": "variable",
+			"name": "MDetailTapX",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "Where the last tap on the Details box landed, on the Popup layer.",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 523689296972456
+		},
+		{
+			"eventType": "variable",
+			"name": "MDetailTapY",
+			"type": "number",
+			"initialValue": "0",
+			"comment": "Where the last tap on the Details box landed, on the Popup layer.",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 604170245018589
+		},
+		{
+			"eventType": "comment",
+			"text": "The mentor view is drawn by mentor.js. The columns come from the checklist itself, so adding an item to MOCK_ITEMS in data.js adds a column here - nothing in this sheet or the layout needs changing."
+		},
+		{
+			"eventType": "comment",
+			"text": "========================================"
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-start-of-layout",
+					"objectClass": "System",
+					"sid": 881004821330010
+				}
+			],
+			"actions": [],
+			"sid": 881004821330011,
+			"children": [
+				{
+					"eventType": "script",
+					"language": "javascript",
+					"script": [
+						"// The slide-out Details panel (detailbox.js). Tap a student's name to",
+						"// select them, then tap the \"<\" tab on the right edge to slide it in.",
+						"initDetailBox(runtime, {",
+						"  box:   \"MSpriteDetailBoxBG\",",
+						"  text:  \"MTextDetail\",",
+						"  layer: \"Popup\",",
+						"  names: \"MTextStudentName\",",
+						"  idOf:  name => name.instVars.studentId,   // \"\" on the Student heading",
+						"  describe: describeStudent,",
+						"  onOpen:   closeEventBox    // the Event panel slides away when Details opens",
+						"});",
+						"",
+						"// The search bar (studentsearch.js). Type a name to get a drop-down of",
+						"// matching students, each with a Pin button that adds them under your",
+						"// own students. The Pin taps are handled by the events further down.",
+						"initStudentSearch(runtime, {",
+						"  bar:         \"MSpriteSearchBarBG\",",
+						"  placeholder: \"MTextSearchBarText\",",
+						"  layer:       \"Popup\",",
+						"  background:  \"MSearchDropdownBG\",",
+						"  rowText:     \"MTextSearchResult\",",
+						"  button:      \"MButtonPin\",",
+						"  buttonText:  \"MTextPin\",",
+						"  search:      searchForMentor",
+						"});",
+						"",
+						"// Scrollbar down the left edge (MScrollTrack / MScrollThumb) for when",
+						"// there are more students than fit. Mouse wheel, drag the thumb, or",
+						"// click the track. It only appears when there is something to scroll.",
+						"initMentorScroll(runtime);",
+						"",
+						"// The Event panel (eventsystem.js): tap the \"^\" tab in the bottom-right",
+						"// corner to slide MSpriteEventBoxBG up. Name the event, pick how long it",
+						"// runs, press Start, and every student sees it until it ends or is cancelled.",
+						"initEventBox(runtime, { box: \"MSpriteEventBoxBG\" });",
+						"",
+						"// Draws the whole view: a heading per checklist item, a row for every",
+						"// student assigned to this mentor, a checkbox under each column, and a",
+						"// Submit button at the end of the row.",
+						"await loadMentorBoard(runtime);"
+					]
+				}
+			]
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-end-of-layout",
+					"objectClass": "System",
+					"sid": 826287451270671
+				}
+			],
+			"actions": [],
+			"sid": 550202757224174,
+			"children": [
+				{
+					"eventType": "script",
+					"language": "javascript",
+					"script": [
+						"// The search box is a real HTML text box on the page, so it has to be",
+						"// taken off again or it would sit over the next layout.",
+						"destroyStudentSearch();",
+						"",
+						"// Same for the Event panel's fields and buttons.",
+						"destroyEventBox();"
+					]
+				}
+			]
+		},
+		{
+			"eventType": "comment",
+			"text": "A tap on a checkbox only flips it on screen. Nothing is saved until that row's Submit button is pressed."
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-tap-object",
+					"objectClass": "Touch",
+					"sid": 881004821330012,
+					"parameters": {
+						"object": "MSpriteCheckBox"
+					}
+				}
+			],
+			"actions": [],
+			"sid": 881004821330013,
+			"children": [
+				{
+					"eventType": "script",
+					"language": "javascript",
+					"script": [
+						"toggleCheckFromTap(runtime);"
+					]
+				}
+			]
+		},
+		{
+			"eventType": "comment",
+			"text": "Submit sends that one row: every box ticked at the moment it is pressed is what the student ends up with."
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-tap-object",
+					"objectClass": "Touch",
+					"sid": 881004821330014,
+					"parameters": {
+						"object": "MButtonSubmit"
+					}
+				}
+			],
+			"actions": [],
+			"sid": 881004821330015,
+			"children": [
+				{
+					"eventType": "script",
+					"language": "javascript",
+					"script": [
+						"await submitFromTap(runtime, \"MButtonSubmit\");"
+					]
+				}
+			]
+		},
+		{
+			"eventType": "comment",
+			"text": "The label sits on top of the button, so a tap can land on either one. Both ends up in the same place - the name tells mentor.js which object to read the row off."
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-tap-object",
+					"objectClass": "Touch",
+					"sid": 881004821330016,
+					"parameters": {
+						"object": "MTextSubmit"
+					}
+				}
+			],
+			"actions": [],
+			"sid": 881004821330017,
+			"children": [
+				{
+					"eventType": "script",
+					"language": "javascript",
+					"script": [
+						"await submitFromTap(runtime, \"MTextSubmit\");"
+					]
+				}
+			]
+		},
+		{
+			"eventType": "comment",
+			"text": "PIN / UNPIN - the same button is used in the search drop-down and at the end of each pinned row. Its action variable says which way it goes. Like Submit, the label sits on the button, so both get an event; mentor.js makes sure it only happens once."
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-tap-object",
+					"objectClass": "Touch",
+					"sid": 700549795736133,
+					"parameters": {
+						"object": "MButtonPin"
+					}
+				}
+			],
+			"actions": [],
+			"sid": 721350701457055,
+			"children": [
+				{
+					"eventType": "script",
+					"language": "javascript",
+					"script": [
+						"await pinFromTap(runtime, \"MButtonPin\");"
+					]
+				}
+			]
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-tap-object",
+					"objectClass": "Touch",
+					"sid": 649063078457991,
+					"parameters": {
+						"object": "MTextPin"
+					}
+				}
+			],
+			"actions": [],
+			"sid": 249950312915287,
+			"children": [
+				{
+					"eventType": "script",
+					"language": "javascript",
+					"script": [
+						"await pinFromTap(runtime, \"MTextPin\");"
+					]
+				}
+			]
+		},
+		{
+			"eventType": "comment",
+			"text": "========================================"
+		},
+		{
+			"eventType": "comment",
+			"text": "DETAILS PANEL - tap a name to select that student, tap the \"<\" tab to slide the panel in, tap the tab or \"✕ Close\" to slide it back out. Taps on checkboxes or Submit buttons hidden behind the open panel are ignored by mentor.js."
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-tap-object",
+					"objectClass": "Touch",
+					"sid": 529209827814027,
+					"parameters": {
+						"object": "MTextStudentName"
+					}
+				}
+			],
+			"actions": [],
+			"sid": 641591529747921,
+			"children": [
+				{
+					"eventType": "script",
+					"language": "javascript",
+					"script": [
+						"// Ignored while the name is hidden under the search drop-down.",
+						"selectNameFromTap(runtime);"
+					]
+				}
+			]
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-tap-object",
+					"objectClass": "Touch",
+					"sid": 566809155186684,
+					"parameters": {
+						"object": "MSpriteDetailBoxBG"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 954117995031055,
+					"parameters": {
+						"variable": "MDetailTapX",
+						"value": "Touch.X(\"Popup\")"
+					}
+				},
+				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 342967613880317,
+					"parameters": {
+						"variable": "MDetailTapY",
+						"value": "Touch.Y(\"Popup\")"
+					}
+				}
+			],
+			"sid": 378609508048036,
+			"children": [
+				{
+					"eventType": "script",
+					"language": "javascript",
+					"script": [
+						"tapDetailBox(runtime.globalVars.MDetailTapX, runtime.globalVars.MDetailTapY);"
+					]
+				}
+			]
+		},
+		{
+			"eventType": "comment",
+			"text": "EVENT PANEL - tap the \"^\" tab in the bottom-right corner to slide the Event panel up, and again to slide it back down. Taps anywhere else on the sprite are ignored. The fields and buttons inside are HTML (eventsystem.js), so they need no events here."
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-tap-object",
+					"objectClass": "Touch",
+					"sid": 819799163057257,
+					"parameters": {
+						"object": "MSpriteEventBoxBG"
+					}
+				}
+			],
+			"actions": [
+				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 114309791978498,
+					"parameters": {
+						"variable": "MDetailTapX",
+						"value": "Touch.X(\"Popup\")"
+					}
+				},
+				{
+					"id": "set-eventvar-value",
+					"objectClass": "System",
+					"sid": 463895707638472,
+					"parameters": {
+						"variable": "MDetailTapY",
+						"value": "Touch.Y(\"Popup\")"
+					}
+				}
+			],
+			"sid": 119321969134242,
+			"children": [
+				{
+					"eventType": "script",
+					"language": "javascript",
+					"script": [
+						"tapEventBox(runtime.globalVars.MDetailTapX, runtime.globalVars.MDetailTapY);"
+					]
+				}
+			]
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "every-tick",
+					"objectClass": "System",
+					"sid": 593916296522708
+				}
+			],
+			"actions": [],
+			"sid": 790241011581970,
+			"children": [
+				{
+					"eventType": "script",
+					"language": "javascript",
+					"script": [
+						"// Slides the Details panel a frame's worth.",
+						"stepDetailBox(runtime.dt);"
+					]
+				}
+			]
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-tap-object",
+					"objectClass": "Touch",
+					"sid": 902834817724307,
+					"parameters": {
+						"object": "MTextDetail"
+					}
+				}
+			],
+			"actions": [],
+			"sid": 962743702843133,
+			"children": [
+				{
+					"eventType": "script",
+					"language": "javascript",
+					"script": [
+						"tapDetailText(runtime);"
+					]
+				}
+			]
+		}
+	],
+	"sid": 922758432908178
+}

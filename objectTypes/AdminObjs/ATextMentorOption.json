@@ -1,0 +1,32 @@
+{
+	"name": "ATextMentorOption",
+	"plugin-id": "Text",
+	"sid": 771004821330551,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [
+		{
+			"name": "action",
+			"type": "string",
+			"desc": "",
+			"show": true,
+			"sid": 771004821330564
+		},
+		{
+			"name": "mentorId",
+			"type": "string",
+			"desc": "",
+			"show": true,
+			"sid": 771004821330552
+		},
+		{
+			"name": "mentorName",
+			"type": "string",
+			"desc": "",
+			"show": true,
+			"sid": 771004821330553
+		}
+	],
+	"behaviorTypes": [],
+	"effectTypes": []
+}

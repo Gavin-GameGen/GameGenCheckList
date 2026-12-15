@@ -1,0 +1,10 @@
+{
+	"name": "GUI_Text_JuicyTalk",
+	"plugin-id": "Text",
+	"sid": 600750518354212,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [],
+	"behaviorTypes": [],
+	"effectTypes": []
+}

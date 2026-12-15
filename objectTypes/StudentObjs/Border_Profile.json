@@ -1,0 +1,60 @@
+{
+	"name": "Border_Profile",
+	"plugin-id": "Sprite",
+	"sid": 539159159999721,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [],
+	"behaviorTypes": [],
+	"effectTypes": [],
+	"animations": {
+		"items": [
+			{
+				"frames": [
+					{
+						"width": 263,
+						"height": 323,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 1830736,
+						"collisionPoly": {
+							"points": [
+								0.0425531914893617,
+								0.003861003861003861,
+								0.9574468085106383,
+								0.003861003861003861,
+								0.9946808510638298,
+								0.03088803088803089,
+								0.9946808510638298,
+								0.9691119691119691,
+								0.9574468085106383,
+								0.9961389961389961,
+								0.0425531914893617,
+								0.9961389961389961,
+								0.005319148936170213,
+								0.9691119691119691,
+								0.005319148936170213,
+								0.03088803088803089
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 504853403938499,
+				"name": "Animation 1",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 5
+			}
+		],
+		"subfolders": []
+	}
+}

@@ -1,0 +1,395 @@
+{
+	"name": "Testing",
+	"events": [
+		{
+			"eventType": "comment",
+			"text": "======================================================="
+		},
+		{
+			"eventType": "comment",
+			"text": "THIS SCRIPT IS FOR TESTING NEW FEATURES DO NOT PUSH TO PRODUCTION WITH THIS INCLUDED"
+		},
+		{
+			"eventType": "comment",
+			"text": "======================================================="
+		},
+		{
+			"eventType": "variable",
+			"name": "TestBootStarted",
+			"type": "boolean",
+			"initialValue": "false",
+			"comment": "Stops a second tap from booting twice",
+			"isStatic": false,
+			"isConstant": false,
+			"sid": 161109789131304
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-start-of-layout",
+					"objectClass": "System",
+					"sid": 895679548063102
+				}
+			],
+			"actions": [
+				{
+					"id": "set-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 633915220310822,
+					"parameters": {
+						"variable": "Testing",
+						"value": "true"
+					}
+				}
+			],
+			"sid": 882867393713282,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "for",
+							"objectClass": "System",
+							"sid": 905352265568841,
+							"parameters": {
+								"name": "\"TestSetup\"",
+								"start-index": "0",
+								"end-index": "3"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "create-object",
+							"objectClass": "System",
+							"sid": 744815762831104,
+							"parameters": {
+								"object-to-create": "TestButton",
+								"layer": "0",
+								"x": "LayoutWidth/2",
+								"y": "100 + loopindex * 100",
+								"create-hierarchy": false,
+								"template-name": "\"\""
+							}
+						},
+						{
+							"id": "create-object",
+							"objectClass": "System",
+							"sid": 623479721507466,
+							"parameters": {
+								"object-to-create": "TestText",
+								"layer": "0",
+								"x": "LayoutWidth/2",
+								"y": "100 + loopindex * 100",
+								"create-hierarchy": false,
+								"template-name": "\"\""
+							}
+						},
+						{
+							"id": "set-instvar-value",
+							"objectClass": "TestButton",
+							"sid": 726446343779737,
+							"parameters": {
+								"instance-variable": "Role",
+								"value": "loopindex"
+							}
+						}
+					],
+					"sid": 414293725346505,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 931138274257478,
+									"parameters": {
+										"first-value": "loopindex",
+										"comparison": 0,
+										"second-value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "TestText",
+									"sid": 333274765056257,
+									"parameters": {
+										"text": "\"Admin\""
+									}
+								}
+							],
+							"sid": 824804533538390
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 857486860428304,
+									"parameters": {
+										"first-value": "loopindex",
+										"comparison": 0,
+										"second-value": "1"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "TestText",
+									"sid": 858085430908217,
+									"parameters": {
+										"text": "\"Mentor\""
+									}
+								}
+							],
+							"sid": 766047292733767
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 300709467011663,
+									"parameters": {
+										"first-value": "loopindex",
+										"comparison": 0,
+										"second-value": "2"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "TestText",
+									"sid": 952178866701011,
+									"parameters": {
+										"text": "\"Student\""
+									}
+								}
+							],
+							"sid": 425442782461274
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 998899974395885,
+									"parameters": {
+										"first-value": "loopindex",
+										"comparison": 0,
+										"second-value": "3"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-text",
+									"objectClass": "TestText",
+									"sid": 272334538149797,
+									"parameters": {
+										"text": "\"Pending\""
+									}
+								}
+							],
+							"sid": 413358605990160
+						}
+					]
+				}
+			]
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-tap-object",
+					"objectClass": "Touch",
+					"sid": 899626471079432,
+					"parameters": {
+						"object": "TestButton"
+					}
+				},
+				{
+					"id": "compare-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 590207947398717,
+					"parameters": {
+						"variable": "TestBootStarted"
+					},
+					"isInverted": true
+				}
+			],
+			"actions": [
+				{
+					"id": "set-boolean-eventvar",
+					"objectClass": "System",
+					"sid": 861978822681042,
+					"parameters": {
+						"variable": "TestBootStarted",
+						"value": "true"
+					}
+				},
+				{
+					"callFunction": "SetUserRole",
+					"sid": 825166514999423,
+					"parameters": [
+						"TestButton.Role"
+					]
+				},
+				{
+					"id": "set-animation-frame",
+					"objectClass": "TestButton",
+					"sid": 637187197894622,
+					"parameters": {
+						"frame-number": "1"
+					}
+				},
+				{
+					"callFunction": "Boot",
+					"sid": 891219269291901
+				}
+			],
+			"sid": 387078010513634
+		},
+		{
+			"functionName": "SetUserRole",
+			"functionDescription": "",
+			"functionCategory": "",
+			"functionReturnType": "none",
+			"functionCopyPicked": false,
+			"functionIsAsync": false,
+			"functionParameters": [
+				{
+					"name": "instRole",
+					"type": "number",
+					"initialValue": "0",
+					"comment": "",
+					"sid": 971902533206698
+				}
+			],
+			"eventType": "function-block",
+			"conditions": [],
+			"actions": [],
+			"sid": 537816926368410,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 338952452002588,
+							"parameters": {
+								"variable": "instRole",
+								"comparison": 0,
+								"value": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 739149762381313,
+							"parameters": {
+								"variable": "Role",
+								"value": "\"admin\""
+							}
+						}
+					],
+					"sid": 311461216753728
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 992170196645250,
+							"parameters": {
+								"variable": "instRole",
+								"comparison": 0,
+								"value": "1"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 251358965268424,
+							"parameters": {
+								"variable": "Role",
+								"value": "\"mentor\""
+							}
+						}
+					],
+					"sid": 791450755153755
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 767282285941654,
+							"parameters": {
+								"variable": "instRole",
+								"comparison": 0,
+								"value": "2"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 315274370113102,
+							"parameters": {
+								"variable": "Role",
+								"value": "\"student\""
+							}
+						}
+					],
+					"sid": 532306973244468
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 102291101156681,
+							"parameters": {
+								"variable": "instRole",
+								"comparison": 0,
+								"value": "3"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 382901788402749,
+							"parameters": {
+								"variable": "Role",
+								"value": "\"pending\""
+							}
+						}
+					],
+					"sid": 135416017991272
+				}
+			]
+		}
+	],
+	"sid": 453531546204630
+}

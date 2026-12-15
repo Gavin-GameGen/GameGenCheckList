@@ -1,0 +1,55 @@
+{
+	"name": "MButtonPin",
+	"plugin-id": "Sprite",
+	"sid": 976556858285772,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [
+		{
+			"name": "studentId",
+			"type": "string",
+			"desc": "The student this button pins or unpins",
+			"show": true,
+			"sid": 156474732367026
+		},
+		{
+			"name": "action",
+			"type": "string",
+			"desc": "pin or unpin - set by mentor.js / studentsearch.js",
+			"show": true,
+			"sid": 780465996169329
+		}
+	],
+	"behaviorTypes": [],
+	"effectTypes": [],
+	"animations": {
+		"items": [
+			{
+				"frames": [
+					{
+						"width": 120,
+						"height": 40,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 7051846,
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 883989161368647,
+				"name": "Animation 1",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 5
+			}
+		],
+		"subfolders": []
+	}
+}

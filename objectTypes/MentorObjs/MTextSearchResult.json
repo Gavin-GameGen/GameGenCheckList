@@ -1,0 +1,18 @@
+{
+	"name": "MTextSearchResult",
+	"plugin-id": "Text",
+	"sid": 787874299860349,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [
+		{
+			"name": "studentId",
+			"type": "string",
+			"desc": "The student on this line of the search drop-down, empty on the footer",
+			"show": true,
+			"sid": 611565519432610
+		}
+	],
+	"behaviorTypes": [],
+	"effectTypes": []
+}

@@ -1,0 +1,195 @@
+{
+	"name": "BootLogic",
+	"events": [
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-start-of-layout",
+					"objectClass": "System",
+					"sid": 462150413376542
+				}
+			],
+			"actions": [],
+			"sid": 445403280976188,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-boolean-eventvar",
+							"objectClass": "System",
+							"sid": 812632398047471,
+							"parameters": {
+								"variable": "Testing"
+							},
+							"isInverted": true
+						}
+					],
+					"actions": [
+						{
+							"callFunction": "Boot",
+							"sid": 452319932934599
+						}
+					],
+					"sid": 950161648522289
+				}
+			]
+		},
+		{
+			"functionName": "Boot",
+			"functionDescription": "",
+			"functionCategory": "",
+			"functionReturnType": "none",
+			"functionCopyPicked": false,
+			"functionIsAsync": false,
+			"functionParameters": [],
+			"eventType": "function-block",
+			"conditions": [],
+			"actions": [],
+			"sid": 844672716807696,
+			"children": [
+				{
+					"eventType": "script",
+					"language": "javascript",
+					"script": [
+						"try {",
+						"  if (runtime.globalVars.Testing) {",
+						"    setMockMode(true);",
+						"    setMockUserByRole(runtime.globalVars.Role);",
+						"  } else {",
+						"    setMockMode(false);",
+						"    await api.signIn();",
+						"    const profile = await api.getProfile();",
+						"    runtime.globalVars.Role = profile?.role ?? \"pending\";",
+						"  }",
+						"  runtime.callFunction(\"ApplyRole\");",
+						"} catch (err) {",
+						"  console.error(\"Boot failed:\", err);",
+						"}"
+					]
+				}
+			]
+		},
+		{
+			"functionName": "ApplyRole",
+			"functionDescription": "",
+			"functionCategory": "",
+			"functionReturnType": "none",
+			"functionCopyPicked": false,
+			"functionIsAsync": false,
+			"functionParameters": [],
+			"eventType": "function-block",
+			"conditions": [],
+			"actions": [],
+			"sid": 311669182128323,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 258564062140539,
+							"parameters": {
+								"variable": "Role",
+								"comparison": 0,
+								"value": "\"pending\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "go-to-layout",
+							"objectClass": "System",
+							"sid": 640910007732201,
+							"parameters": {
+								"layout": "PendingLayout"
+							}
+						}
+					],
+					"sid": 188458287512439
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 805052492781713,
+							"parameters": {
+								"variable": "Role",
+								"comparison": 0,
+								"value": "\"student\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "go-to-layout",
+							"objectClass": "System",
+							"sid": 112825703354149,
+							"parameters": {
+								"layout": "StudentLayout"
+							}
+						}
+					],
+					"sid": 836350249609030
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 853446742442322,
+							"parameters": {
+								"variable": "Role",
+								"comparison": 0,
+								"value": "\"mentor\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "go-to-layout",
+							"objectClass": "System",
+							"sid": 782008465926582,
+							"parameters": {
+								"layout": "MentorLayout"
+							}
+						}
+					],
+					"sid": 322085991036062
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 685383982623617,
+							"parameters": {
+								"variable": "Role",
+								"comparison": 0,
+								"value": "\"admin\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "go-to-layout",
+							"objectClass": "System",
+							"sid": 648694274473384,
+							"parameters": {
+								"layout": "AdminLayout"
+							}
+						}
+					],
+					"sid": 125546118836708
+				}
+			]
+		}
+	],
+	"sid": 188888009537688
+}

@@ -1,5 +1,6 @@
 
 import { installSchedule } from "./schedule.js";
+import { installLiveSync } from "./livesync.js";
 
 // Import any other script files here, e.g.:
 // import * as myModule from "./mymodule.js";
@@ -22,6 +23,10 @@ async function OnBeforeProjectStart(runtime)
 
 	// 10:01am soft refresh, midnight reload, weekend lock (see schedule.js)
 	installSchedule(runtime);
+
+	// New roles, newly assigned students and other people's changes show up
+	// without reloading the page (see livesync.js)
+	installLiveSync(runtime);
 }
 
 // Was missing: the listener above called it every frame and threw
