@@ -79,13 +79,17 @@ export async function loadSettings(runtime) {
 	const startedAt = changeCount;
 	try {
 		const id = await api.getMyUserId();
-		if (!id) return;
+		if (!id) {
+			console.error("[settings] nobody is signed in, so nothing can be loaded or saved");
+			return;
+		}
 		if (id !== userId) {
+			const previous = userId;
 			userId = id;
 			const cached = readCache();
-			// Anything already changed while we were asking who this is stays.
+			// Anything already changed before we knew who this is stays.
 			for (const name of Object.keys(changedAt)) {
-				if (changedAt[name] <= startedAt) continue;
+				if (previous !== null && changedAt[name] <= startedAt) continue;
 				cached.values[name] = values[name];
 				cached.unsaved.add(name);
 			}
@@ -103,10 +107,11 @@ export async function loadSettings(runtime) {
 			if (unsaved.has(name) || (changedAt[name] ?? 0) > startedAt) next[name] = values[name];
 		}
 		values = next;
+		console.log("[settings] loaded from the database:", JSON.stringify(saved));
 		writeCache();
 		applyAll(runtime, false);
 	} catch (err) {
-		console.warn("[settings] could not load saved settings, using this browser's copy:", err);
+		console.error("[settings] could not load saved settings, using this browser's copy:", err);
 	}
 	send();
 }
@@ -132,12 +137,20 @@ export function saveSetting(runtime, name) {
 	if (!s) { console.error(`[settings] "${name}" is not in SETTINGS (settings.js)`); return; }
 
 	const value = runtime.globalVars[s.variable];
+	// The database treats an empty value as "forget this setting".
+	if (value === undefined || value === null || Number.isNaN(value)) {
+		console.error(`[settings] ${s.variable} is ${value}, so "${name}" was not saved`);
+		return;
+	}
 	if (userId && values[name] === value && !unsaved.has(name)) return;   // no change
 	values[name] = value;
 	changedAt[name] = ++changeCount;
 	unsaved.add(name);
 	writeCache();
 	retries = 0;
+	// Loading never finished (or never ran), so we don't know whose settings
+	// these are yet. Find out now; loadSettings saves this choice afterwards.
+	if (!userId) { loadSettings(runtime); return; }
 	send();
 }
 
@@ -152,14 +165,18 @@ async function send() {
 		while (unsaved.size && id === userId) {
 			const [name] = unsaved;
 			const value = values[name];
-			await api.saveMySetting(name, value);
+			// "No error" isn't proof it was stored, so check what the database has.
+			const stored = (await api.saveMySetting(name, value)) ?? (await api.getMySettings());
 			if (id !== userId) break;
+			if (stored?.[name] !== value)
+				throw new Error(`the database has ${name} = ${JSON.stringify(stored?.[name])}, expected ${value}`);
+			console.log(`[settings] saved ${name} = ${value}`);
 			if (values[name] === value) unsaved.delete(name);
 			writeCache();
 		}
 		retries = 0;
 	} catch (err) {
-		console.warn("[settings] could not save, kept in this browser for now:", err);
+		console.error("[settings] could not save, kept in this browser for now:", err);
 		if (retries < RETRY_SECONDS.length)
 			retryTimer = setTimeout(send, RETRY_SECONDS[retries++] * 1000);
 	} finally {
