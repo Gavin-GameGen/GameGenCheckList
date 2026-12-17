@@ -419,7 +419,7 @@ const scriptsInEvents = {
 		loadJuicyDialogue(runtime);
 	},
 
-	async Studentfeaturelogic_Event66_Act1(runtime, localVars)
+	async Studentfeaturelogic_Event80_Act1(runtime, localVars)
 	{
 		playLevelUp(runtime);
 	},

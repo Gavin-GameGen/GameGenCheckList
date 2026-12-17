@@ -125,7 +125,7 @@ self.C3_GetObjectRefTable = function () {
 		C3.Plugins.Sprite.Exps.Count,
 		C3.Plugins.Sprite.Cnds.IsMirrored,
 		C3.Plugins.System.Acts.SubVar,
-		C3.JavaScriptInEvents.Studentfeaturelogic_Event66_Act1,
+		C3.JavaScriptInEvents.Studentfeaturelogic_Event80_Act1,
 		C3.Plugins.Text.Cnds.CompareText,
 		C3.Plugins.Date.Exps.GetHours,
 		C3.Plugins.Sprite.Cnds.CompareFrame,
