@@ -2088,6 +2088,404 @@
 			"sid": 784927160999239
 		},
 		{
+			"eventType": "group",
+			"disabled": false,
+			"title": "Luigi",
+			"description": "",
+			"isActiveOnStart": true,
+			"children": [
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "on-collision-with-another-object",
+							"objectClass": "DoorTrigger",
+							"sid": 842551612418898,
+							"parameters": {
+								"object": "Sprite_Luigi"
+							}
+						},
+						{
+							"id": "compare-two-values",
+							"objectClass": "System",
+							"sid": 719052008077080,
+							"parameters": {
+								"first-value": "random(1) ",
+								"comparison": 2,
+								"second-value": "0.6"
+							}
+						},
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 361817367696591,
+							"parameters": {
+								"variable": "DoorCooldownTimer",
+								"comparison": 3,
+								"value": "0"
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 799100564406345,
+							"parameters": {
+								"variable": "LuigiState",
+								"value": "\"EnterDoor\""
+							}
+						},
+						{
+							"id": "set-speed",
+							"objectClass": "Sprite_Luigi",
+							"sid": 461617718648497,
+							"behaviorType": "Bullet",
+							"parameters": {
+								"speed": "0"
+							}
+						},
+						{
+							"id": "set-animation-frame",
+							"objectClass": "Scene_Building",
+							"sid": 540101110893256,
+							"parameters": {
+								"frame-number": "1"
+							}
+						}
+					],
+					"sid": 915596994977450
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 222819359611432,
+							"parameters": {
+								"variable": "LuigiState",
+								"comparison": 0,
+								"value": "\"EnterDoor\""
+							}
+						}
+					],
+					"actions": [],
+					"sid": 486320959324913,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "every-tick",
+									"objectClass": "System",
+									"sid": 683601763997307
+								}
+							],
+							"actions": [
+								{
+									"id": "set-y",
+									"objectClass": "Sprite_Luigi",
+									"sid": 610943405137096,
+									"parameters": {
+										"y": "Self.Y - (50 * dt)"
+									}
+								}
+							],
+							"sid": 709768860105452
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-y",
+									"objectClass": "Sprite_Luigi",
+									"sid": 241133834336833,
+									"parameters": {
+										"comparison": 3,
+										"y-co-ordinate": "728"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 103708834804625,
+									"parameters": {
+										"variable": "LuigiState",
+										"value": "\"Inside\""
+									}
+								},
+								{
+									"id": "set-animation-frame",
+									"objectClass": "Scene_Building",
+									"sid": 916397524059346,
+									"parameters": {
+										"frame-number": "0"
+									}
+								},
+								{
+									"id": "destroy",
+									"objectClass": "Sprite_Luigi",
+									"sid": 865826395725585
+								}
+							],
+							"sid": 830977759933592
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 666353797091038,
+							"parameters": {
+								"variable": "LuigiState",
+								"comparison": 0,
+								"value": "\"Inside\""
+							}
+						}
+					],
+					"actions": [],
+					"sid": 495047600296149,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 215310728075428,
+									"parameters": {
+										"first-value": "random(1) ",
+										"comparison": 2,
+										"second-value": "0.005"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 113292241780040,
+									"parameters": {
+										"variable": "LuigiState",
+										"value": "\"ExitDoor\""
+									}
+								}
+							],
+							"sid": 966711828464498
+						}
+					]
+				},
+				{
+					"eventType": "block",
+					"conditions": [
+						{
+							"id": "compare-eventvar",
+							"objectClass": "System",
+							"sid": 978060013075169,
+							"parameters": {
+								"variable": "LuigiState",
+								"comparison": 0,
+								"value": "\"ExitDoor\""
+							}
+						}
+					],
+					"actions": [
+						{
+							"id": "set-eventvar-value",
+							"objectClass": "System",
+							"sid": 144897676997607,
+							"parameters": {
+								"variable": "DoorCooldownTimer",
+								"value": "DoorCooldownDuration"
+							}
+						}
+					],
+					"sid": 491066279239991,
+					"children": [
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-two-values",
+									"objectClass": "System",
+									"sid": 944225307077797,
+									"parameters": {
+										"first-value": "Sprite_Luigi.Count",
+										"comparison": 0,
+										"second-value": "0"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "create-object",
+									"objectClass": "System",
+									"sid": 722000753229004,
+									"parameters": {
+										"object-to-create": "Sprite_Luigi",
+										"layer": "\"Scene\"",
+										"x": "1463",
+										"y": "729",
+										"create-hierarchy": false,
+										"template-name": "\"\""
+									}
+								},
+								{
+									"id": "set-animation-frame",
+									"objectClass": "Scene_Building",
+									"sid": 407966455987075,
+									"parameters": {
+										"frame-number": "1"
+									}
+								}
+							],
+							"sid": 893063212207533,
+							"children": [
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "compare-two-values",
+											"objectClass": "System",
+											"sid": 356297849260496,
+											"parameters": {
+												"first-value": "random(1) ",
+												"comparison": 2,
+												"second-value": "0.5"
+											}
+										}
+									],
+									"actions": [
+										{
+											"id": "set-mirrored",
+											"objectClass": "Sprite_Luigi",
+											"sid": 545863146686564,
+											"parameters": {
+												"state": "mirrored"
+											}
+										}
+									],
+									"sid": 853443965094087
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "is-mirrored",
+											"objectClass": "Sprite_Luigi",
+											"sid": 732027846516703
+										}
+									],
+									"actions": [
+										{
+											"id": "set-speed",
+											"objectClass": "Sprite_Luigi",
+											"sid": 341651240012551,
+											"behaviorType": "Bullet",
+											"parameters": {
+												"speed": "-50"
+											}
+										}
+									],
+									"sid": 367372493553924
+								},
+								{
+									"eventType": "block",
+									"conditions": [
+										{
+											"id": "else",
+											"objectClass": "System",
+											"sid": 181924174413795
+										},
+										{
+											"id": "is-mirrored",
+											"objectClass": "Sprite_Luigi",
+											"sid": 995773448625718,
+											"isInverted": true
+										}
+									],
+									"actions": [
+										{
+											"id": "set-speed",
+											"objectClass": "Sprite_Luigi",
+											"sid": 155390939489887,
+											"behaviorType": "Bullet",
+											"parameters": {
+												"speed": "50"
+											}
+										}
+									],
+									"sid": 462449946629458
+								}
+							]
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "every-tick",
+									"objectClass": "System",
+									"sid": 808630956664209
+								}
+							],
+							"actions": [
+								{
+									"id": "set-y",
+									"objectClass": "Sprite_Luigi",
+									"sid": 408664949538346,
+									"parameters": {
+										"y": "Self.Y  + (50 * dt)"
+									}
+								}
+							],
+							"sid": 379443887070262
+						},
+						{
+							"eventType": "block",
+							"conditions": [
+								{
+									"id": "compare-y",
+									"objectClass": "Sprite_Luigi",
+									"sid": 353702489024467,
+									"parameters": {
+										"comparison": 5,
+										"y-co-ordinate": "768"
+									}
+								}
+							],
+							"actions": [
+								{
+									"id": "set-eventvar-value",
+									"objectClass": "System",
+									"sid": 857170175579558,
+									"parameters": {
+										"variable": "LuigiState",
+										"value": "\"Walking\""
+									}
+								},
+								{
+									"id": "set-animation-frame",
+									"objectClass": "Scene_Building",
+									"sid": 290150316884549,
+									"parameters": {
+										"frame-number": "0"
+									}
+								}
+							],
+							"sid": 236141297146034
+						}
+					]
+				}
+			],
+			"sid": 368818393635562
+		},
+		{
 			"eventType": "block",
 			"conditions": [
 				{
