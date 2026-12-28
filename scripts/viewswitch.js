@@ -22,6 +22,7 @@ const VIEWS = {
 };
 const BUTTON = "SwitchViewButton";
 const TEXT   = "SwitchViewText";
+const VIEW_KEY = "checkin.adminView";   // the view an admin is on, kept across reloads
 const CONFIRM_SECONDS = 4;       // how long the "tap again" warning stays up
 // ========================================================================
 
@@ -38,6 +39,21 @@ export function initViewSwitch(runtime) {
 	const show = !!view && isAdmin(runtime);
 	for (const inst of instances(runtime)) inst.isVisible = show;
 	setLabel(runtime, view ? view.label : "");
+	
+	// Remember the view so reloading the page comes back to it.
+	if (show) {
+		try { sessionStorage.setItem(VIEW_KEY, runtime.layout.name); } catch {}
+	}
+}
+
+// The view an admin was on before the page reloaded, or null.
+// Called by Boot (BootLogic event sheet).
+export function savedAdminView(runtime) {
+	if (!isAdmin(runtime)) return null;
+	try {
+		const name = sessionStorage.getItem(VIEW_KEY);
+		return Object.hasOwn(VIEWS, name) ? name : null;
+	} catch { return null; }
 }
 
 // Call from "On tap SwitchViewButton" and "On tap SwitchViewText".
