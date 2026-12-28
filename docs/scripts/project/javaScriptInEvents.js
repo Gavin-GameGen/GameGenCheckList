@@ -9,7 +9,7 @@ import { levelInfo, updateProgressBar, updateDailyBar } from "./level.js";
 import { playLevelUp, dismissLevelUp, stopLevelUp, isLevelUpPlaying, checkForLevelUp, watchForCommittedExp, LEVEL_UP_FX } from "./levelup.js";
 import { isWeekendLocked, applyWeekendLock, softRefresh, hardRefresh, pacificNow, SCHEDULE, WEEKEND_LOCK, DAY_ONLY_ITEMS, itemsForToday, checklistDay } from "./schedule.js";
 import { orderAdminUsers, reorderAdminUsers, decorateAdminRows, resetAdminSearch } from "./adminsearch.js";
-import { initViewSwitch, switchViewFromTap } from "./viewswitch.js";
+import { initViewSwitch, switchViewFromTap, savedAdminView } from "./viewswitch.js";
 import { bootSignedIn } from "./boot.js";
 import { loadStudentIdentity } from "./identity.js";
 import { loadSettings, saveSetting } from "./settings.js";
@@ -18,24 +18,6 @@ import { loadJuicyDialogue, JUICY_DIALOGUE } from "./juicy.js";
 
 
 const scriptsInEvents = {
-
-	async Bootlogic_Event4(runtime, localVars)
-	{
-		try {
-		  if (runtime.globalVars.Testing) {
-		    setMockMode(true);
-		    setMockUserByRole(runtime.globalVars.Role);
-		  } else {
-		    setMockMode(false);
-		    await api.signIn();
-		    const profile = await api.getProfile();
-		    runtime.globalVars.Role = profile?.role ?? "pending";
-		  }
-		  runtime.callFunction("ApplyRole");
-		} catch (err) {
-		  console.error("Boot failed:", err);
-		}
-	},
 
 	async Corelogic_Event2(runtime, localVars)
 	{
@@ -92,6 +74,27 @@ const scriptsInEvents = {
 		}
 	},
 
+	async Bootlogic_Event4(runtime, localVars)
+	{
+		try {
+		  if (runtime.globalVars.Testing) {
+		    setMockMode(true);
+		    setMockUserByRole(runtime.globalVars.Role);
+		  } else {
+		    setMockMode(false);
+		    await api.signIn();
+		    const profile = await api.getProfile();
+		    runtime.globalVars.Role = profile?.role ?? "pending";
+		  }
+		    // Admins go back to the view they were on before the reload.
+		  const savedView = savedAdminView(runtime);
+		  if (savedView) runtime.goToLayout(savedView);
+		  else runtime.callFunction("ApplyRole");
+		} catch (err) {
+		  console.error("Boot failed:", err);
+		}
+	},
+
 	async Studentlogic_Event2(runtime, localVars)
 	{
 		// Reload totals every few minutes and when the app comes back to the foreground,
@@ -99,7 +102,7 @@ const scriptsInEvents = {
 		watchForCommittedExp(runtime);
 		
 		// Saturday and Sunday (Pacific): cover the screen with the lock sprite and text.
-		//applyWeekendLock(runtime);
+		applyWeekendLock(runtime);
 		
 		// Show the user's Discord picture (SSpriteAvatar) and their name (STextStudentName).
 		// Not awaited, so the checklist doesn't wait on the picture download.

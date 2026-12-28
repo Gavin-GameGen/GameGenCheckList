@@ -49,7 +49,7 @@ export const EVENTS = {
 	defaultMinutes:  30,
 	presets:         [15, 30, 45, 60],
 	maxMinutes:     480,    // keep in step with start_event in events.sql
-	maxNameLength:   60,    // same
+	maxNameLength:   40,    // same
 
 	slideSeconds:  0.35,
 	fadeSeconds:   0.3,     // student banner fade-in

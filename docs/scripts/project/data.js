@@ -605,7 +605,7 @@ const mock = {
     const n = String(name ?? "").trim();
     const m = Number(minutes);
     if (!n) throw new Error("Give the event a name");
-    if (n.length > 60) throw new Error("Event names can be at most 60 characters");
+    if (n.length > 40) throw new Error("Event names can be at most 40 characters");
     if (!Number.isInteger(m) || m < 1 || m > 480) throw new Error("Duration must be between 1 and 480 minutes");
     writeMockEvent({ id: Date.now(), name: n, endsAt: Date.now() + m * 60000, startedBy: me.display_name, cancelled: false });
     return this.getCurrentEvent();
