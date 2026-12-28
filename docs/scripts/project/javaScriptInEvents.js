@@ -101,7 +101,7 @@ const scriptsInEvents = {
 		// Saturday and Sunday (Pacific): cover the screen with the lock sprite and text.
 		//applyWeekendLock(runtime);
 		
-		// Show the user's Discord picture (SSpriteAvatar) and username (STextStudentName).
+		// Show the user's Discord picture (SSpriteAvatar) and their name (STextStudentName).
 		// Not awaited, so the checklist doesn't wait on the picture download.
 		loadStudentIdentity(runtime);
 		
@@ -131,7 +131,10 @@ const scriptsInEvents = {
 		  names: "MTextStudentName",
 		  idOf:  name => name.instVars.studentId,   // "" on the Student heading
 		  describe: describeStudent,
-		  onOpen:   closeEventBox    // the Event panel slides away when Details opens
+		  onOpen:   closeEventBox,   // the Event panel slides away when Details opens
+		  // "Change name" in the panel (renamestudent.js). Once a name is saved,
+		  // redraw the board and the search results. Unsaved ticks are kept.
+		  rename: { onRenamed: () => Promise.all([loadMentorBoard(runtime), refreshStudentSearch()]) }
 		});
 		
 		// The search bar (studentsearch.js). Type a name to get a drop-down of
@@ -274,7 +277,9 @@ const scriptsInEvents = {
 		  onOpen: () => {
 		    closeMentorDropdown(runtime);
 		    runtime.callFunction("CloseRoleDropdown");
-		  }
+		  },
+		  // "Change name" in the panel (renamestudent.js): reload the table after a save.
+		  rename: { onRenamed: () => runtime.callFunction("LoadUsers") }
 		});
 	},
 

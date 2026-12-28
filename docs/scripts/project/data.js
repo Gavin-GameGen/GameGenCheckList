@@ -35,6 +35,22 @@ export const ROLES = ["pending", "student", "mentor", "admin"];
 export const MENTOR_ROLES = ["mentor", "admin"];
 export const canMentor = role => MENTOR_ROLES.includes(role);
 
+// ---------------------------------------------------------------- student names
+// A mentor or admin can type in a name for a student (renamestudent.js). It
+// replaces the Discord name everywhere. Keep these rules in step with
+// set_student_name in student_names.sql.
+export const MAX_NAME_LENGTH = 40;
+
+// Tidies a typed name, or throws an Error saying what is wrong with it.
+export function cleanStudentName(name) {
+  const n = String(name ?? "").trim().replace(/\s+/g, " ");
+  if (!n) throw new Error("Type a name first");
+  if (n.length > MAX_NAME_LENGTH) throw new Error(`Names can be at most ${MAX_NAME_LENGTH} characters`);
+  // Text objects would read these as formatting tags.
+  if (/[\[\]]/.test(n)) throw new Error("Names can't contain [ or ]");
+  return n;
+}
+
 // ---------------------------------------------------------------- mock data
 // Everything the mock backend pretends to know lives in this one table, so
 // it can be edited without touching any of the code further down.
@@ -242,9 +258,20 @@ function readMockSettings() {
   try { return JSON.parse(localStorage.getItem(MOCK_SETTINGS_KEY) ?? "null") ?? {}; } catch { return {}; }
 }
 
+// ---------------------------------------------------------------- mock names
+// user_id -> typed-in name, kept in this browser like the settings above.
+const MOCK_NAMES_KEY = "checkin:mock:names";
+function readMockNames() {
+  try { return JSON.parse(localStorage.getItem(MOCK_NAMES_KEY) ?? "null") ?? {}; } catch { return {}; }
+}
+function mockUsersWithNames() {
+  const names = readMockNames();
+  return MOCK_USERS.map(u => ({ ...u, display_name: names[u.user_id] ?? u.display_name }));
+}
+
 // ---------------------------------------------------------------- mock
 const mock = {
-  users: structuredClone(MOCK_USERS),
+  users: mockUsersWithNames(),
   assignments: assignmentsFromUsers(MOCK_USERS),
   meId: "u04",
 
@@ -471,6 +498,39 @@ const mock = {
       .map(u => this._checklistRow(u));
   },
 
+  // Typed-in student names (renamestudent.js). Admins: any student. Mentors:
+  // their own students and the ones they have pinned.
+  _requireCanRename(studentId) {
+    const me = this._requireRole(...MENTOR_ROLES);
+    const student = this._user(studentId);
+    if (student.role !== "student") throw new Error("That user is not a student");
+    if (me.role !== "admin" &&
+        this._mentorFor(studentId)?.user_id !== me.user_id &&
+        !this._pinsFor(me.user_id).has(studentId))
+      throw new Error("That student is not one of yours");
+    return student;
+  },
+  // -> { display_name, custom_name, discord_name }  custom_name null: not renamed
+  async getStudentName(studentId) {
+    const student = this._requireCanRename(studentId);
+    return {
+      display_name: student.display_name,
+      custom_name:  readMockNames()[studentId] ?? null,
+      discord_name: MOCK_USERS.find(u => u.user_id === studentId)?.display_name ?? ""
+    };
+  },
+  // name null: back to the Discord name. Returns the name now shown.
+  async setStudentName(studentId, name) {
+    const student = this._requireCanRename(studentId);
+    const names = readMockNames();
+    if (name === null) delete names[studentId];
+    else names[studentId] = cleanStudentName(name);
+    try { localStorage.setItem(MOCK_NAMES_KEY, JSON.stringify(names)); } catch {}
+    student.display_name = names[studentId] ??
+      MOCK_USERS.find(u => u.user_id === studentId)?.display_name ?? student.display_name;
+    return student.display_name;
+  },
+
   // A mentor confirming one student's row: `doneItemIds` is the whole row
   // as it now stands, so anything left out of it counts as unticked.
   //
@@ -571,6 +631,7 @@ const mock = {
   reset() {
     try { localStorage.removeItem(MOCK_EVENT_KEY); } catch {}
     try { localStorage.removeItem(MOCK_SETTINGS_KEY); } catch {}
+    try { localStorage.removeItem(MOCK_NAMES_KEY); } catch {}
     this.users = structuredClone(MOCK_USERS);
     this.assignments = assignmentsFromUsers(MOCK_USERS);
     this.items = structuredClone(MOCK_ITEMS);
@@ -750,6 +811,17 @@ const supabaseApi = {
   },
   async unpinStudent(studentId) {
     check(await client().rpc("unpin_student", { p_student_id: studentId }));
+  },
+
+  // typed-in student names (renamestudent.js, student_names.sql)
+  //   -> { display_name, custom_name, discord_name }  custom_name null: not renamed
+  async getStudentName(studentId) {
+    const rows = check(await client().rpc("get_student_name", { p_student_id: studentId }));
+    return rows?.[0] ?? null;
+  },
+  // name null: back to the Discord name. Returns the name now shown.
+  async setStudentName(studentId, name) {
+    return check(await client().rpc("set_student_name", { p_student_id: studentId, p_name: name }));
   },
 
   // events (eventsystem.js, events.sql)

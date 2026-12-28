@@ -11,7 +11,7 @@
 //              right view by themselves (e.g. pending -> student).
 //   mentors    which students are assigned to them, and less often the whole
 //              board (ticks, totals, pins, names).
-//   students   their checklist, so a mentor's changes show up.
+//   students   their checklist, so a mentor's changes show up, and their name.
 //   admins     the user list, so new sign-ups and other admins' changes show up.
 //
 // When it checks: every few seconds on a timer, and straight away when the
@@ -23,6 +23,7 @@ import { api } from "./data.js";
 import { syncMentorBoard, unsavedRowCount } from "./mentor.js";
 import { syncAdminUsers } from "./adminsearch.js";
 import { initViewSwitch } from "./viewswitch.js";
+import { showStudentName } from "./identity.js";
 import { isWeekendLocked, itemsForToday } from "./schedule.js";
 
 // ================================================================ tweak me
@@ -85,7 +86,10 @@ export async function syncNow(runtime, { full = false } = {}) {
 
 		switch (runtime.layout.name) {
 			case "MentorLayout":  await syncMentorBoard(runtime, { full }); break;
-			case "StudentLayout": if (full) await syncStudentChecklist(runtime); break;
+			case "StudentLayout":
+				showStudentName(runtime, profile?.display_name);
+				if (full) await syncStudentChecklist(runtime);
+				break;
 			case "AdminLayout":   if (full) await syncAdminUsers(runtime); break;
 		}
 	} catch (err) {
