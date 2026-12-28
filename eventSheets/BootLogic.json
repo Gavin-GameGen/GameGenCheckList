@@ -63,7 +63,10 @@
 						"    const profile = await api.getProfile();",
 						"    runtime.globalVars.Role = profile?.role ?? \"pending\";",
 						"  }",
-						"  runtime.callFunction(\"ApplyRole\");",
+						"    // Admins go back to the view they were on before the reload.",
+						"  const savedView = savedAdminView(runtime);",
+						"  if (savedView) runtime.goToLayout(savedView);",
+						"  else runtime.callFunction(\"ApplyRole\");",
 						"} catch (err) {",
 						"  console.error(\"Boot failed:\", err);",
 						"}"

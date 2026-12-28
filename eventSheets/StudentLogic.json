@@ -35,6 +35,10 @@
 			"sid": 371971634590995,
 			"children": [
 				{
+					"eventType": "comment",
+					"text": "Comment out applWeekendLock(runtime); if you want to work on the weekend"
+				},
+				{
 					"eventType": "script",
 					"language": "javascript",
 					"script": [
@@ -43,7 +47,7 @@
 						"watchForCommittedExp(runtime);",
 						"",
 						"// Saturday and Sunday (Pacific): cover the screen with the lock sprite and text.",
-						"//applyWeekendLock(runtime);",
+						"applyWeekendLock(runtime);",
 						"",
 						"// Show the user's Discord picture (SSpriteAvatar) and their name (STextStudentName).",
 						"// Not awaited, so the checklist doesn't wait on the picture download.",
