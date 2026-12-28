@@ -1,6 +1,6 @@
 {
 	"projectFormatVersion": 1,
-	"savedWithRelease": 51500,
+	"savedWithRelease": 51502,
 	"name": "CheckInSite",
 	"runtime": "c3",
 	"useWorker": "no",
@@ -451,6 +451,22 @@
 					"name": "settings.js",
 					"type": "application/javascript",
 					"sid": 342125042349730,
+					"script-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "renamestudent.js",
+					"type": "application/javascript",
+					"sid": 518204733960271,
+					"script-info": {
+						"purpose": "none"
+					}
+				},
+				{
+					"name": "fittext.js",
+					"type": "application/javascript",
+					"sid": 730916458203417,
 					"script-info": {
 						"purpose": "none"
 					}
