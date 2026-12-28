@@ -45,7 +45,7 @@
 						"// Saturday and Sunday (Pacific): cover the screen with the lock sprite and text.",
 						"//applyWeekendLock(runtime);",
 						"",
-						"// Show the user's Discord picture (SSpriteAvatar) and username (STextStudentName).",
+						"// Show the user's Discord picture (SSpriteAvatar) and their name (STextStudentName).",
 						"// Not awaited, so the checklist doesn't wait on the picture download.",
 						"loadStudentIdentity(runtime);",
 						"",

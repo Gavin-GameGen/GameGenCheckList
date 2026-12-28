@@ -157,7 +157,9 @@
 						"  onOpen: () => {",
 						"    closeMentorDropdown(runtime);",
 						"    runtime.callFunction(\"CloseRoleDropdown\");",
-						"  }",
+						"  },",
+						"  // \"Change name\" in the panel (renamestudent.js): reload the table after a save.",
+						"  rename: { onRenamed: () => runtime.callFunction(\"LoadUsers\") }",
 						"});"
 					]
 				}

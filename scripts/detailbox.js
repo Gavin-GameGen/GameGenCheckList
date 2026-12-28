@@ -16,9 +16,15 @@
 // layout, so only its "<" tab shows. Wherever it is placed there is where it
 // slides back to; the open position is flush with the right edge.
 //
+// With the `rename` option the panel also gets a "Change name" button under
+// the student's name (renamestudent.js).
+//
 // Each page hands in its own object names and a `describe` function that
 // turns a student id into { title, body }, so this file knows nothing about
 // checklists, roles or mentors.
+
+import { createRenameForm } from "./renamestudent.js";
+import { fitOneLine } from "./fittext.js";
 
 // ---------------------------------------------------------------- tuning
 const SLIDE_SECONDS = 0.35;   // time for a full slide in or out
@@ -28,6 +34,8 @@ const PANEL_L = 54;           // where the panel itself starts on the image
 const PAD     = 30;           // space inside the panel
 const CLOSE_W = 150;
 const TITLE_H = 60;
+const TITLE_PT = 34;          // the student's name; longer names are drawn smaller
+const TITLE_CHARS = 18;       // letters that fit at that size
 const DIM     = 0.45;         // tab opacity while nobody is selected
 const NUDGE_PX = 26;          // how far the tab jumps out when tapped too early
 const NUDGE_SECONDS = 0.3;
@@ -39,7 +47,8 @@ let ctx = null;
 //   runtime, opts, box, closedX, openX,
 //   progress (0 closed .. 1 open), target (0 or 1),
 //   parts: { title, body, close, hint },
-//   selected, nudge, hintTime
+//   selected, nudge, hintTime,
+//   rename (the "Change name" form, or null)
 // }
 
 
@@ -54,6 +63,8 @@ let ctx = null;
 //            selectable student (headings, other roles, ...)
 //   describe (studentId) => { title, body } for the panel
 //   onOpen   optional, called as the panel starts opening
+//   rename   optional, { onRenamed }: adds the "Change name" button. onRenamed
+//            is called after a new name is saved, to redraw the page
 export function initDetailBox(runtime, opts) {
 	teardownDetailBox();
 
@@ -75,8 +86,11 @@ export function initDetailBox(runtime, opts) {
 		parts: {},
 		selected: "",
 		nudge: 0,
-		hintTime: 0
+		hintTime: 0,
+		rename: opts.rename ? createRenameForm(runtime, opts.rename) : null
 	};
+	// The form is HTML on the page, so it has to go when the layout does.
+	runtime.addEventListener("beforeanylayoutend", teardownDetailBox);
 
 	box.moveToTop();
 	ctx.parts.title = makeText(runtime, "title", layer);
@@ -100,6 +114,9 @@ export function initDetailBox(runtime, opts) {
 }
 
 function teardownDetailBox() {
+	if (!ctx) return;
+	ctx.runtime.removeEventListener("beforeanylayoutend", teardownDetailBox);
+	ctx.rename?.destroy();
 	ctx = null;
 }
 
@@ -165,6 +182,7 @@ export function openDetailBox() {
 export function closeDetailBox() {
 	if (!ctx) return;
 	ctx.target = 0;
+	ctx.rename?.cancel();
 }
 
 // ---------------------------------------------------------------- queries
@@ -201,6 +219,7 @@ export function refreshDetailBox() {
 	if (ctx.selected && !findName(ctx.selected)) {
 		ctx.selected = "";
 		ctx.target = 0;
+		ctx.rename?.setStudent("", "");
 	}
 
 	highlightNames();
@@ -244,7 +263,20 @@ function place() {
 
 	put(parts.title, left, top, width - CLOSE_W - 10, TITLE_H, shown);
 	put(parts.close, r.right - PAD - CLOSE_W, top, CLOSE_W, TITLE_H, shown);
-	put(parts.body,  left, top + TITLE_H + 20, width, r.bottom - PAD - (top + TITLE_H + 20), shown);
+
+	// The "Change name" button or form goes under the name and pushes the
+	// rest of the details down.
+	let bodyTop = top + TITLE_H + 20;
+	if (ctx.rename) {
+		const renameTop = top + TITLE_H + 4;
+		const height = ctx.rename.place({
+			layer: box.layer, left, top: renameTop, width,
+			rightEdge: ctx.runtime.layout.width,
+			shown: shown && !!ctx.selected
+		});
+		bodyTop = renameTop + height + 16;
+	}
+	put(parts.body, left, bodyTop, width, r.bottom - PAD - bodyTop, shown);
 
 	// The hint sits just to the left of the tab.
 	put(parts.hint, r.left - 360, r.top + (TAB_H - 50) / 2, 350, 50,
@@ -263,7 +295,10 @@ function fillPanel() {
 		console.error("[details] describe failed:", err);
 		info = { title: "Details", body: "Couldn't read this student's details." };
 	}
-	if (parts.title) parts.title.text = "[b][size=34]" + (info.title ?? "") + "[/size][/b]";
+	const title = info.title ?? "";
+	const pt = Math.min(TITLE_PT, Math.floor(TITLE_PT * TITLE_CHARS / Math.max(1, title.length)));
+	if (parts.title) parts.title.text = `[b][size=${pt}]` + title + "[/size][/b]";
+	ctx.rename?.setStudent(ctx.selected, title);
 	if (parts.body)  parts.body.text  = info.body ?? "";
 }
 
@@ -289,6 +324,7 @@ function highlightNames() {
 			inst.text = plainText.get(inst);
 			plainText.delete(inst);
 		}
+		fitOneLine(inst);        // a long name shrinks instead of losing its last word
 	}
 }
 
